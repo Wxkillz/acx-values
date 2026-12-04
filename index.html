@@ -206,6 +206,13 @@ html[data-theme=dark] .badge.C{background:#3a3550;color:#d6d2e6}
 .up{color:#2e9d48}.down{color:#d33a3a}
 .delta{display:inline-block;margin-left:6px;font-size:11px;font-weight:900;padding:1px 6px;border-radius:6px;vertical-align:middle}
 .delta.up{background:#2e9d4818}.delta.down{background:#d33a3a18}
+
+.nmw{display:inline-flex;align-items:center;gap:10px}
+.av{flex:0 0 auto;width:34px;height:34px;border-radius:10px;object-fit:cover;box-shadow:0 0 0 2px var(--card-solid),0 0 0 3px var(--line);background:#2a2140}
+.av.ph{display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:var(--purple);background:var(--thbg);box-shadow:0 0 0 2px var(--card-solid),0 0 0 3px var(--line)}
+.av.ph.sh{background:linear-gradient(135deg,#ffe0f0,#e9dcff);color:#c2185b}
+html[data-theme=dark] .av.ph.sh{background:linear-gradient(135deg,#4a2346,#33285a);color:#ff9cc8}
+@media (max-width:760px){.av{width:40px;height:40px}}
 footer{text-align:center;margin-top:26px;color:var(--muted);font-size:13px;font-weight:600}
 footer b{color:var(--purple)}
 
@@ -341,7 +348,7 @@ const R = {
     return `<table><thead><tr><th>Tier</th><th class="l">Name</th><th>Value</th><th>Demand</th><th>Trend</th><th>LF / Offering</th><th class="l">Notes</th></tr></thead><tbody>${
       list.map(r=>{
         return `<tr><td class="tiercell"><span class="badge ${esc(r.tier)}">${esc(r.tier)}</span></td>
-        <td class="l name">${esc(r.name)}${delta(r.name,dm)}</td>
+        <td class="l name"><span class="nmw">${av(r.name)}<span>${esc(r.name)}${delta(r.name,dm)}</span></span></td>
         <td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td>
         <td data-k="Trend"><span class="trend ${esc(r.trend)}">${esc(r.trend||"—")}</span></td>
         <td data-k="LF / Offer">${esc(r.lf||"—")}</td><td class="notes">${esc(r.notes)}</td></tr>`}).join("")}</tbody></table>`;
@@ -366,7 +373,7 @@ const R = {
     const rows=(await load("sleepers")).filter(r=>r[0]!=="Name").map(r=>({name:r[0],value:num(r[1]),demand:num(r[2]),lf:r[3],asked:r[4],notes:r[5]})).filter(r=>r.name);
     let list=sortRows(rows.filter(r=>match(r.name,r.asked,r.notes)),"value","demand","name"); count.textContent=`${list.length} of ${rows.length}`;
     return `<table><thead><tr><th class="l">Name</th><th>Value</th><th>Demand</th><th>LF / Offering (March)</th><th class="l">What people asked</th><th class="l">Notes</th></tr></thead><tbody>${
-      list.map(r=>`<tr><td class="l name">${esc(r.name)}${delta(r.name,dm)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td data-k="LF / Offer">${esc(r.lf)}</td><td class="notes" style="color:var(--ink)">${esc(r.asked)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
+      list.map(r=>`<tr><td class="l name"><span class="nmw">${av(r.name)}<span>${esc(r.name)}${delta(r.name,dm)}</span></span></td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td data-k="LF / Offer">${esc(r.lf)}</td><td class="notes" style="color:var(--ink)">${esc(r.asked)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
   },
   async wl(){
     const rows=(await load("wl")).filter(r=>!/^Trade \(/.test(r[0])).map(r=>({trade:r[0],w:r[1],m:r[2],l:r[3],v:r[4],says:r[5]})).filter(r=>r.trade);
@@ -398,6 +405,16 @@ const R = {
 };
 
 
+
+
+// ---- unit pictures (file in units/<slug>.webp) ----
+const IMG={"Shiny Morell":"shiny-morell","Morell":"morell","Shiny Hero X":"shiny-hero-x","Hero X":"hero-x",
+ "Shiny Space Drifter / Spike":"shiny-space-drifter","Space Drifter / Spike":"space-drifter","Shiny Saiki K":"shiny-saiki-k","Saiki K":"saiki-k",
+ "Shiny Gilgamesh":"shiny-gilgamesh","Gilgamesh (evo / unevo)":"gilgamesh","Shiny Dio Over Heaven":"shiny-dio-over-heaven","Dio Over Heaven":"dio-over-heaven",
+ "Shiny Cid / Shadow":"shiny-cid-shadow","Shadow (Atomic)":"shadow","Shiny Broly":"shiny-broly","Broly":"broly","Shiny Reze":"shiny-reze","Reze":"reze",
+ "Shiny Alucard":"shiny-alucard","Alucard (evo)":"alucard"};
+function av(name){ const k=IMG[name]; const clean=String(name).replace(/^Shiny /,"");
+  return k?`<img class="av" src="units/${k}.webp?v=1" alt="" loading="lazy" width="34" height="34">`:`<span class="av ph${/^Shiny /.test(name)?" sh":""}">${esc(clean.charAt(0))}</span>`; }
 
 // ---- recent changes ----
 let CH=null;
