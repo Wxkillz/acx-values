@@ -66,9 +66,11 @@ nav.tabs button.on{background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font:inherit;font-weight:800;font-size:13px;border:2px solid transparent;cursor:pointer;padding:6px 12px;border-radius:999px;background:#f3ecfb;color:var(--purple)}
 .chip.on{border-color:currentColor}
-.chip[data-t=SSS]{background:linear-gradient(115deg,#ffb300,#ff6fb5,#b44dff);color:#fff}.chip[data-t=SS]{background:linear-gradient(115deg,#7b2ff7,#c04dff);color:#fff}
-.chip[data-t=S]{background:linear-gradient(115deg,#ff3d5a,#ff7a59);color:#fff}.chip[data-t=A]{background:var(--a-bg);color:var(--a)}
-.chip[data-t=B]{background:var(--b-bg);color:var(--b)}.chip[data-t=C]{background:var(--c-bg);color:var(--c)}
+.chip[data-t=SSS]{background:linear-gradient(115deg,#f57c00,#e0457b 50%,#9c27b0);color:#fff;text-shadow:0 1px 2px #0004}
+.chip[data-t=S]{background:linear-gradient(115deg,#e53950,#ff6f4f);color:#fff;text-shadow:0 1px 2px #0003}
+.chip[data-t=A]{background:linear-gradient(115deg,#ffd28a,#ffb366);color:#a33d00}
+.chip[data-t=B]{background:linear-gradient(115deg,#bfe0ff,#9cc9ff);color:#0d47a1}
+.chip.on{border-color:var(--purple);box-shadow:0 0 0 2px #fff inset}
 select.sort{font:inherit;font-weight:700;font-size:13px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--purple)}
 
 table{width:100%;border-collapse:separate;border-spacing:0}
