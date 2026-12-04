@@ -164,7 +164,7 @@ footer b{color:var(--purple)}
 // ---- data source: the public Google Sheet (edit the sheet and the site updates) ----
 const SHEET = "1qSpxVYc17BRAjrX4yF0HGuzRPv9-uAhdK5j4M5Dhh3c";
 const SRC = {
-  units:   {gid:1,  range:"A6:H400"},
+  units:   {gid:1,  range:"A6:G400"},
   stats:   {gid:6,  range:"A6:E200"},
   evo:     {gid:7,  range:"A6:E200"},
   bundles: {gid:8,  range:"A6:E200"},
@@ -209,10 +209,6 @@ function demand(d){
   return `<span class="dem">${d}<span class="bar"><i style="width:${p}%;background:${col}"></i></span></span>`;
 }
 function verdictClass(v){v=v.toLowerCase(); if(v.includes("loss")&&v.includes("fair"))return"mid"; if(v.includes("loss"))return"loss"; if(v.includes("win"))return"win"; return""}
-function tag(src){ src=String(src||"").toLowerCase();
-  if(src.includes("ac value")) return `<div class="src">(from the AC Value List)</div>`;
-  if(src.includes("estimate")) return `<div class="src">(estimate)</div>`;
-  return ""; }
 const match = (...parts) => { const s=q.value.trim().toLowerCase(); return !s || parts.join(" ").toLowerCase().includes(s) };
 
 function sortRows(rows,vk,dk,nk){
@@ -222,7 +218,7 @@ function sortRows(rows,vk,dk,nk){
 
 const R = {
   async units(){
-    const rows=(await load("units")).map(r=>({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),source:r[4],trend:r[5],lf:r[6],notes:r[7]})).filter(r=>r.name);
+    const rows=(await load("units")).map(r=>({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),trend:r[4],lf:r[5],notes:r[6]})).filter(r=>r.name);
     let list=rows.filter(r=>match(r.name,r.notes,r.tier) && (tierFilter=="All" || (tierFilter=="B/C"?["B","C"].includes(r.tier):tierFilter=="SSS/SS"?["SSS","SS"].includes(r.tier):r.tier==tierFilter)));
     list=sortRows(list,"value","demand","name");
     count.textContent=`${list.length} of ${rows.length}`;
@@ -230,7 +226,7 @@ const R = {
     return `<table><thead><tr><th>Tier</th><th class="l">Name</th><th>Value</th><th>Demand</th><th>Trend</th><th>LF / Offering</th><th class="l">Notes</th></tr></thead><tbody>${
       list.map(r=>{
         return `<tr><td class="tiercell"><span class="badge ${esc(r.tier)}">${esc(r.tier)}</span></td>
-        <td class="l name">${esc(r.name)}${tag(r.source)}</td>
+        <td class="l name">${esc(r.name)}</td>
         <td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td>
         <td data-k="Trend"><span class="trend ${esc(r.trend)}">${esc(r.trend||"—")}</span></td>
         <td data-k="LF / Offer">${esc(r.lf||"—")}</td><td class="notes">${esc(r.notes)}</td></tr>`}).join("")}</tbody></table>`;
@@ -242,10 +238,10 @@ const R = {
       list.map(r=>`<tr><td class="l name">${esc(r.stat)}</td><td data-k="Roll">${esc(r.roll)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
   },
   async simple(key){
-    const rows=(await load(key)).map(r=>({name:r[0],value:num(r[1]),demand:num(r[2]),source:r[3],notes:r[4]})).filter(r=>r.name);
+    const rows=(await load(key)).map(r=>({name:r[0],value:num(r[1]),demand:num(r[2]),notes:r[3]})).filter(r=>r.name);
     let list=sortRows(rows.filter(r=>match(r.name,r.notes)),"value","demand","name"); count.textContent=`${list.length} of ${rows.length}`;
     return `<table><thead><tr><th class="l">Name</th><th>Value</th><th>Demand</th><th class="l">Notes</th></tr></thead><tbody>${
-      list.map(r=>`<tr><td class="l name">${esc(r.name)}${tag(r.source)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
+      list.map(r=>`<tr><td class="l name">${esc(r.name)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
   },
   evo(){return R.simple("evo")}, bundles(){return R.simple("bundles")}, skins(){return R.simple("skins")},
   async sleepers(){
@@ -266,11 +262,11 @@ const R = {
     const T=[["SSS","30,000+","Leaderboard shinies with only a few dozen copies."],["SS","6,000 – 30,000","Top shinies: Dio, Reze, Witch, Alucard, Pucci, Gilgamesh, Law…"],["S","3,500 – 6,000","Strong shinies and leaderboard units."],["A","500 – 3,500","The everyday market: Gilgamesh, Dio, Pucci, passes, mid shinies."],["B","150 – 500","Small trade pieces and adds."],["C","under 150","Little to no demand. Use as adds."]];
     return `<div class="about">
       <h2>How values work</h2><div class="grid">
-        <div class="box"><b>Value</b><p>One number per unit, on the same scale as the old community list (1 Battlepass = 800). It comes from real trades in the trading channels. When something does not trade enough yet, the value is taken from the AC Value List and marked "(from the AC Value List)".</p></div>
+        <div class="box"><b>Value</b><p>One number per unit (1 Battlepass = 800), based on real trades in the trading channels. Rare units that almost never trade keep their long-standing community value.</p></div>
         <div class="box"><b>Demand</b><p>1–10. How many traders are looking for it compared with how many are offering it. 7+ is easy to trade; 3 or less is hard to move.</p></div>
         <div class="box"><b>LF / Offering</b><p>Number of different traders looking for it / offering it in recent ads (each person counted once).</p></div>
         <div class="box"><b>Trend</b><p>Rising, Hyped, Stable, Declining or Overpriced, compared with the previous community list.</p></div>
-        <div class="box"><b>Estimates</b><p>Items with no clear trade yet and no list value (mostly rare bundles and skins) are marked "(estimate)".</p></div>
+        <div class="box"><b>Estimates</b><p>Items with no clear trade yet (mostly rare bundles and skins) are estimated from their Robux cost or how many copies exist.</p></div>
       </div>
       <h2>Tiers</h2><div class="tiers">${T.map(t=>`<div class="box"><span class="badge ${t[0]}">${t[0]}</span><div><b style="color:var(--ink)">${t[1]}</b><p style="margin-top:2px">${t[2]}</p></div></div>`).join("")}</div>
       <h2>Data</h2><div class="grid">
