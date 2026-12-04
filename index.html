@@ -247,13 +247,13 @@ const R = {
   },
   evo(){return R.simple("evo")}, bundles(){return R.simple("bundles")}, skins(){return R.simple("skins")},
   async sleepers(){
-    const rows=(await load("sleepers")).slice(1).map(r=>({name:r[0],value:num(r[1]),demand:num(r[2]),lf:r[3],asked:r[4],notes:r[5]})).filter(r=>r.name);
+    const rows=(await load("sleepers")).filter(r=>r[0]!=="Name").map(r=>({name:r[0],value:num(r[1]),demand:num(r[2]),lf:r[3],asked:r[4],notes:r[5]})).filter(r=>r.name);
     let list=sortRows(rows.filter(r=>match(r.name,r.asked,r.notes)),"value","demand","name"); count.textContent=`${list.length} of ${rows.length}`;
     return `<table><thead><tr><th class="l">Name</th><th>Value</th><th>Demand</th><th>LF / Offering (March)</th><th class="l">What people asked</th><th class="l">Notes</th></tr></thead><tbody>${
       list.map(r=>`<tr><td class="l name">${esc(r.name)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td data-k="LF / Offer">${esc(r.lf)}</td><td class="notes" style="color:var(--ink)">${esc(r.asked)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
   },
   async wl(){
-    const rows=(await load("wl")).slice(1).map(r=>({trade:r[0],w:r[1],m:r[2],l:r[3],v:r[4],says:r[5]})).filter(r=>r.trade);
+    const rows=(await load("wl")).filter(r=>!/^Trade \(/.test(r[0])).map(r=>({trade:r[0],w:r[1],m:r[2],l:r[3],v:r[4],says:r[5]})).filter(r=>r.trade);
     const list=rows.filter(r=>match(r.trade,r.says,r.v)); count.textContent=`${list.length} votes`;
     return `<p class="src" style="margin:0 0 10px">Votes from #win-or-lose, from the poster's side (W = they come out ahead). A sanity check only.</p>
     <table><thead><tr><th class="l">Trade (gives → gets)</th><th>W</th><th>M</th><th>L</th><th>Verdict</th><th class="l">What it says</th></tr></thead><tbody>${
@@ -303,8 +303,9 @@ let tmr; q.oninput=()=>{clearTimeout(tmr); tmr=setTimeout(render,120)};
 sortSel.onchange=render;
 
 // open tab from link (#skins etc.)
-const h=location.hash.slice(1); if(R[h] && h!=="simple"){ tab=h; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab==h)); }
-render();
+function fromHash(){ const h=location.hash.slice(1); if(R[h] && h!=="simple"){ tab=h; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab==h)); } }
+fromHash(); render();
+addEventListener("hashchange",()=>{fromHash();render();});
 load("meta").then(r=>{ const t=(r[0]||[])[0]||""; const m=t.match(/Updated[^·]*$/i); if(m) document.getElementById("updated").textContent="· "+m[0].trim(); }).catch(()=>{});
 
 // petals
