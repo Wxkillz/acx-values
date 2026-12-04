@@ -128,6 +128,44 @@ td.notes{text-align:left;color:var(--muted);font-size:12.5px;line-height:1.35;ma
 .fbfloat{position:fixed;right:16px;bottom:16px;z-index:5;margin:0}
 @media (max-width:760px){.fbfloat{right:12px;bottom:12px;padding:10px 14px}}
 footer a{color:var(--pink-d);font-weight:800}
+
+/* trade calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.side{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;min-height:260px;display:flex;flex-direction:column}
+.side h3{margin:0 0 10px;font-size:16px;color:var(--purple);display:flex;justify-content:space-between;align-items:center}
+.side h3 .tot{font-size:20px;font-weight:900;color:var(--pink-d)}
+.pick{position:relative}
+.pick input{width:100%;font:inherit;font-size:14px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);outline:none}
+.pick input:focus{border-color:#e0457b}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #6a1b9a26;
+  max-height:260px;overflow:auto;z-index:20;display:none}
+.sugg.open{display:block}
+.sugg button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:none;font:inherit;font-size:13.5px;padding:8px 12px;cursor:pointer;text-align:left;color:var(--ink)}
+.sugg button:hover,.sugg button.hl{background:#fff0f7}
+.sugg .k{font-size:11px;color:var(--muted);font-weight:700}
+.sugg .v{font-weight:900;color:var(--purple);white-space:nowrap}
+.items{list-style:none;margin:10px 0 0;padding:0;flex:1}
+.items li{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.items li .nm{flex:1;font-weight:800;min-width:0}
+.items li .nm small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.items li .iv{font-weight:900;color:var(--purple);white-space:nowrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.qty button{border:0;background:#f6effc;width:24px;height:24px;font:inherit;font-weight:900;color:var(--purple);cursor:pointer}
+.qty span{min-width:22px;text-align:center;font-weight:800;font-size:13px}
+.rm{border:0;background:none;color:#c62828;font-size:16px;cursor:pointer;padding:0 2px}
+.empty-side{color:var(--muted);font-size:13px;text-align:center;padding:24px 6px;font-weight:600}
+.result{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.verdict-big{display:inline-block;font-size:22px;font-weight:900;padding:6px 18px;border-radius:999px;margin-bottom:6px}
+.verdict-big.win{background:#c8f0d2;color:#1b5e20}.verdict-big.fair{background:#fff3cd;color:#8a6d00}
+.verdict-big.loss{background:#f8d7da;color:#b71c1c}.verdict-big.none{background:#f3ecfb;color:var(--purple)}
+.meter{height:12px;border-radius:9px;background:linear-gradient(90deg,#ef9a9a,#fff3cd 45%,#fff3cd 55%,#a5d6a7);position:relative;margin:12px auto 4px;max-width:420px}
+.meter i{position:absolute;top:-4px;width:4px;height:20px;border-radius:3px;background:var(--purple);transform:translateX(-2px);transition:left .25s}
+.result .diff{color:var(--muted);font-weight:700;font-size:14px}
+.calc-actions{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.calc-actions button{font:inherit;font-weight:800;font-size:13px;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;background:#f3ecfb;color:var(--purple)}
+.calc-actions button.main{background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff}
+.calc-note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+@media (max-width:760px){.calc{grid-template-columns:1fr}.side{min-height:0}}
 footer{text-align:center;margin-top:26px;color:var(--muted);font-size:13px;font-weight:600}
 footer b{color:var(--purple)}
 
@@ -159,6 +197,7 @@ footer b{color:var(--purple)}
 
   <nav class="tabs" id="tabs">
     <button data-tab="units" class="on">🌸 Units</button>
+    <button data-tab="calc">🧮 Trade Calc</button>
     <button data-tab="stats">📊 Stat Values</button>
     <button data-tab="evo">🧪 Evo Items</button>
     <button data-tab="bundles">📦 Bundles</button>
@@ -306,29 +345,116 @@ const R = {
   }
 };
 
+
+// ---- trade calculator ----
+let CAT=null; const calc={give:[],get:[]};
+async function catalog(){
+  if(CAT) return CAT;
+  const [u,st,ev,bu,sk,sl]=await Promise.all(["units","stats","evo","bundles","skins","sleepers"].map(load));
+  const seen=new Set(), out=[];
+  const add=(name,value,kind)=>{ if(!name||value==null) return; const k=name.toLowerCase(); if(seen.has(k)) return; seen.add(k); out.push({name,value,kind}); };
+  u.forEach(r=>add(r[1],num(r[2]),"Unit · "+r[0]));
+  ev.forEach(r=>add(r[0],num(r[1]),"Evo item"));
+  bu.forEach(r=>add(r[0],num(r[1]),"Bundle / pass"));
+  sk.forEach(r=>add(r[0],num(r[1]),"Skin"));
+  sl.filter(r=>r[0]!=="Name").forEach(r=>add(r[0],num(r[1]),"Sleeper unit"));
+  st.forEach(r=>add(r[0]+(r[1]&&r[1]!=="—"?" "+r[1]:""),num(r[2]),"Stat"));
+  return CAT=out;
+}
+const findItem=n=>CAT.find(x=>x.name===n);
+function calcFromHash(){
+  const q=location.hash.split("?")[1]; if(!q) return;
+  const p=new URLSearchParams(q);
+  ["give","get"].forEach(k=>{ calc[k]=(p.get(k)||"").split("|").filter(Boolean).map(t=>{const m=t.match(/^(.*)\*(\d+)$/);return m?{n:m[1],q:+m[2]}:{n:t,q:1}}).filter(x=>findItem(x.n)); });
+}
+function calcHash(){
+  const enc=a=>a.map(x=>x.q>1?`${x.n}*${x.q}`:x.n).join("|");
+  const p=new URLSearchParams(); if(calc.give.length)p.set("give",enc(calc.give)); if(calc.get.length)p.set("get",enc(calc.get));
+  const qs=p.toString(); return "#calc"+(qs?"?"+qs:"");
+}
+const sideTotal=k=>calc[k].reduce((t,x)=>t+(findItem(x.n)?.value||0)*x.q,0);
+
+R.calc=async function(){
+  count.textContent="";
+  await catalog(); calcFromHash();
+  const side=(k,title)=>`<div class="side" data-side="${k}"><h3>${title}<span class="tot" id="tot-${k}">0</span></h3>
+    <div class="pick"><input placeholder="Add a unit, item, bundle…" data-in="${k}" autocomplete="off"><div class="sugg" id="sg-${k}"></div></div>
+    <ul class="items" id="it-${k}"></ul></div>`;
+  return `<div class="calc">${side("give","You give")}${side("get","You get")}</div>
+    <div class="result" id="calc-res"></div>
+    <div class="calc-actions"><button class="main" id="calc-copy">🔗 Copy link to this trade</button><button id="calc-swap">⇄ Swap sides</button><button id="calc-clear">Clear</button></div>
+    <p class="calc-note">Totals use the values on this list. Stats, serials and demand can still swing a real trade.</p>`;
+};
+function drawCalc(){
+  ["give","get"].forEach(k=>{
+    const ul=document.getElementById("it-"+k); if(!ul) return;
+    ul.innerHTML = calc[k].length ? calc[k].map((x,i)=>{const it=findItem(x.n);return `<li><span class="nm">${esc(x.n)}<small>${esc(it.kind)} · ${fmt(it.value)} each</small></span>
+      <span class="qty"><button data-a="dec" data-k="${k}" data-i="${i}">−</button><span>${x.q}</span><button data-a="inc" data-k="${k}" data-i="${i}">+</button></span>
+      <span class="iv">${fmt(it.value*x.q)}</span><button class="rm" data-a="rm" data-k="${k}" data-i="${i}" aria-label="Remove">✕</button></li>`}).join("")
+      : `<li class="empty-side">Nothing added yet</li>`;
+    document.getElementById("tot-"+k).textContent=fmt(sideTotal(k));
+  });
+  const g=sideTotal("give"), r=sideTotal("get"), res=document.getElementById("calc-res");
+  let cls="none", label="Add items to both sides", pos=50, diffTxt="";
+  if(g>0 && r>0){
+    const d=(r-g)/g; pos=Math.max(2,Math.min(98,50+d*100));
+    if(d>=0.3){cls="win";label="Big W"} else if(d>=0.1){cls="win";label="W"} else if(d>=0.03){cls="win";label="Slight W"}
+    else if(d>-0.03){cls="fair";label="Fair"} else if(d>-0.1){cls="loss";label="Slight L"} else if(d>-0.3){cls="loss";label="L"} else {cls="loss";label="Big L"}
+    diffTxt=`You ${r>=g?"gain":"lose"} <b>${fmt(Math.abs(r-g))}</b> (${r>=g?"+":"−"}${Math.abs(d*100).toFixed(0)}%)`;
+  }
+  res.innerHTML=`<div class="verdict-big ${cls}">${label}</div><div class="meter"><i style="left:${pos}%"></i></div><div class="diff">${diffTxt||"&nbsp;"}</div>`;
+  if(tab==="calc") history.replaceState(null,"",calcHash());
+}
+function initCalc(){
+  drawCalc();
+  view.querySelectorAll("[data-in]").forEach(inp=>{
+    const k=inp.dataset.in, box=document.getElementById("sg-"+k); let hi=0, list=[];
+    const show=()=>{ const t=inp.value.trim().toLowerCase();
+      list = t ? CAT.filter(x=>x.name.toLowerCase().includes(t)).sort((a,b)=>(a.name.toLowerCase().startsWith(t)?0:1)-(b.name.toLowerCase().startsWith(t)?0:1)||b.value-a.value).slice(0,40) : CAT.slice(0,40);
+      hi=0; box.innerHTML=list.map((x,i)=>`<button data-n="${esc(x.name)}" class="${i==0?"hl":""}"><span>${esc(x.name)}<br><span class="k">${esc(x.kind)}</span></span><span class="v">${fmt(x.value)}</span></button>`).join("")||`<div class="empty-side">No match</div>`;
+      box.classList.add("open"); };
+    const pick=n=>{ const ex=calc[k].find(x=>x.n===n); ex?ex.q++:calc[k].push({n,q:1}); inp.value=""; box.classList.remove("open"); drawCalc(); inp.blur(); };
+    inp.addEventListener("focus",show); inp.addEventListener("input",show);
+    inp.addEventListener("keydown",e=>{ const bs=box.querySelectorAll("button");
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault(); if(!bs.length)return; bs[hi]?.classList.remove("hl"); hi=(hi+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length; bs[hi].classList.add("hl"); bs[hi].scrollIntoView({block:"nearest"});}
+      else if(e.key==="Enter"&&list[hi]){e.preventDefault();pick(list[hi].name)} else if(e.key==="Escape"){box.classList.remove("open");inp.blur()} });
+    box.addEventListener("mousedown",e=>{const b=e.target.closest("button[data-n]"); if(b){e.preventDefault(); pick(b.dataset.n);}});
+    inp.addEventListener("blur",()=>setTimeout(()=>box.classList.remove("open"),120));
+  });
+  view.querySelector(".calc").addEventListener("click",e=>{ const b=e.target.closest("button[data-a]"); if(!b) return;
+    const arr=calc[b.dataset.k], i=+b.dataset.i;
+    if(b.dataset.a==="inc") arr[i].q++; else if(b.dataset.a==="dec"){ arr[i].q--; if(arr[i].q<1) arr.splice(i,1);} else arr.splice(i,1);
+    drawCalc(); });
+  document.getElementById("calc-clear").onclick=()=>{calc.give=[];calc.get=[];drawCalc();};
+  document.getElementById("calc-swap").onclick=()=>{[calc.give,calc.get]=[calc.get,calc.give];drawCalc();};
+  document.getElementById("calc-copy").onclick=async e=>{ const u=location.origin+location.pathname+calcHash();
+    try{await navigator.clipboard.writeText(u); e.target.textContent="✅ Link copied!";}catch{prompt("Copy this link:",u)}
+    setTimeout(()=>e.target.textContent="🔗 Copy link to this trade",1800); };
+}
+
 const TIERS=["All","SSS/SS","S","A","B/C"];
 function drawChips(){
   chips.innerHTML = tab=="units" ? TIERS.map(t=>`<button class="chip ${t==tierFilter?"on":""}" data-t="${t.split("/")[0]=="All"?"":t.split("/")[0]}" data-f="${t}">${t}</button>`).join("") : "";
 }
 async function render(){
-  tools.style.display = tab=="about" ? "none" : "";
+  tools.style.display = (tab=="about"||tab=="calc") ? "none" : "";
   sortSel.style.display = ["units","evo","bundles","skins","sleepers"].includes(tab) ? "" : "none";
   drawChips();
-  try{ view.innerHTML = await R[tab](); }
+  try{ view.innerHTML = await R[tab](); if(tab==="calc") initCalc(); }
   catch(e){ view.innerHTML=`<div class="status">Couldn't load the values right now. Refresh the page in a moment.</div>`; console.error(e); }
 }
 
 document.getElementById("tabs").onclick=e=>{
   const b=e.target.closest("button"); if(!b) return;
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b));
-  tab=b.dataset.tab; history.replaceState(null,"","#"+tab); render();
+  tab=b.dataset.tab; history.replaceState(null,"",tab==="calc"?calcHash():"#"+tab); render();
 };
 chips.onclick=e=>{const b=e.target.closest(".chip"); if(!b) return; tierFilter=b.dataset.f; render();};
 let tmr; q.oninput=()=>{clearTimeout(tmr); tmr=setTimeout(render,120)};
 sortSel.onchange=render;
 
 // open tab from link (#skins etc.)
-function fromHash(){ const h=location.hash.slice(1); if(R[h] && h!=="simple"){ tab=h; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab==h)); } }
+function fromHash(){ const h=location.hash.slice(1).split("?")[0]; if(R[h] && h!=="simple"){ tab=h; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab==h)); } }
 fromHash(); render();
 addEventListener("hashchange",()=>{fromHash();render();});
 load("meta").then(r=>{ const t=(r[0]||[])[0]||""; const m=t.match(/Updated[^·]*$/i); if(m) document.getElementById("updated").textContent="· "+m[0].trim(); }).catch(()=>{});
