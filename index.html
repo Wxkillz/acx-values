@@ -5,9 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACX Value List · Anime Crusaders X</title>
 <meta name="description" content="Community trade values for Anime Crusaders X, built from real trade ads.">
-<meta property="og:title" content="ACX Value List">
-<meta property="og:image" content="https://wxkillz.github.io/acx-values/logo.png">
-<meta property="og:description" content="Anime Crusaders X trade values: units, stats, evo items, bundles and skins.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ACX Value List">
+<meta property="og:url" content="https://wxkillz.github.io/acx-values/">
+<meta property="og:title" content="ACX Value List · Anime Crusaders X">
+<meta property="og:description" content="Live trade values for every unit, shiny, pass, bundle, skin and evo item, plus a trade calculator and inventory tracker. Made by wxkillz.">
+<meta property="og:image" content="https://wxkillz.github.io/acx-values/og-card.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ACX Value List: values, trade calculator, inventory">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ACX Value List · Anime Crusaders X">
+<meta name="twitter:description" content="Live trade values, trade calculator and inventory tracker for Anime Crusaders X.">
+<meta name="twitter:image" content="https://wxkillz.github.io/acx-values/og-card.png?v=1">
 <meta name="theme-color" content="#c2185b">
 <link rel="icon" href="favicon-192.png?v=6" sizes="192x192" type="image/png">
 <link rel="icon" href="favicon-32.png?v=6" sizes="32x32" type="image/png">
@@ -281,6 +291,10 @@ html[data-theme=dark] .unitsw button:not(.on){color:#d7b8ff}
 .mobile-only{display:none}
 #install{scroll-margin-top:90px}
 @media (max-width:760px){.install{grid-template-columns:1fr}.mobile-only{display:inline}}
+.adds{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--hover);font-size:13.5px;font-weight:700;line-height:1.5}
+.adds b{color:var(--purple)}
+.adds button{font:inherit;font-weight:800;font-size:12.5px;border:0;border-radius:999px;padding:5px 12px;margin-left:6px;cursor:pointer;background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff}
+html[data-theme=dark] .adds b{color:#e3c4ff}
 </style>
 </head>
 <body>
@@ -605,6 +619,17 @@ R.calc=async function(){
     <div class="calc-actions"><button class="main" id="calc-copy">🔗 Copy link to this trade</button><button id="calc-swap">⇄ Swap sides</button><button id="calc-clear">Clear</button></div>
     <p class="calc-note">Totals use the values on this list. Stats, serials and demand can still swing a real trade.</p>`;
 };
+const FILLERS=["Battlepass","Dio Over Heaven","Gilgamesh (evo / unevo)","Pucci MIH (evo)","Alucard (evo)","VIP","Hidan (unevo)","Kurumi (evo)","Zaphkiel's Pistols (Kurumi)","Anniversary Bundle (750 RR)"];
+// finds 1-2 common trade items (up to ~40 of one) that add up closest to the gap without going far over
+function suggestAdds(gap){
+  const items=FILLERS.map(findItem).filter(x=>x&&x.value>0); let best=null;
+  const consider=c=>{ const tot=c.reduce((t,[it,q])=>t+it.value*q,0); if(tot>gap*1.08) return;
+    const n=c.reduce((t,[,q])=>t+q,0), score=(gap-tot)+n*gap*0.012; if(!best||score<best.score) best={c,tot,score}; };
+  for(const a of items){ const qa=Math.min(40,Math.floor(gap*1.08/a.value));
+    for(let i=1;i<=qa;i++){ consider([[a,i]]); const rem=gap-a.value*i;
+      for(const b of items){ if(b===a) continue; const qb=Math.min(10,Math.floor((rem+gap*0.08)/b.value)); for(let j=1;j<=qb;j++) consider([[a,i],[b,j]]); } } }
+  return best&&best.tot>=gap*0.5?best:null;
+}
 function drawCalc(){
   ["give","get"].forEach(k=>{
     const ul=document.getElementById("it-"+k); if(!ul) return;
@@ -622,7 +647,12 @@ function drawCalc(){
     else if(d>-0.03){cls="fair";label="Fair"} else if(d>-0.1){cls="loss";label="Slight L"} else if(d>-0.3){cls="loss";label="L"} else {cls="loss";label="Big L"}
     diffTxt=`You ${r>=g?"gain":"lose"} <b>${fmt(Math.abs(r-g))}</b> (${r>=g?"+":"−"}${Math.abs(d*100).toFixed(0)}%)`;
   }
-  res.innerHTML=`<div class="verdict-big ${cls}">${label}</div><div class="meter"><i style="left:${pos}%"></i></div><div class="diff">${diffTxt||"&nbsp;"}</div>`;
+  let addsHTML="", addsSide=null, adds=null;
+  if(g>0&&r>0&&cls!=="fair"){ adds=suggestAdds(Math.abs(r-g)); addsSide=r<g?"get":"give";
+    if(adds){ const txt=adds.c.map(([it,q])=>`${q}× ${esc(it.name)}`).join(" + ");
+      addsHTML=`<div class="adds">💡 ${addsSide==="get"?"To make it fair, ask them to add":"To make it fair for them, you'd add"}: <b>${txt}</b> (≈ ${fmt(adds.tot)})<button id="apply-adds">Add ${addsSide==="get"?"to You get":"to You give"}</button></div>`; } }
+  res.innerHTML=`<div class="verdict-big ${cls}">${label}</div><div class="meter"><i style="left:${pos}%"></i></div><div class="diff">${diffTxt||"&nbsp;"}</div>${addsHTML}`;
+  const ab=document.getElementById("apply-adds"); if(ab) ab.onclick=()=>{ adds.c.forEach(([it,q])=>{ const ex=calc[addsSide].find(x=>x.n===it.name); ex?ex.q+=q:calc[addsSide].push({n:it.name,q}); }); drawCalc(); };
   if(tab==="calc") history.replaceState(null,"",calcHash());
 }
 function bindPicker(inp,onPick){
