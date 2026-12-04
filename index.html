@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACX Value List · Anime Crusaders X</title>
+<meta name="description" content="Community trade values for Anime Crusaders X, built from real trade ads.">
+<meta property="og:title" content="ACX Value List">
+<meta property="og:description" content="Anime Crusaders X trade values: units, stats, evo items, bundles and skins.">
+<meta name="theme-color" content="#c2185b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#e0457b; --pink-d:#c2185b; --purple:#6a1b9a; --purple-l:#ebddfb;
+  --ink:#2b2140; --muted:#6b6b7b; --card:#ffffffee; --line:#eadff5;
+  --sss-bg:#f8bbd9; --sss:#880e4f; --ss-bg:#e1bee7; --ss:#4a148c;
+  --s-bg:#ffcdd2; --s:#b71c1c; --a-bg:#ffe0b2; --a:#e65100;
+  --b-bg:#bbdefb; --b:#0d47a1; --c-bg:#e0e0e0; --c:#424242;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:Nunito,system-ui,sans-serif; color:var(--ink);
+  background:linear-gradient(160deg,#fff0f6 0%,#f6ecff 45%,#e9f1ff 100%) fixed;
+  min-height:100vh; overflow-x:hidden;
+}
+/* falling petals */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petal{position:absolute;top:-30px;width:14px;height:10px;border-radius:10px 1px 10px 1px;
+  background:linear-gradient(135deg,#ffc1dc,#ff8fbd);opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}}
+
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+header{text-align:center;margin-bottom:22px}
+.kicker{font-weight:800;letter-spacing:.18em;font-size:12px;color:var(--purple);text-transform:uppercase}
+h1{margin:6px 0 4px;font-size:clamp(34px,6vw,58px);font-weight:900;line-height:1.05;
+  background:linear-gradient(90deg,#e0457b,#9c27b0,#5c6bc0);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 10px #e0457b33)}
+h1 .spark{color:#e0457b;-webkit-text-fill-color:#e0457b;font-size:.6em;vertical-align:middle}
+.sub{color:var(--muted);font-size:15px;max-width:640px;margin:0 auto}
+.byline{margin-top:8px;font-weight:800;font-size:13px;color:var(--purple)}
+.byline span{color:var(--muted);font-weight:600}
+
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 16px}
+nav.tabs button{font:inherit;font-weight:800;font-size:14px;border:0;cursor:pointer;padding:9px 16px;border-radius:999px;
+  background:#ffffffb3;color:var(--purple);box-shadow:0 1px 0 #fff inset,0 2px 8px #6a1b9a14;transition:.15s}
+nav.tabs button:hover{background:#fff;transform:translateY(-1px)}
+nav.tabs button.on{background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff;box-shadow:0 6px 18px #c2185b40}
+
+.panel{background:var(--card);backdrop-filter:blur(8px);border-radius:22px;padding:18px;
+  box-shadow:0 10px 40px #6a1b9a18,0 1px 0 #fff inset;border:1px solid #fff}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1 1 240px;position:relative}
+.search input{width:100%;font:inherit;font-size:15px;padding:11px 14px 11px 40px;border-radius:14px;border:2px solid var(--line);
+  background:#fff;outline:none;color:var(--ink)}
+.search input:focus{border-color:#e0457b}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-weight:800;font-size:13px;border:2px solid transparent;cursor:pointer;padding:6px 12px;border-radius:999px;background:#f3ecfb;color:var(--purple)}
+.chip.on{border-color:currentColor}
+.chip[data-t=SSS]{background:var(--sss-bg);color:var(--sss)}.chip[data-t=SS]{background:var(--ss-bg);color:var(--ss)}
+.chip[data-t=S]{background:var(--s-bg);color:var(--s)}.chip[data-t=A]{background:var(--a-bg);color:var(--a)}
+.chip[data-t=B]{background:var(--b-bg);color:var(--b)}.chip[data-t=C]{background:var(--c-bg);color:var(--c)}
+select.sort{font:inherit;font-weight:700;font-size:13px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--purple)}
+
+table{width:100%;border-collapse:separate;border-spacing:0}
+th{position:sticky;top:0;background:var(--purple-l);color:var(--purple);font-weight:900;font-size:13px;text-align:center;padding:11px 8px;z-index:2}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center;font-size:14px;vertical-align:middle}
+tr:hover td{background:#fff6fb}
+td.l,th.l{text-align:left}
+td.name{font-weight:800}
+td.val{font-weight:900;color:var(--purple);font-size:15px;white-space:nowrap}
+td.notes{text-align:left;color:var(--muted);font-size:12.5px;line-height:1.35;max-width:420px}
+.badge{display:inline-block;min-width:38px;padding:3px 8px;border-radius:8px;font-weight:900;font-size:12px}
+.badge.SSS{background:var(--sss-bg);color:var(--sss)}.badge.SS{background:var(--ss-bg);color:var(--ss)}
+.badge.S{background:var(--s-bg);color:var(--s)}.badge.A{background:var(--a-bg);color:var(--a)}
+.badge.B{background:var(--b-bg);color:var(--b)}.badge.C{background:var(--c-bg);color:var(--c)}
+.dem{display:inline-flex;align-items:center;gap:6px;font-weight:800}
+.dem .bar{width:54px;height:7px;border-radius:9px;background:#efe6f6;overflow:hidden}
+.dem .bar i{display:block;height:100%;border-radius:9px}
+.trend{font-weight:800;font-size:12.5px}
+.trend.Rising{color:#2e7d32}.trend.Hyped{color:#ad1457}.trend.Declining{color:#c62828}
+.trend.Overpriced{color:#e65100}.trend.New{color:#1565c0}.trend.Gatekept{color:#6a1b9a}
+.basis{font-style:italic;font-weight:700;font-size:12.5px}
+.basis.chat{color:#2e7d32}.basis.list{color:#1565c0}.basis.estimate{color:#9e9e9e}
+.verdict{display:inline-block;padding:3px 9px;border-radius:8px;font-weight:800;font-size:12px;background:#fff3cd}
+.verdict.win{background:#c8f0d2}.verdict.loss{background:#f8d7da}.verdict.mid{background:#fde2c8}
+.src{font-size:11.5px;color:var(--muted);margin-top:3px;font-weight:600}
+.count{font-size:13px;color:var(--muted);font-weight:700;margin-left:auto}
+.empty,.status{text-align:center;color:var(--muted);padding:30px 10px;font-weight:700}
+
+/* about */
+.about h2{color:var(--purple);font-size:18px;margin:18px 0 8px}
+.about h2:first-child{margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.box{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line)}
+.box b{color:var(--pink-d)}
+.box p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tiers .box{display:flex;gap:10px;align-items:flex-start}
+.note{margin-top:16px;text-align:center;font-style:italic;color:var(--pink-d);font-weight:700}
+
+footer{text-align:center;margin-top:26px;color:var(--muted);font-size:13px;font-weight:600}
+footer b{color:var(--purple)}
+
+/* mobile: rows become cards */
+@media (max-width:760px){
+  .panel{padding:12px;border-radius:18px}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px;position:relative}
+  tr:hover td{background:none}
+  td{border:0;padding:3px 0;text-align:left}
+  td[data-k]:before{content:attr(data-k);display:inline-block;min-width:92px;font-size:11.5px;font-weight:800;color:var(--purple);text-transform:uppercase;letter-spacing:.04em}
+  td.name{font-size:16px;padding-right:60px}
+  td.tiercell{position:absolute;top:10px;right:12px;width:auto}
+  td.notes{max-width:none;margin-top:4px}
+}
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+<div class="wrap">
+  <header>
+    <div class="kicker">Anime Crusaders X</div>
+    <h1><span class="spark">✦</span> ACX VALUE LIST <span class="spark">✦</span></h1>
+    <p class="sub">A community value list built from real trade ads, not guesses: what people offer, what they ask for, and how often each unit is wanted vs. offered.</p>
+    <div class="byline">Made by wxkillz <span id="updated">· Updated Dec 4, 2026</span></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="units" class="on">🌸 Units</button>
+    <button data-tab="stats">📊 Stat Values</button>
+    <button data-tab="evo">🧪 Evo Items</button>
+    <button data-tab="bundles">📦 Bundles</button>
+    <button data-tab="skins">🎨 Skins</button>
+    <button data-tab="sleepers">💤 Sleepers</button>
+    <button data-tab="wl">⚖️ W/L Checks</button>
+    <button data-tab="about">📖 How it works</button>
+  </nav>
+
+  <main class="panel">
+    <div class="tools" id="tools">
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6a1b9a" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Search units, items, skins…" autocomplete="off"></label>
+      <div class="chips" id="chips"></div>
+      <select class="sort" id="sort" aria-label="Sort">
+        <option value="value">Sort: Value</option>
+        <option value="demand">Sort: Demand</option>
+        <option value="name">Sort: A–Z</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="view"><div class="status">Loading values…</div></div>
+  </main>
+
+  <footer>Values are a guide, not a rule. Trades always come down to what both sides agree on.<br><b>Made by wxkillz</b></footer>
+</div>
+
+<script>
+// ---- data source: the public Google Sheet (edit the sheet and the site updates) ----
+const SHEET = "1qSpxVYc17BRAjrX4yF0HGuzRPv9-uAhdK5j4M5Dhh3c";
+const SRC = {
+  units:   {gid:1,  range:"A6:K400"},
+  stats:   {gid:6,  range:"A6:E200"},
+  evo:     {gid:7,  range:"A6:E200"},
+  bundles: {gid:8,  range:"A6:E200"},
+  skins:   {gid:9,  range:"A6:E200"},
+  sleepers:{gid:10, range:"A5:F300"},
+  wl:      {gid:11, range:"A5:F200"},
+  meta:    {gid:1,  range:"A3:A3"},
+};
+const url = s => `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=0&gid=${s.gid}&range=${s.range}`;
+
+function parseCSV(t){
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){ if(c=='"'){ if(t[i+1]=='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c=='"') q=true; else if(c==','){row.push(f);f=""}
+    else if(c=='\n'){row.push(f);rows.push(row);row=[];f=""} else if(c!='\r') f+=c;
+  }
+  if(f!==""||row.length){row.push(f);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()!==""));
+}
+const num = v => { const n=parseFloat(String(v).replace(/[^0-9.\-]/g,"")); return isNaN(n)?null:n };
+const fmt = n => n==null?"—":Math.round(n).toLocaleString("en-US");
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const cache={};
+async function load(key){
+  if(cache[key]) return cache[key];
+  const r=await fetch(url(SRC[key]),{cache:"no-store"});
+  if(!r.ok) throw new Error(r.status);
+  return cache[key]=parseCSV(await r.text());
+}
+
+// ---- rendering ----
+const view=document.getElementById("view"), q=document.getElementById("q"),
+      chips=document.getElementById("chips"), sortSel=document.getElementById("sort"),
+      count=document.getElementById("count"), tools=document.getElementById("tools");
+let tab="units", tierFilter="All";
+
+function demand(d){
+  if(d==null) return "—";
+  const p=Math.max(0,Math.min(10,d))*10, col=d>=7?"#43a047":d>=4?"#f9a825":"#e57373";
+  return `<span class="dem">${d}<span class="bar"><i style="width:${p}%;background:${col}"></i></span></span>`;
+}
+function verdictClass(v){v=v.toLowerCase(); if(v.includes("loss")&&v.includes("fair"))return"mid"; if(v.includes("loss"))return"loss"; if(v.includes("win"))return"win"; return""}
+const match = (...parts) => { const s=q.value.trim().toLowerCase(); return !s || parts.join(" ").toLowerCase().includes(s) };
+
+function sortRows(rows,vk,dk,nk){
+  const m=sortSel.value;
+  return rows.slice().sort((a,b)=> m=="name" ? String(a[nk]).localeCompare(b[nk]) : m=="demand" ? (b[dk]??-1)-(a[dk]??-1) : (b[vk]??-1)-(a[vk]??-1));
+}
+
+const R = {
+  async units(){
+    const rows=(await load("units")).map(r=>({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),chat:num(r[4]),list:num(r[5]),march:num(r[6]),trend:r[8],lf:r[9],notes:r[10]})).filter(r=>r.name);
+    let list=rows.filter(r=>match(r.name,r.notes,r.tier) && (tierFilter=="All" || (tierFilter=="B/C"?["B","C"].includes(r.tier):tierFilter=="SSS/SS"?["SSS","SS"].includes(r.tier):r.tier==tierFilter)));
+    list=sortRows(list,"value","demand","name");
+    count.textContent=`${list.length} of ${rows.length}`;
+    if(!list.length) return `<div class="empty">No units match that search.</div>`;
+    return `<table><thead><tr><th>Tier</th><th class="l">Name</th><th>Value</th><th>Demand</th><th>Trend</th><th>LF / Offering</th><th class="l">Notes</th></tr></thead><tbody>${
+      list.map(r=>{
+        const src=[r.chat!=null?`Chat ${fmt(r.chat)}`:"",r.list!=null?`List ${fmt(r.list)}`:"",r.march!=null?`March ${fmt(r.march)}`:""].filter(Boolean).join(" · ");
+        return `<tr><td class="tiercell"><span class="badge ${esc(r.tier)}">${esc(r.tier)}</span></td>
+        <td class="l name">${esc(r.name)}${src?`<div class="src">${src}</div>`:""}</td>
+        <td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td>
+        <td data-k="Trend"><span class="trend ${esc(r.trend)}">${esc(r.trend||"—")}</span></td>
+        <td data-k="LF / Offer">${esc(r.lf||"—")}</td><td class="notes">${esc(r.notes)}</td></tr>`}).join("")}</tbody></table>`;
+  },
+  async stats(){
+    const rows=(await load("stats")).map(r=>({stat:r[0],roll:r[1],value:num(r[2]),demand:num(r[3]),notes:r[4]})).filter(r=>r.stat);
+    const list=rows.filter(r=>match(r.stat,r.roll,r.notes)); count.textContent=`${list.length} rows`;
+    return `<table><thead><tr><th class="l">Stat</th><th>Roll</th><th>Value</th><th>Demand</th><th class="l">Notes</th></tr></thead><tbody>${
+      list.map(r=>`<tr><td class="l name">${esc(r.stat)}</td><td data-k="Roll">${esc(r.roll)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
+  },
+  async simple(key){
+    const rows=(await load(key)).map(r=>({name:r[0],value:num(r[1]),demand:num(r[2]),basis:r[3],notes:r[4]})).filter(r=>r.name);
+    let list=sortRows(rows.filter(r=>match(r.name,r.notes)),"value","demand","name"); count.textContent=`${list.length} of ${rows.length}`;
+    return `<table><thead><tr><th class="l">Name</th><th>Value</th><th>Demand</th><th>Basis</th><th class="l">Notes</th></tr></thead><tbody>${
+      list.map(r=>`<tr><td class="l name">${esc(r.name)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td data-k="Basis"><span class="basis ${esc(r.basis)}">${esc(r.basis)}</span></td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
+  },
+  evo(){return R.simple("evo")}, bundles(){return R.simple("bundles")}, skins(){return R.simple("skins")},
+  async sleepers(){
+    const rows=(await load("sleepers")).slice(1).map(r=>({name:r[0],value:num(r[1]),demand:num(r[2]),lf:r[3],asked:r[4],notes:r[5]})).filter(r=>r.name);
+    let list=sortRows(rows.filter(r=>match(r.name,r.asked,r.notes)),"value","demand","name"); count.textContent=`${list.length} of ${rows.length}`;
+    return `<table><thead><tr><th class="l">Name</th><th>Value</th><th>Demand</th><th>LF / Offering (March)</th><th class="l">What people asked</th><th class="l">Notes</th></tr></thead><tbody>${
+      list.map(r=>`<tr><td class="l name">${esc(r.name)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td data-k="LF / Offer">${esc(r.lf)}</td><td class="notes" style="color:var(--ink)">${esc(r.asked)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
+  },
+  async wl(){
+    const rows=(await load("wl")).slice(1).map(r=>({trade:r[0],w:r[1],m:r[2],l:r[3],v:r[4],says:r[5]})).filter(r=>r.trade);
+    const list=rows.filter(r=>match(r.trade,r.says,r.v)); count.textContent=`${list.length} votes`;
+    return `<p class="src" style="margin:0 0 10px">Votes from #win-or-lose, from the poster's side (W = they come out ahead). A sanity check only.</p>
+    <table><thead><tr><th class="l">Trade (gives → gets)</th><th>W</th><th>M</th><th>L</th><th>Verdict</th><th class="l">What it says</th></tr></thead><tbody>${
+      list.map(r=>`<tr><td class="l name">${esc(r.trade)}</td><td data-k="W">${esc(r.w)}</td><td data-k="M">${esc(r.m)}</td><td data-k="L">${esc(r.l)}</td><td data-k="Verdict"><span class="verdict ${verdictClass(r.v)}">${esc(r.v)}</span></td><td class="notes">${esc(r.says)}</td></tr>`).join("")}</tbody></table>`;
+  },
+  about(){
+    count.textContent="";
+    const T=[["SSS","30,000+","Leaderboard shinies with only a few dozen copies."],["SS","6,000 – 30,000","Top shinies: Dio, Reze, Witch, Alucard, Pucci, Gilgamesh, Law…"],["S","3,500 – 6,000","Strong shinies and leaderboard units."],["A","500 – 3,500","The everyday market: Gilgamesh, Dio, Pucci, passes, mid shinies."],["B","150 – 500","Small trade pieces and adds."],["C","under 150","Little to no demand. Use as adds."]];
+    return `<div class="about">
+      <h2>How values work</h2><div class="grid">
+        <div class="box"><b>Value</b><p>One number per unit, on the same scale as the old community list (1 Battlepass = 800). It averages recent chat prices, the AC Value List and older chat history wherever each exists.</p></div>
+        <div class="box"><b>Demand</b><p>1–10. How many traders are looking for it compared with how many are offering it. 7+ is easy to trade; 3 or less is hard to move.</p></div>
+        <div class="box"><b>LF / Offering</b><p>Number of different traders looking for it / offering it in recent ads (each person counted once).</p></div>
+        <div class="box"><b>Trend</b><p>Rising, Hyped, Stable, Declining or Overpriced, compared with the previous community list.</p></div>
+        <div class="box"><b>Estimates</b><p>Items with no clear trade yet (mostly low tiers, rare bundles and skins) are marked as estimates in their notes.</p></div>
+      </div>
+      <h2>Tiers</h2><div class="tiers">${T.map(t=>`<div class="box"><span class="badge ${t[0]}">${t[0]}</span><div><b style="color:var(--ink)">${t[1]}</b><p style="margin-top:2px">${t[2]}</p></div></div>`).join("")}</div>
+      <h2>Data</h2><div class="grid">
+        <div class="box"><b>Recent ads</b><p>~430 trade ads from #trading, #trading-2, #exclusive-trading, #booster-trading and #artist-trading (Nov 19 – Dec 4, 2026).</p></div>
+        <div class="box"><b>History</b><p>5,027 messages from #trading and #trading-2 (March 2026), used as a long-run baseline.</p></div>
+        <div class="box"><b>Community list</b><p>The AC Value List (updated 11/23/26), blended in where it has a number.</p></div>
+        <div class="box"><b>Votes</b><p>#win-or-lose posts and their W / M / L votes.</p></div>
+      </div>
+      <p class="note">Values are a guide, not a rule. Trades always come down to what both sides agree on.</p></div>`;
+  }
+};
+
+const TIERS=["All","SSS/SS","S","A","B/C"];
+function drawChips(){
+  chips.innerHTML = tab=="units" ? TIERS.map(t=>`<button class="chip ${t==tierFilter?"on":""}" data-t="${t.split("/")[0]=="All"?"":t.split("/")[0]}" data-f="${t}">${t}</button>`).join("") : "";
+}
+async function render(){
+  tools.style.display = tab=="about" ? "none" : "";
+  sortSel.style.display = ["units","evo","bundles","skins","sleepers"].includes(tab) ? "" : "none";
+  drawChips();
+  try{ view.innerHTML = await R[tab](); }
+  catch(e){ view.innerHTML=`<div class="status">Couldn't load the values right now. Refresh the page in a moment.</div>`; console.error(e); }
+}
+
+document.getElementById("tabs").onclick=e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b));
+  tab=b.dataset.tab; history.replaceState(null,"","#"+tab); render();
+};
+chips.onclick=e=>{const b=e.target.closest(".chip"); if(!b) return; tierFilter=b.dataset.f; render();};
+let tmr; q.oninput=()=>{clearTimeout(tmr); tmr=setTimeout(render,120)};
+sortSel.onchange=render;
+
+// open tab from link (#skins etc.)
+const h=location.hash.slice(1); if(R[h] && h!=="simple"){ tab=h; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab==h)); }
+render();
+load("meta").then(r=>{ const t=(r[0]||[])[0]||""; const m=t.match(/Updated[^·]*$/i); if(m) document.getElementById("updated").textContent="· "+m[0].trim(); }).catch(()=>{});
+
+// petals
+const P=document.getElementById("petals");
+for(let i=0;i<16;i++){const p=document.createElement("i");p.className="petal";
+  p.style.left=Math.random()*100+"vw";p.style.setProperty("--dx",(Math.random()*200-100)+"px");
+  p.style.animationDuration=(9+Math.random()*10)+"s";p.style.animationDelay=(-Math.random()*18)+"s";
+  p.style.transform=`scale(${.6+Math.random()*.8})`;P.appendChild(p);}
+</script>
+</body>
+</html>
