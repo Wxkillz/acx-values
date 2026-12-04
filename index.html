@@ -66,8 +66,8 @@ nav.tabs button.on{background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font:inherit;font-weight:800;font-size:13px;border:2px solid transparent;cursor:pointer;padding:6px 12px;border-radius:999px;background:#f3ecfb;color:var(--purple)}
 .chip.on{border-color:currentColor}
-.chip[data-t=SSS]{background:var(--sss-bg);color:var(--sss)}.chip[data-t=SS]{background:var(--ss-bg);color:var(--ss)}
-.chip[data-t=S]{background:var(--s-bg);color:var(--s)}.chip[data-t=A]{background:var(--a-bg);color:var(--a)}
+.chip[data-t=SSS]{background:linear-gradient(115deg,#ffb300,#ff6fb5,#b44dff);color:#fff}.chip[data-t=SS]{background:linear-gradient(115deg,#7b2ff7,#c04dff);color:#fff}
+.chip[data-t=S]{background:linear-gradient(115deg,#ff3d5a,#ff7a59);color:#fff}.chip[data-t=A]{background:var(--a-bg);color:var(--a)}
 .chip[data-t=B]{background:var(--b-bg);color:var(--b)}.chip[data-t=C]{background:var(--c-bg);color:var(--c)}
 select.sort{font:inherit;font-weight:700;font-size:13px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--purple)}
 
@@ -80,10 +80,22 @@ td.l,th.l{text-align:left}
 td.name{font-weight:800}
 td.val{font-weight:900;color:var(--purple);font-size:15px;white-space:nowrap}
 td.notes{text-align:left;color:var(--muted);font-size:12.5px;line-height:1.35;max-width:420px}
-.badge{display:inline-block;min-width:38px;padding:3px 8px;border-radius:8px;font-weight:900;font-size:12px}
-.badge.SSS{background:var(--sss-bg);color:var(--sss)}.badge.SS{background:var(--ss-bg);color:var(--ss)}
-.badge.S{background:var(--s-bg);color:var(--s)}.badge.A{background:var(--a-bg);color:var(--a)}
-.badge.B{background:var(--b-bg);color:var(--b)}.badge.C{background:var(--c-bg);color:var(--c)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:24px;padding:0 9px;border-radius:7px;
+  font-weight:900;font-size:12.5px;letter-spacing:.06em;font-style:italic;position:relative;
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);text-shadow:0 1px 0 #0003}
+.badge.SSS{color:#fff;background:linear-gradient(115deg,#ffb300 0%,#ff6fb5 45%,#b44dff 100%);
+  box-shadow:0 0 0 1px #fff6 inset;filter:drop-shadow(0 0 5px #ff6fb5aa);overflow:hidden}
+.badge.SSS::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#fff9 45%,transparent 60%);
+  transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+.badge.SSS::after{content:"✦";position:absolute;right:3px;top:-1px;font-size:8px;font-style:normal;color:#fff}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.badge.SS{color:#fff;background:linear-gradient(115deg,#7b2ff7 0%,#c04dff 55%,#ff7ad9 100%);filter:drop-shadow(0 0 4px #a64dffaa)}
+.badge.S{color:#fff;background:linear-gradient(115deg,#ff3d5a 0%,#ff7a59 100%);filter:drop-shadow(0 0 3px #ff3d5a77)}
+.badge.A{color:#a33d00;background:linear-gradient(115deg,#ffd28a,#ffb366)}
+.badge.B{color:#0d47a1;background:linear-gradient(115deg,#bfe0ff,#9cc9ff)}
+.badge.C{color:#4a4a55;background:#e3e1ea;text-shadow:none}
+.badge.A,.badge.B{text-shadow:none}
+@media (prefers-reduced-motion:reduce){.badge.SSS::before{animation:none}}
 .dem{display:inline-flex;align-items:center;gap:6px;font-weight:800}
 .dem .bar{width:54px;height:7px;border-radius:9px;background:#efe6f6;overflow:hidden}
 .dem .bar i{display:block;height:100%;border-radius:9px}
