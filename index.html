@@ -213,6 +213,30 @@ html[data-theme=dark] .badge.C{background:#3a3550;color:#d6d2e6}
 .av.ph.sh{background:linear-gradient(135deg,#ffe0f0,#e9dcff);color:#c2185b}
 html[data-theme=dark] .av.ph.sh{background:linear-gradient(135deg,#4a2346,#33285a);color:#ff9cc8}
 @media (max-width:760px){.av{width:40px;height:40px}}
+
+.ig{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:1px}
+tr.click{cursor:pointer}
+.modal{position:fixed;inset:0;z-index:60;background:#1a0f2a99;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mcard{background:var(--card-solid);color:var(--ink);border-radius:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:20px;position:relative;box-shadow:0 20px 60px #0006;border:1px solid var(--line)}
+.mclose{position:absolute;top:12px;right:12px;border:0;background:var(--thbg);color:var(--purple);width:32px;height:32px;border-radius:10px;font-size:16px;cursor:pointer}
+.mhead{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.mpics{display:flex;gap:8px}
+.mpics figure{margin:0;text-align:center;font-size:10.5px;font-weight:800;color:var(--muted)}
+.mpics img{width:84px;height:84px;border-radius:16px;object-fit:cover;display:block;margin-bottom:3px;box-shadow:0 0 0 3px var(--line)}
+.mtitle h2{margin:0 0 3px;font-size:21px;line-height:1.15}
+.mtitle .ig{font-size:12px}
+.mstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.mstats div{background:var(--thbg);border-radius:12px;padding:8px;text-align:center}
+.mstats b{display:block;font-size:17px;color:var(--purple)}
+.mstats span{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.mnotes{font-size:14px;line-height:1.45;color:var(--ink);margin:6px 0 12px}
+.mhist h3{font-size:14px;margin:12px 0 6px;color:var(--purple)}
+.mhist svg{width:100%;height:120px;display:block;background:var(--thbg);border-radius:12px}
+.mhist ul{list-style:none;padding:0;margin:8px 0 0;font-size:13px}
+.mhist li{padding:5px 0;border-bottom:1px solid var(--line)}
+.mhist li b{white-space:nowrap}
+@media (max-width:760px){.mstats{grid-template-columns:repeat(2,1fr)}.mhead{flex-direction:column;align-items:flex-start}}
 footer{text-align:center;margin-top:26px;color:var(--muted);font-size:13px;font-weight:600}
 footer b{color:var(--purple)}
 
@@ -234,6 +258,7 @@ footer b{color:var(--purple)}
 </head>
 <body>
 <div class="petals" id="petals"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mcard" id="mcard"></div></div>
 <button class="theme" id="theme" aria-label="Toggle dark mode">🌙</button>
 <div class="wrap">
   <header>
@@ -264,7 +289,7 @@ footer b{color:var(--purple)}
   <main class="panel">
     <div class="tools" id="tools">
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6a1b9a" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input id="q" type="search" placeholder="Search units, items, skins…" autocomplete="off"></label>
+        <input id="q" type="search" placeholder="Search units, items, skins… (in-game names work too)" autocomplete="off"></label>
       <div class="chips" id="chips"></div>
       <select class="sort" id="sort" aria-label="Sort">
         <option value="value">Sort: Value</option>
@@ -341,14 +366,14 @@ const R = {
   async units(){
     await changes(); const dm=deltaMap();
     const rows=(await load("units")).map(r=>({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),trend:r[4],lf:r[5],notes:r[6]})).filter(r=>r.name);
-    let list=rows.filter(r=>match(r.name,r.notes,r.tier) && (tierFilter=="All" || (tierFilter=="B/C"?["B","C"].includes(r.tier):tierFilter=="SSS/SS"?["SSS","SS"].includes(r.tier):r.tier==tierFilter)));
+    let list=rows.filter(r=>match(r.name,r.notes,r.tier,aliasText(r.name)) && (tierFilter=="All" || (tierFilter=="B/C"?["B","C"].includes(r.tier):tierFilter=="SSS/SS"?["SSS","SS"].includes(r.tier):r.tier==tierFilter)));
     list=sortRows(list,"value","demand","name");
     count.textContent=`${list.length} of ${rows.length}`;
     if(!list.length) return `<div class="empty">No units match that search.</div>`;
     return `<table><thead><tr><th>Tier</th><th class="l">Name</th><th>Value</th><th>Demand</th><th>Trend</th><th>LF / Offering</th><th class="l">Notes</th></tr></thead><tbody>${
       list.map(r=>{
-        return `<tr><td class="tiercell"><span class="badge ${esc(r.tier)}">${esc(r.tier)}</span></td>
-        <td class="l name"><span class="nmw">${av(r.name)}<span>${esc(r.name)}${delta(r.name,dm)}</span></span></td>
+        return `<tr class="click" data-unit="${esc(r.name)}"><td class="tiercell"><span class="badge ${esc(r.tier)}">${esc(r.tier)}</span></td>
+        <td class="l name"><span class="nmw">${av(r.name)}<span>${esc(r.name)}${delta(r.name,dm)}${ingame(r.name)&&ingame(r.name).replace(/^Shiny /,"")!==r.name.replace(/^Shiny /,"")?`<small class="ig">in-game: ${esc(ingame(r.name))}</small>`:""}</span></span></td>
         <td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td>
         <td data-k="Trend"><span class="trend ${esc(r.trend)}">${esc(r.trend||"—")}</span></td>
         <td data-k="LF / Offer">${esc(r.lf||"—")}</td><td class="notes">${esc(r.notes)}</td></tr>`}).join("")}</tbody></table>`;
@@ -371,9 +396,9 @@ const R = {
   async sleepers(){
     await changes(); const dm=deltaMap();
     const rows=(await load("sleepers")).filter(r=>r[0]!=="Name").map(r=>({name:r[0],value:num(r[1]),demand:num(r[2]),lf:r[3],asked:r[4],notes:r[5]})).filter(r=>r.name);
-    let list=sortRows(rows.filter(r=>match(r.name,r.asked,r.notes)),"value","demand","name"); count.textContent=`${list.length} of ${rows.length}`;
+    let list=sortRows(rows.filter(r=>match(r.name,r.asked,r.notes,aliasText(r.name))),"value","demand","name"); count.textContent=`${list.length} of ${rows.length}`;
     return `<table><thead><tr><th class="l">Name</th><th>Value</th><th>Demand</th><th>LF / Offering (March)</th><th class="l">What people asked</th><th class="l">Notes</th></tr></thead><tbody>${
-      list.map(r=>`<tr><td class="l name"><span class="nmw">${av(r.name)}<span>${esc(r.name)}${delta(r.name,dm)}</span></span></td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td data-k="LF / Offer">${esc(r.lf)}</td><td class="notes" style="color:var(--ink)">${esc(r.asked)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
+      list.map(r=>`<tr class="click" data-sleeper="${esc(r.name)}"><td class="l name"><span class="nmw">${av(r.name)}<span>${esc(r.name)}${delta(r.name,dm)}${ingame(r.name)&&ingame(r.name).replace(/^Shiny /,"")!==r.name.replace(/^Shiny /,"")?`<small class="ig">in-game: ${esc(ingame(r.name))}</small>`:""}</span></span></td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td data-k="LF / Offer">${esc(r.lf)}</td><td class="notes" style="color:var(--ink)">${esc(r.asked)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
   },
   async wl(){
     const rows=(await load("wl")).filter(r=>!/^Trade \(/.test(r[0])).map(r=>({trade:r[0],w:r[1],m:r[2],l:r[3],v:r[4],says:r[5]})).filter(r=>r.trade);
@@ -427,6 +452,25 @@ const IMG={"Shiny Morell":"shiny-morell","Morell":"morell","Shiny Hero X":"shiny
 function av(name){ const k=IMG[name];
   return k?`<img class="av" src="units/${k}.webp?v=1" alt="" loading="lazy" width="34" height="34">`:""; }
 
+
+const IMG_FILES=new Set(["alucard", "android-21", "blur", "broly", "cell", "chrollo", "dio-over-heaven", "esdeath", "frieren", "geto", "gilgamesh", "hero-x", "hidan", "hikari", "hisoka", "igris", "jiren", "jolyne", "jotaro", "katakuri", "kayt", "killua", "kurumi", "law", "morell", "nagumo", "pucci", "reigen", "reze", "rias", "rio", "rohan", "saiki-k", "senku", "shadow", "shiny-alucard", "shiny-android-21", "shiny-blur", "shiny-broly", "shiny-cell", "shiny-chrollo", "shiny-cid-shadow", "shiny-dio-over-heaven", "shiny-esdeath", "shiny-frieren", "shiny-geto", "shiny-gilgamesh", "shiny-hero-x", "shiny-hidan", "shiny-hikari", "shiny-hisoka", "shiny-igris", "shiny-jiren", "shiny-jolyne", "shiny-jotaro", "shiny-katakuri", "shiny-kayt", "shiny-killua", "shiny-kurumi", "shiny-law", "shiny-morell", "shiny-nagumo", "shiny-pucci-mih", "shiny-reigen", "shiny-reze", "shiny-rias", "shiny-rio", "shiny-rohan", "shiny-saiki-k", "shiny-senku", "shiny-sinbad", "shiny-space-drifter", "shiny-space-hand", "shiny-sung-jin-woo", "shiny-sweet-witch", "shiny-tengen", "shiny-toshiru", "shiny-yamamoto", "sinbad", "space-drifter", "space-hand", "sung-jin-woo", "sweet-witch", "tengen", "toshiru", "yamamoto"]);
+// ---- in-game names, matched by picture key ----
+const INGAME={morell:"Morell","hero-x":"✕ (Hero X)","space-drifter":"Space Drifter","saiki-k":"Psyki",gilgamesh:"Gilgamesh (The Golden King)",
+ "dio-over-heaven":"Beyond Heaven","cid-shadow":"Shadow (Atomic)",shadow:"Shadow (Atomic)",broly:"Brulo (Rage)",reze:"Rose (Fallen Blossom)",alucard:"Dracula (Vampire King)",
+ "pucci-mih":"Puci (Made in Heaven)",pucci:"Puci (Made in Heaven)",law:"Lao (Heart)",rio:"Rio",rohan:"Heavenly Author",sinbad:"Sin (Seven Seas)","space-hand":"Space Hand",
+ tengen:"Tengin (God of Echoes)",kurumi:"Kurimi (Time Queen)",chrollo:"Chrolla (Phantom)",jotaro:"Jootaru (The World)",hisoka:"Joker (Magician)",
+ "sweet-witch":"Sweet Witch",reigen:"Reijin (Strongest Esper)",yamamoto:"Yomomoto (Inferno)","android-21":"Twenty One",kayt:"Kayt (Crazy Slots)",
+ nagumo:"Nagu (Blade Trickster)",katakuri:"Karakuri (Mochi Prince)",cell:"Call (Ultra Perfect)",jolyne:"Jolin (Stone Fate)","sung-jin-woo":"Sun Woo (System)",
+ esdeath:"Esdead (Ice Empress)",hidan:"Hidoh (Deathless Reaper)",senku:"Kensu",igris:"Igrith (Blood Commander)",rias:"Ries (Crimson Princess)",blur:"Blur (Charming Cat)",
+ jiren:"Jiro",hikari:"Hikari (Jackpot)",geto:"Getu",toshiru:"Toshiru (Glacial Captain)",frieren:"Freeran (Timeless Mage)",killua:"Killa (Godspeed)"};
+// extra nicknames people type in chat
+const NICK={gilgamesh:"gilga gil glig",alucard:"alu drac",pucci:"puchi pucchi puci mih","pucci-mih":"puchi pucchi puci mih",hidan:"hidoh hido",kurumi:"kurim kurimi kuromi",
+ "dio-over-heaven":"dio oh",esdeath:"esdead",chrollo:"chrolla chrolo",jotaro:"jootaru",hikari:"hakari",law:"lao",nagumo:"nagu",broly:"broli brulo",
+ "android-21":"21 twenty one","sung-jin-woo":"sjw sun woo jinwoo",tengen:"tengin uzui",cell:"call","saiki-k":"psyki saiki",reze:"rose","space-drifter":"spike"};
+const baseKey=name=>{ const k=IMG[name]; return k?k.replace(/^shiny-/,""):null; };
+const ingame=name=>{ const b=baseKey(name); return b&&INGAME[b]?((/^Shiny /.test(name)?"Shiny ":"")+INGAME[b]):""; };
+const aliasText=name=>{ const b=baseKey(name); return b?[INGAME[b]||"",NICK[b]||""].join(" "):""; };
+
 // ---- recent changes ----
 let CH=null;
 async function changes(){ if(CH) return CH; try{ CH=(await load("changes")).filter(r=>r[1]&&r[0]!=="Date").map(r=>({date:r[0],name:r[1],from:num(r[2]),to:num(r[3]),why:r[4]})); }catch(e){ CH=[]; } return CH; }
@@ -439,6 +483,43 @@ R.changes=async function(){
   return days.map(d=>`<div class="chg-day"><h3>${esc(d.date)}</h3>${d.items.map(c=>{const up=(c.to??0)>(c.from??0);
     return `<div class="chg"><span class="it">${esc(c.name)}</span><span class="mv"><span class="from">${fmt(c.from)}</span><span class="${up?"up":"down"}">${up?"▲":"▼"} ${fmt(c.to)}</span></span><span class="why">${esc(c.why)}</span></div>`}).join("")}</div>`).join("");
 };
+
+
+// ---- unit details pop-up ----
+function historyFor(name){ return (CH||[]).filter(c=>c.name===name).slice().reverse(); } // oldest first
+function chart(h,now){
+  const pts=[h[0].from,...h.map(c=>c.to)]; if(now!=null && pts[pts.length-1]!==now) pts.push(now);
+  if(pts.length<2) return "";
+  const W=480,H=120,P=22, mn=Math.min(...pts), mx=Math.max(...pts), rng=(mx-mn)||1;
+  const xy=pts.map((v,i)=>[P+i*(W-2*P)/(pts.length-1), H-P-(v-mn)/rng*(H-2*P)]);
+  const up=pts[pts.length-1]>=pts[0], col=up?"#2e9d48":"#d33a3a";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" points="${xy.map(p=>p.join(",")).join(" ")}"/>${xy.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${col}"/><text x="${p[0]}" y="${p[1]-8}" font-size="11" font-weight="800" text-anchor="${i==0?"start":i==xy.length-1?"end":"middle"}" fill="currentColor">${fmt(pts[i])}</text>`).join("")}</svg>`;
+}
+function openModal(r,kind){
+  const k=IMG[r.name], b=baseKey(r.name), shiny=/^Shiny /.test(r.name);
+  const pics=[]; if(b){ if(IMG_FILES.has(b)) pics.push([b,"Normal"]); if(IMG_FILES.has("shiny-"+b)) pics.push(["shiny-"+b,"Shiny"]); }
+  if(!pics.length && k) pics.push([k,""]);
+  const h=historyFor(r.name);
+  const stats=kind==="unit"
+    ? [["Value",fmt(r.value)],["Demand",r.demand??"—"],["Trend",esc(r.trend||"—")],["LF / Offer",esc(r.lf||"—")]]
+    : [["Value",fmt(r.value)],["Demand",r.demand??"—"],["LF / Offer",esc(r.lf||"—")],["Tier","Sleeper"]];
+  document.getElementById("mcard").innerHTML=`<button class="mclose" aria-label="Close">✕</button>
+    <div class="mhead">${pics.length?`<div class="mpics">${pics.map(([f,l])=>`<figure><img src="units/${f}.webp?v=1" alt="">${l}</figure>`).join("")}</div>`:""}
+      <div class="mtitle">${kind==="unit"?`<span class="badge ${esc(r.tier)}">${esc(r.tier)}</span>`:""}<h2>${esc(r.name)}</h2>${ingame(r.name)?`<span class="ig">In-game: ${esc(ingame(r.name))}</span>`:""}</div></div>
+    <div class="mstats">${stats.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+    ${r.asked?`<p class="mnotes"><b>What people asked:</b> ${esc(r.asked)}</p>`:""}
+    ${r.notes?`<p class="mnotes">${esc(r.notes)}</p>`:""}
+    <div class="mhist"><h3>Value history</h3>${h.length?chart(h,r.value)+`<ul>${h.slice().reverse().map(c=>`<li><b>${esc(c.date)}:</b> ${fmt(c.from)} → <b class="${c.to>c.from?"up":"down"}">${fmt(c.to)}</b> · ${esc(c.why)}</li>`).join("")}</ul>`:`<p class="mnotes" style="color:var(--muted)">No changes logged yet. This value has held steady.</p>`}</div>`;
+  document.getElementById("modal").classList.add("open"); document.body.style.overflow="hidden";
+}
+function closeModal(){ document.getElementById("modal").classList.remove("open"); document.body.style.overflow=""; }
+document.getElementById("modal").addEventListener("click",e=>{ if(e.target.id==="modal"||e.target.closest(".mclose")) closeModal(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+view.addEventListener("click",async e=>{
+  const tr=e.target.closest("tr.click"); if(!tr) return;
+  if(tr.dataset.unit){ const r=(await load("units")).find(x=>x[1]===tr.dataset.unit); if(r) openModal({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),trend:r[4],lf:r[5],notes:r[6]},"unit"); }
+  else if(tr.dataset.sleeper){ const r=(await load("sleepers")).find(x=>x[0]===tr.dataset.sleeper); if(r) openModal({name:r[0],value:num(r[1]),demand:num(r[2]),lf:r[3],asked:r[4],notes:r[5]},"sleeper"); }
+});
 
 // ---- trade calculator ----
 let CAT=null; const calc={give:[],get:[]};
@@ -504,7 +585,7 @@ function initCalc(){
   view.querySelectorAll("[data-in]").forEach(inp=>{
     const k=inp.dataset.in, box=document.getElementById("sg-"+k); let hi=0, list=[];
     const show=()=>{ const t=inp.value.trim().toLowerCase();
-      list = t ? CAT.filter(x=>x.name.toLowerCase().includes(t)).sort((a,b)=>(a.name.toLowerCase().startsWith(t)?0:1)-(b.name.toLowerCase().startsWith(t)?0:1)||b.value-a.value).slice(0,40) : CAT.slice(0,40);
+      list = t ? CAT.filter(x=>(x.name+" "+aliasText(x.name)).toLowerCase().includes(t)).sort((a,b)=>(a.name.toLowerCase().startsWith(t)?0:1)-(b.name.toLowerCase().startsWith(t)?0:1)||b.value-a.value).slice(0,40) : CAT.slice(0,40);
       hi=0; box.innerHTML=list.map((x,i)=>`<button data-n="${esc(x.name)}" class="${i==0?"hl":""}"><span>${esc(x.name)}<br><span class="k">${esc(x.kind)}</span></span><span class="v">${fmt(x.value)}</span></button>`).join("")||`<div class="empty-side">No match</div>`;
       box.classList.add("open"); };
     const pick=n=>{ const ex=calc[k].find(x=>x.n===n); ex?ex.q++:calc[k].push({n,q:1}); inp.value=""; box.classList.remove("open"); drawCalc(); inp.blur(); };
@@ -551,7 +632,7 @@ sortSel.onchange=render;
 function fromHash(){ const h=location.hash.slice(1).split("?")[0]; if(R[h] && h!=="simple"){ tab=h; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab==h)); } }
 fromHash(); render();
 addEventListener("hashchange",()=>{fromHash();render();});
-load("meta").then(r=>{ const t=(r[0]||[])[0]||""; const m=t.match(/Updated[^·]*$/i); if(m) document.getElementById("updated").textContent="· "+m[0].trim(); }).catch(()=>{});
+changes().then(c=>{ const d=(c.find(x=>x.date)||{}).date; if(d) document.getElementById("updated").textContent="· Updated "+d; else return load("meta").then(r=>{ const t=(r[0]||[])[0]||""; const m=t.match(/Updated[^·]*$/i); if(m) document.getElementById("updated").textContent="· "+m[0].trim(); }); }).catch(()=>{});
 
 // tab bar overflow fade
 const trow=document.querySelector(".tabrow");
