@@ -54,10 +54,13 @@ h1 .spark{color:#e0457b;-webkit-text-fill-color:#e0457b;font-size:.6em;vertical-
 .byline span{color:var(--muted);font-weight:600}
 
 nav.tabs{position:sticky;top:10px;z-index:30;margin:18px auto 16px;max-width:100%;display:flex;justify-content:center}
-.tabrow{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:4px;padding:6px;border-radius:18px;overflow-x:auto;scrollbar-width:none;
+.tabrow{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:4px;padding:6px;border-radius:18px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#c2185b80 transparent;
   background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--navline);
   box-shadow:0 8px 30px #6a1b9a1f}
-.tabrow::-webkit-scrollbar{display:none}
+.tabrow::-webkit-scrollbar{height:6px}
+.tabrow::-webkit-scrollbar-track{background:transparent;margin:0 14px}
+.tabrow::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#e0457b,#9c27b0);border-radius:999px}
+.tabrow.ovf{padding-bottom:8px}
 .tabrow button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:800;font-size:13.5px;border:0;cursor:pointer;
   padding:9px 11px;border-radius:13px;background:transparent;color:var(--tabtxt);transition:background .15s,color .15s}
 .tabrow button .ic{font-size:15px;line-height:1}
@@ -272,6 +275,12 @@ footer b{color:var(--purple)}
 .ideas .empty{font-size:13px;color:var(--muted,#8a6f9e);padding:6px 0 12px}
 @media (max-width:760px){.inv{grid-template-columns:1fr}}
 html[data-theme=dark] .unitsw button:not(.on){color:#d7b8ff}
+.install{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.install ol{margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.6}
+.install .box b{font-size:14px}
+.mobile-only{display:none}
+#install{scroll-margin-top:90px}
+@media (max-width:760px){.install{grid-template-columns:1fr}.mobile-only{display:inline}}
 </style>
 </head>
 <body>
@@ -321,7 +330,7 @@ html[data-theme=dark] .unitsw button:not(.on){color:#d7b8ff}
     <div id="view"><div class="status">Loading values…</div></div>
   </main>
 
-  <footer>Values are a guide, not a rule. Trades always come down to what both sides agree on.<br>Think something's off? <a href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener">Send feedback</a><br><b>Made by wxkillz</b></footer>
+  <footer>Values are a guide, not a rule. Trades always come down to what both sides agree on.<br>Think something's off? <a href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener">Send feedback</a><span class="mobile-only"><br><a href="#about" id="inst-link">📱 How to add this to your home screen</a></span><br><b>Made by wxkillz</b></footer>
 <a class="fb fbfloat" href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener" aria-label="Give feedback">💬 Feedback</a>
 </div>
 
@@ -450,7 +459,14 @@ const R = {
         <div class="box"><b>Community list</b><p>The AC Value List (updated 11/23/26), blended in where it has a number.</p></div>
         <div class="box"><b>Votes</b><p>#win-or-lose posts and their W / M / L votes.</p></div>
       </div>
-      <p class="note">Want it like an app? Use your browser menu (Install app / Add to Home Screen). Totally optional, the site works the same either way.</p>
+      <h2 id="install">📱 Put it on your phone (optional)</h2>
+      <p class="note" style="margin-top:0">Adds an ACX Values icon to your home screen so it opens like an app, full screen, and still shows the last values you loaded when you're offline. Totally optional, the site works the same either way.</p>
+      <div class="install">
+        <div class="box"><b>iPhone / iPad (Safari)</b><ol><li>Open this site in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol></div>
+        <div class="box"><b>Android (Chrome)</b><ol><li>Open this site in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu (top right).</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Install</b> / <b>Add</b>.</li></ol></div>
+        <div class="box"><b>PC (Chrome / Edge)</b><ol><li>Click the install icon at the right of the address bar, or open the browser menu.</li><li>Choose <b>Install ACX Values</b> (Edge: <b>Apps → Install this site as an app</b>).</li></ol></div>
+        <div class="box"><b>Removing it</b><ol><li>Press and hold the icon and choose <b>Remove</b> / <b>Uninstall</b>, like any other app.</li></ol></div>
+      </div>
       <p class="note">Values are a guide, not a rule. Trades always come down to what both sides agree on.</p></div>`;
   }
 };
@@ -689,7 +705,7 @@ async function render(){
   tools.style.display = (tab=="about"||tab=="calc"||tab=="inv") ? "none" : "";
   sortSel.style.display = ["units","evo","bundles","skins","sleepers"].includes(tab) ? "" : "none";
   drawChips();
-  try{ if(VU==="dio") await dioValue(); view.innerHTML = await R[tab](); if(tab==="calc") initCalc(); if(tab==="inv") initInv(); }
+  try{ if(VU==="dio") await dioValue(); view.innerHTML = await R[tab](); if(tab==="calc") initCalc(); if(tab==="inv") initInv(); if(tab==="about"&&wantInstall){ wantInstall=false; setTimeout(()=>document.getElementById("install")?.scrollIntoView({behavior:"smooth",block:"start"}),50); } }
   catch(e){ view.innerHTML=`<div class="status">Couldn't load the values right now. Refresh the page in a moment.</div>`; console.error(e); }
 }
 
@@ -706,11 +722,13 @@ sortSel.onchange=render;
 function fromHash(){ const h=location.hash.slice(1).split("?")[0]; if(R[h] && h!=="simple"){ tab=h; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab==h)); } }
 fromHash(); render();
 addEventListener("hashchange",()=>{fromHash();render();});
+let wantInstall=false; document.getElementById("inst-link").onclick=e=>{ e.preventDefault(); wantInstall=true; if(location.hash==="#about"){ render(); } else location.hash="#about"; };
 changes().then(c=>{ const d=(c.find(x=>x.date)||{}).date; if(d) document.getElementById("updated").textContent="· Updated "+d; else return load("meta").then(r=>{ const t=(r[0]||[])[0]||""; const m=t.match(/Updated[^·]*$/i); if(m) document.getElementById("updated").textContent="· "+m[0].trim(); }); }).catch(()=>{});
 
 // tab bar overflow fade
 const trow=document.querySelector(".tabrow");
 const ovf=()=>{ const o=trow.scrollWidth>trow.clientWidth+2; trow.classList.toggle("ovf",o); trow.classList.toggle("end",o&&trow.scrollLeft+trow.clientWidth>=trow.scrollWidth-4); };
+trow.addEventListener("wheel",e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&trow.scrollWidth>trow.clientWidth){ trow.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
 addEventListener("resize",ovf); trow.addEventListener("scroll",ovf,{passive:true}); ovf();
 // theme toggle
 const tb=document.getElementById("theme");
