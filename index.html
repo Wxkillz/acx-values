@@ -12,6 +12,7 @@
 <link rel="icon" href="favicon-192.png?v=6" sizes="192x192" type="image/png">
 <link rel="icon" href="favicon-32.png?v=6" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -254,6 +255,23 @@ footer b{color:var(--purple)}
   td.tiercell{position:absolute;top:10px;right:12px;width:auto}
   td.notes{max-width:none;margin-top:4px}
 }
+.unitsw{display:inline-flex;align-items:center;gap:4px;margin:10px auto 0;background:var(--card-solid);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 12px;font-size:12px;font-weight:800;color:var(--muted,#8a6f9e)}
+.unitsw span{margin-right:4px}
+.unitsw button{font:inherit;font-weight:800;font-size:12px;border:0;border-radius:999px;padding:5px 12px;cursor:pointer;background:transparent;color:var(--purple)}
+.unitsw button.on{background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff}
+.inv{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.ideas{background:var(--card-solid);border:1px solid var(--line);border-radius:18px;padding:14px}
+.ideas h3{margin:0 0 4px;font-size:15px;color:var(--purple)}
+.ideas p.hint{margin:0 0 10px;font-size:12px;color:var(--muted,#8a6f9e)}
+.ideas ul{list-style:none;margin:0 0 14px;padding:0}
+.ideas li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;font-weight:700}
+.ideas li:first-child{border-top:0}
+.ideas li .nm{flex:1;min-width:0}
+.ideas li small{display:block;font-weight:600;color:var(--muted,#8a6f9e);font-size:11px}
+.ideas li .v{font-weight:900;color:var(--purple);white-space:nowrap}
+.ideas .empty{font-size:13px;color:var(--muted,#8a6f9e);padding:6px 0 12px}
+@media (max-width:760px){.inv{grid-template-columns:1fr}}
+html[data-theme=dark] .unitsw button:not(.on){color:#d7b8ff}
 </style>
 </head>
 <body>
@@ -266,6 +284,7 @@ footer b{color:var(--purple)}
     <h1><span class="spark">✦</span> ACX VALUE LIST <span class="spark">✦</span></h1>
     <p class="sub">A community value list built from real trade ads, not guesses: what people offer, what they ask for, and how often each unit is wanted vs. offered.</p>
     <div class="byline">Made by wxkillz <span id="updated">· Updated Dec 4, 2026</span></div>
+    <div class="unitsw" id="unitsw" role="group" aria-label="Show values in"><span>Show values in</span><button data-u="value">Value</button><button data-u="bp">BP</button><button data-u="dio">Dio</button></div>
     <a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener">💬 Suggest a value / give feedback</a>
   </header>
 
@@ -273,6 +292,7 @@ footer b{color:var(--purple)}
     <div class="tabrow">
       <button data-tab="units" class="on"><span class="ic">🌸</span>Units</button>
       <button data-tab="calc"><span class="ic">🧮</span>Trade Calc</button>
+      <button data-tab="inv"><span class="ic">🎒</span>My Inventory</button>
       <button data-tab="changes"><span class="ic">📝</span>Changes</button>
       <i class="sep"></i>
       <button data-tab="stats"><span class="ic">📊</span>Stats</button>
@@ -332,7 +352,11 @@ function parseCSV(t){
   return rows.filter(r=>r.some(x=>x.trim()!==""));
 }
 const num = v => { const n=parseFloat(String(v).replace(/[^0-9.\-]/g,"")); return isNaN(n)?null:n };
-const fmt = n => n==null?"—":Math.round(n).toLocaleString("en-US");
+let VU="value", DIOV=1250; try{ VU=localStorage.getItem("acx-vu")||"value"; }catch(e){}
+const fmtN = n => n==null?"—":Math.round(n).toLocaleString("en-US");
+const fmt = n => { if(n==null) return "—"; if(VU==="value") return fmtN(n);
+  const v=n/(VU==="bp"?800:DIOV), s=v>=10?Math.round(v).toLocaleString("en-US"):String(+v.toFixed(v>=1?1:2));
+  return s+(VU==="bp"?" BP":" Dio"); };
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 const cache={};
@@ -416,6 +440,7 @@ const R = {
         <div class="box"><b>Demand</b><p>1–10. How many traders are looking for it compared with how many are offering it. 7+ is easy to trade; 3 or less is hard to move.</p></div>
         <div class="box"><b>LF / Offering</b><p>Number of different traders looking for it / offering it in recent ads (each person counted once).</p></div>
         <div class="box"><b>Trend</b><p>Rising, Hyped, Stable, Declining or Overpriced, compared with the previous community list.</p></div>
+        <div class="box"><b>BP / Dio view</b><p>Use the switch under the title to show every value in Battlepasses (1 BP = 800) or Dios instead.</p></div>
         <div class="box"><b>Estimates</b><p>Items with no clear trade yet (mostly rare bundles and skins) are estimated from their Robux cost or how many copies exist.</p></div>
       </div>
       <h2>Tiers</h2><div class="tiers">${T.map(t=>`<div class="box"><span class="badge ${t[0]}">${t[0]}</span><div><b style="color:var(--ink)">${t[1]}</b><p style="margin-top:2px">${t[2]}</p></div></div>`).join("")}</div>
@@ -425,6 +450,7 @@ const R = {
         <div class="box"><b>Community list</b><p>The AC Value List (updated 11/23/26), blended in where it has a number.</p></div>
         <div class="box"><b>Votes</b><p>#win-or-lose posts and their W / M / L votes.</p></div>
       </div>
+      <p class="note">Want it like an app? Use your browser menu (Install app / Add to Home Screen). Totally optional, the site works the same either way.</p>
       <p class="note">Values are a guide, not a rule. Trades always come down to what both sides agree on.</p></div>`;
   }
 };
@@ -527,12 +553,12 @@ async function catalog(){
   if(CAT) return CAT;
   const [u,st,ev,bu,sk,sl]=await Promise.all(["units","stats","evo","bundles","skins","sleepers"].map(load));
   const seen=new Set(), out=[];
-  const add=(name,value,kind)=>{ if(!name||value==null) return; const k=name.toLowerCase(); if(seen.has(k)) return; seen.add(k); out.push({name,value,kind}); };
-  u.forEach(r=>add(r[1],num(r[2]),"Unit · "+r[0]));
-  ev.forEach(r=>add(r[0],num(r[1]),"Evo item"));
-  bu.forEach(r=>add(r[0],num(r[1]),"Bundle / pass"));
-  sk.forEach(r=>add(r[0],num(r[1]),"Skin"));
-  sl.filter(r=>r[0]!=="Name").forEach(r=>add(r[0],num(r[1]),"Sleeper unit"));
+  const add=(name,value,kind,demand)=>{ if(!name||value==null) return; const k=name.toLowerCase(); if(seen.has(k)) return; seen.add(k); out.push({name,value,kind,demand:demand??null}); };
+  u.forEach(r=>add(r[1],num(r[2]),"Unit · "+r[0],num(r[3])));
+  ev.forEach(r=>add(r[0],num(r[1]),"Evo item",num(r[2])));
+  bu.forEach(r=>add(r[0],num(r[1]),"Bundle / pass",num(r[2])));
+  sk.forEach(r=>add(r[0],num(r[1]),"Skin",num(r[2])));
+  sl.filter(r=>r[0]!=="Name").forEach(r=>add(r[0],num(r[1]),"Sleeper unit",num(r[2])));
   st.forEach(r=>add(r[0]+(r[1]&&r[1]!=="—"?" "+r[1]:""),num(r[2]),"Stat"));
   return CAT=out;
 }
@@ -580,22 +606,24 @@ function drawCalc(){
   res.innerHTML=`<div class="verdict-big ${cls}">${label}</div><div class="meter"><i style="left:${pos}%"></i></div><div class="diff">${diffTxt||"&nbsp;"}</div>`;
   if(tab==="calc") history.replaceState(null,"",calcHash());
 }
+function bindPicker(inp,onPick){
+  const box=document.getElementById("sg-"+inp.dataset.in); let hi=0, list=[];
+  const show=()=>{ const t=inp.value.trim().toLowerCase();
+    list = t ? CAT.filter(x=>(x.name+" "+aliasText(x.name)).toLowerCase().includes(t)).sort((a,b)=>(a.name.toLowerCase().startsWith(t)?0:1)-(b.name.toLowerCase().startsWith(t)?0:1)||b.value-a.value).slice(0,40) : CAT.slice(0,40);
+    hi=0; box.innerHTML=list.map((x,i)=>`<button data-n="${esc(x.name)}" class="${i==0?"hl":""}"><span>${esc(x.name)}<br><span class="k">${esc(x.kind)}</span></span><span class="v">${fmt(x.value)}</span></button>`).join("")||`<div class="empty-side">No match</div>`;
+    box.classList.add("open"); };
+  const pick=n=>{ inp.value=""; box.classList.remove("open"); onPick(n); inp.blur(); };
+  inp.addEventListener("focus",show); inp.addEventListener("input",show);
+  inp.addEventListener("keydown",e=>{ const bs=box.querySelectorAll("button");
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault(); if(!bs.length)return; bs[hi]?.classList.remove("hl"); hi=(hi+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length; bs[hi].classList.add("hl"); bs[hi].scrollIntoView({block:"nearest"});}
+    else if(e.key==="Enter"&&list[hi]){e.preventDefault();pick(list[hi].name)} else if(e.key==="Escape"){box.classList.remove("open");inp.blur()} });
+  box.addEventListener("mousedown",e=>{const b=e.target.closest("button[data-n]"); if(b){e.preventDefault(); pick(b.dataset.n);}});
+  inp.addEventListener("blur",()=>setTimeout(()=>box.classList.remove("open"),120));
+}
 function initCalc(){
   drawCalc();
-  view.querySelectorAll("[data-in]").forEach(inp=>{
-    const k=inp.dataset.in, box=document.getElementById("sg-"+k); let hi=0, list=[];
-    const show=()=>{ const t=inp.value.trim().toLowerCase();
-      list = t ? CAT.filter(x=>(x.name+" "+aliasText(x.name)).toLowerCase().includes(t)).sort((a,b)=>(a.name.toLowerCase().startsWith(t)?0:1)-(b.name.toLowerCase().startsWith(t)?0:1)||b.value-a.value).slice(0,40) : CAT.slice(0,40);
-      hi=0; box.innerHTML=list.map((x,i)=>`<button data-n="${esc(x.name)}" class="${i==0?"hl":""}"><span>${esc(x.name)}<br><span class="k">${esc(x.kind)}</span></span><span class="v">${fmt(x.value)}</span></button>`).join("")||`<div class="empty-side">No match</div>`;
-      box.classList.add("open"); };
-    const pick=n=>{ const ex=calc[k].find(x=>x.n===n); ex?ex.q++:calc[k].push({n,q:1}); inp.value=""; box.classList.remove("open"); drawCalc(); inp.blur(); };
-    inp.addEventListener("focus",show); inp.addEventListener("input",show);
-    inp.addEventListener("keydown",e=>{ const bs=box.querySelectorAll("button");
-      if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault(); if(!bs.length)return; bs[hi]?.classList.remove("hl"); hi=(hi+(e.key==="ArrowDown"?1:-1)+bs.length)%bs.length; bs[hi].classList.add("hl"); bs[hi].scrollIntoView({block:"nearest"});}
-      else if(e.key==="Enter"&&list[hi]){e.preventDefault();pick(list[hi].name)} else if(e.key==="Escape"){box.classList.remove("open");inp.blur()} });
-    box.addEventListener("mousedown",e=>{const b=e.target.closest("button[data-n]"); if(b){e.preventDefault(); pick(b.dataset.n);}});
-    inp.addEventListener("blur",()=>setTimeout(()=>box.classList.remove("open"),120));
-  });
+  view.querySelectorAll("[data-in]").forEach(inp=>{ const k=inp.dataset.in;
+    bindPicker(inp, n=>{ const ex=calc[k].find(x=>x.n===n); ex?ex.q++:calc[k].push({n,q:1}); drawCalc(); }); });
   view.querySelector(".calc").addEventListener("click",e=>{ const b=e.target.closest("button[data-a]"); if(!b) return;
     const arr=calc[b.dataset.k], i=+b.dataset.i;
     if(b.dataset.a==="inc") arr[i].q++; else if(b.dataset.a==="dec"){ arr[i].q--; if(arr[i].q<1) arr.splice(i,1);} else arr.splice(i,1);
@@ -607,15 +635,58 @@ function initCalc(){
     setTimeout(()=>e.target.textContent="🔗 Copy link to this trade",1800); };
 }
 
+// ---- my inventory (saved only in this browser) ----
+let INV=[]; try{ INV=JSON.parse(localStorage.getItem("acx-inv")||"[]"); if(!Array.isArray(INV)) INV=[]; }catch(e){ INV=[]; }
+const saveInv=()=>{ try{ localStorage.setItem("acx-inv",JSON.stringify(INV)); }catch(e){} };
+R.inv=async function(){
+  count.textContent=""; await catalog(); INV=INV.filter(x=>findItem(x.n));
+  return `<div class="inv"><div class="side"><h3>My inventory<span class="tot" id="tot-inv">0</span></h3>
+    <div class="pick"><input placeholder="Add a unit, pass, bundle you own…" data-in="inv" autocomplete="off"><div class="sugg" id="sg-inv"></div></div>
+    <ul class="items" id="it-inv"></ul></div>
+    <div class="ideas" id="inv-ideas"></div></div>
+    <div class="calc-actions"><button class="main" id="inv-calc">🧮 Put it all in the Trade Calc</button><button id="inv-clear">Clear</button></div>
+    <p class="calc-note">Saved only in this browser on this device. Nothing gets uploaded.</p>`;
+};
+function drawInv(){
+  const ul=document.getElementById("it-inv"); if(!ul) return;
+  ul.innerHTML = INV.length ? INV.map((x,i)=>{const it=findItem(x.n);return `<li><span class="nm">${esc(x.n)}<small>${esc(it.kind)} · ${fmt(it.value)} each</small></span>
+    <span class="qty"><button data-a="dec" data-i="${i}">−</button><span>${x.q}</span><button data-a="inc" data-i="${i}">+</button></span>
+    <span class="iv">${fmt(it.value*x.q)}</span><button class="rm" data-a="rm" data-i="${i}" aria-label="Remove">✕</button></li>`}).join("")
+    : `<li class="empty-side">Add what you own to see its total value</li>`;
+  const total=INV.reduce((t,x)=>t+findItem(x.n).value*x.q,0);
+  document.getElementById("tot-inv").textContent=fmt(total);
+  const owned=new Set(INV.map(x=>x.n)), box=document.getElementById("inv-ideas");
+  if(!total){ box.innerHTML=`<h3>Trade-up ideas</h3><p class="hint">Once you add your stuff, this shows popular units your inventory is worth, and which of your items are hard to trade.</p>`; return; }
+  const row=x=>`<li>${av(x.name)}<span class="nm">${esc(x.name)}<small>${esc(x.kind)}${x.demand!=null?" · demand "+x.demand:""}</small></span><span class="v">${fmt(x.value)}</span></li>`;
+  const ups=CAT.filter(x=>!owned.has(x.name)&&x.kind!=="Stat"&&(x.demand??0)>=6&&x.value<=total*1.05&&x.value>=total*0.35)
+    .sort((a,b)=>(b.demand-a.demand)||(b.value-a.value)).slice(0,6);
+  const slow=INV.map(x=>findItem(x.n)).filter(x=>x.demand!=null&&x.demand<=3).sort((a,b)=>b.value-a.value).slice(0,6);
+  box.innerHTML=`<h3>Trade-up ideas</h3><p class="hint">High-demand items worth about what your whole inventory is worth. These are easy to trade later.</p>
+    ${ups.length?`<ul>${ups.map(row).join("")}</ul>`:`<div class="empty">Nothing popular at this value yet. Add more items or check the Units tab.</div>`}
+    <h3>Hard to trade</h3><p class="hint">Low demand (3 or less). Use these as adds instead of building a trade around them.</p>
+    ${slow.length?`<ul>${slow.map(row).join("")}</ul>`:`<div class="empty">None. Everything you have is easy to trade.</div>`}`;
+}
+function initInv(){
+  drawInv();
+  bindPicker(view.querySelector('[data-in="inv"]'), n=>{ const ex=INV.find(x=>x.n===n); ex?ex.q++:INV.push({n,q:1}); saveInv(); drawInv(); });
+  document.getElementById("it-inv").addEventListener("click",e=>{ const b=e.target.closest("button[data-a]"); if(!b) return; const i=+b.dataset.i;
+    if(b.dataset.a==="inc") INV[i].q++; else if(b.dataset.a==="dec"){ INV[i].q--; if(INV[i].q<1) INV.splice(i,1);} else INV.splice(i,1);
+    saveInv(); drawInv(); });
+  const clr=document.getElementById("inv-clear"); let armed=false;
+  clr.onclick=()=>{ if(!INV.length) return; if(!armed){ armed=true; clr.textContent="Tap again to clear"; setTimeout(()=>{armed=false;clr.textContent="Clear";},2500); return; }
+    INV=[]; saveInv(); drawInv(); armed=false; clr.textContent="Clear"; };
+  document.getElementById("inv-calc").onclick=()=>{ calc.give=INV.map(x=>({n:x.n,q:x.q})); calc.get=[]; location.hash=calcHash(); };
+}
+
 const TIERS=["All","SSS/SS","S","A","B/C"];
 function drawChips(){
   chips.innerHTML = tab=="units" ? TIERS.map(t=>`<button class="chip ${t==tierFilter?"on":""}" data-t="${t.split("/")[0]=="All"?"":t.split("/")[0]}" data-f="${t}">${t}</button>`).join("") : "";
 }
 async function render(){
-  tools.style.display = (tab=="about"||tab=="calc") ? "none" : "";
+  tools.style.display = (tab=="about"||tab=="calc"||tab=="inv") ? "none" : "";
   sortSel.style.display = ["units","evo","bundles","skins","sleepers"].includes(tab) ? "" : "none";
   drawChips();
-  try{ view.innerHTML = await R[tab](); if(tab==="calc") initCalc(); }
+  try{ if(VU==="dio") await dioValue(); view.innerHTML = await R[tab](); if(tab==="calc") initCalc(); if(tab==="inv") initInv(); }
   catch(e){ view.innerHTML=`<div class="status">Couldn't load the values right now. Refresh the page in a moment.</div>`; console.error(e); }
 }
 
@@ -642,6 +713,14 @@ addEventListener("resize",ovf); trow.addEventListener("scroll",ovf,{passive:true
 const tb=document.getElementById("theme");
 const setIcon=()=>tb.textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";
 setIcon(); tb.onclick=()=>{ const t=document.documentElement.dataset.theme==="dark"?"light":"dark"; document.documentElement.dataset.theme=t; try{localStorage.setItem("acx-theme",t)}catch(e){} setIcon(); };
+// value units: plain value, Battlepasses or Dios
+let DIOP=null; const dioValue=()=>DIOP||(DIOP=load("units").then(u=>{ const r=u.find(x=>x[1]==="Dio Over Heaven"); if(r&&num(r[2])) DIOV=num(r[2]); }).catch(()=>{}));
+const usw=document.getElementById("unitsw");
+const markU=()=>usw.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.u===VU)); markU();
+usw.onclick=e=>{ const b=e.target.closest("button[data-u]"); if(!b||b.dataset.u===VU) return; VU=b.dataset.u; try{localStorage.setItem("acx-vu",VU)}catch(e){} markU(); render(); };
+// works offline and can be added to a home screen from the browser menu. We never show our own install popup.
+addEventListener("beforeinstallprompt",e=>e.preventDefault());
+if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 // petals
 const P=document.getElementById("petals");
 for(let i=0;i<16;i++){const p=document.createElement("i");p.className="petal";
