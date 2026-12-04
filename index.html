@@ -420,7 +420,10 @@ const IMG={"Shiny Morell":"shiny-morell","Morell":"morell","Shiny Hero X":"shiny
  "Shiny Hisoka":"shiny-hisoka","Hisoka (evo)":"hisoka","Joker":"hisoka",
  "Shiny Sweet Witch":"shiny-sweet-witch","Shiny Reigen":"shiny-reigen","Reigen":"reigen","Shiny Yamamoto":"shiny-yamamoto","Shiny Android 21":"shiny-android-21",
  "Shiny Kyte":"shiny-kayt","Kayt":"kayt","Kayt / Kite":"kayt","Shiny Nagumo":"shiny-nagumo","Nagumo":"nagumo","Shiny Katakuri":"shiny-katakuri","Katakuri (evo)":"katakuri",
- "Shiny Cell":"shiny-cell","Cell":"cell","Shiny Jolyne (evo)":"shiny-jolyne","Jolyne (evo)":"jolyne","Shiny Sung Jin Woo":"shiny-sung-jin-woo","Sung Jin Woo":"sung-jin-woo"};
+ "Shiny Cell":"shiny-cell","Cell":"cell","Shiny Jolyne (evo)":"shiny-jolyne","Jolyne (evo)":"jolyne","Shiny Sung Jin Woo":"shiny-sung-jin-woo","Sung Jin Woo":"sung-jin-woo",
+ "Shiny Esdeath":"shiny-esdeath","Esdeath":"esdeath","Shiny Hidan (evo)":"shiny-hidan","Hidan (evo)":"hidan","Hidan (unevo)":"hidan","Shiny Senku":"shiny-senku","Senku":"senku",
+ "Shiny Igris":"shiny-igris","Igris":"igris","Shiny Rias":"shiny-rias","Rias":"rias","Shiny Blur (evo)":"shiny-blur","Blur":"blur","Shiny Jiren":"shiny-jiren","Jiren":"jiren",
+ "Hikari":"hikari","Shiny Geto":"shiny-geto","Geto":"geto","Toshiru":"toshiru","Toshiro":"toshiru"};
 function av(name){ const k=IMG[name]; const clean=String(name).replace(/^Shiny /,"");
   return k?`<img class="av" src="units/${k}.webp?v=1" alt="" loading="lazy" width="34" height="34">`:`<span class="av ph${/^Shiny /.test(name)?" sh":""}">${esc(clean.charAt(0))}</span>`; }
 
