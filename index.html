@@ -103,6 +103,12 @@ td.notes{text-align:left;color:var(--muted);font-size:12.5px;line-height:1.35;ma
 .tiers .box{display:flex;gap:10px;align-items:flex-start}
 .note{margin-top:16px;text-align:center;font-style:italic;color:var(--pink-d);font-weight:700}
 
+.fb{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:800;font-size:14px;text-decoration:none;color:#fff;
+  padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,#e0457b,#9c27b0);box-shadow:0 6px 18px #c2185b40;transition:.15s}
+.fb:hover{transform:translateY(-1px);box-shadow:0 8px 22px #c2185b55}
+.fbfloat{position:fixed;right:16px;bottom:16px;z-index:5;margin:0}
+@media (max-width:760px){.fbfloat{right:12px;bottom:12px;padding:10px 14px}}
+footer a{color:var(--pink-d);font-weight:800}
 footer{text-align:center;margin-top:26px;color:var(--muted);font-size:13px;font-weight:600}
 footer b{color:var(--purple)}
 
@@ -129,6 +135,7 @@ footer b{color:var(--purple)}
     <h1><span class="spark">✦</span> ACX VALUE LIST <span class="spark">✦</span></h1>
     <p class="sub">A community value list built from real trade ads, not guesses: what people offer, what they ask for, and how often each unit is wanted vs. offered.</p>
     <div class="byline">Made by wxkillz <span id="updated">· Updated Dec 4, 2026</span></div>
+    <a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener">💬 Suggest a value / give feedback</a>
   </header>
 
   <nav class="tabs" id="tabs">
@@ -157,7 +164,8 @@ footer b{color:var(--purple)}
     <div id="view"><div class="status">Loading values…</div></div>
   </main>
 
-  <footer>Values are a guide, not a rule. Trades always come down to what both sides agree on.<br><b>Made by wxkillz</b></footer>
+  <footer>Values are a guide, not a rule. Trades always come down to what both sides agree on.<br>Think something's off? <a href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener">Send feedback</a><br><b>Made by wxkillz</b></footer>
+<a class="fb fbfloat" href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener" aria-label="Give feedback">💬 Feedback</a>
 </div>
 
 <script>
