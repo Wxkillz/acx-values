@@ -15,8 +15,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("acx-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{
+  --bg:linear-gradient(160deg,#fff0f6 0%,#f6ecff 45%,#e9f1ff 100%);--card-solid:#fff;--hover:#fff6fb;
+  --navbg:#ffffffc7;--navline:#ecdff7;--tabtxt:#6a1b9a;--tabhover:#f6ecff;--field:#fff;--thbg:#ebddfb;
   --pink:#e0457b; --pink-d:#c2185b; --purple:#6a1b9a; --purple-l:#ebddfb;
   --ink:#2b2140; --muted:#6b6b7b; --card:#ffffffee; --line:#eadff5;
   --sss-bg:#f8bbd9; --sss:#880e4f; --ss-bg:#e1bee7; --ss:#4a148c;
@@ -27,7 +30,7 @@
 html,body{margin:0}
 body{
   font-family:Nunito,system-ui,sans-serif; color:var(--ink);
-  background:linear-gradient(160deg,#fff0f6 0%,#f6ecff 45%,#e9f1ff 100%) fixed;
+  background:var(--bg) fixed;
   min-height:100vh; overflow-x:hidden;
 }
 /* falling petals */
@@ -49,12 +52,20 @@ h1 .spark{color:#e0457b;-webkit-text-fill-color:#e0457b;font-size:.6em;vertical-
 .byline{margin-top:8px;font-weight:800;font-size:13px;color:var(--purple)}
 .byline span{color:var(--muted);font-weight:600}
 
-nav.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 16px}
-nav.tabs button{font:inherit;font-weight:800;font-size:14px;border:0;cursor:pointer;padding:9px 16px;border-radius:999px;
-  background:#ffffffb3;color:var(--purple);box-shadow:0 1px 0 #fff inset,0 2px 8px #6a1b9a14;transition:.15s}
-nav.tabs button:hover{background:#fff;transform:translateY(-1px)}
-nav.tabs button.on{background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff;box-shadow:0 6px 18px #c2185b40}
-
+nav.tabs{position:sticky;top:10px;z-index:30;margin:18px auto 16px;max-width:100%;display:flex;justify-content:center}
+.tabrow{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:4px;padding:6px;border-radius:18px;overflow-x:auto;scrollbar-width:none;
+  background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--navline);
+  box-shadow:0 8px 30px #6a1b9a1f}
+.tabrow::-webkit-scrollbar{display:none}
+.tabrow button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:800;font-size:13.5px;border:0;cursor:pointer;
+  padding:9px 11px;border-radius:13px;background:transparent;color:var(--tabtxt);transition:background .15s,color .15s}
+.tabrow button .ic{font-size:15px;line-height:1}
+.tabrow button:hover{background:var(--tabhover)}
+.tabrow button.on{background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff;box-shadow:0 4px 14px #c2185b40}
+.tabrow .sep{flex:0 0 auto;width:1px;height:22px;background:var(--navline);margin:0 4px}
+.tabrow.ovf{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.tabrow.ovf.end{-webkit-mask-image:none;mask-image:none}
+@media (max-width:760px){nav.tabs{justify-content:flex-start;top:6px}.tabrow{border-radius:16px}.tabrow button{padding:8px 11px;font-size:13px}.tabrow .sep{display:none}}
 .panel{background:var(--card);backdrop-filter:blur(8px);border-radius:22px;padding:18px;
   box-shadow:0 10px 40px #6a1b9a18,0 1px 0 #fff inset;border:1px solid #fff}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
@@ -74,10 +85,10 @@ nav.tabs button.on{background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff
 select.sort{font:inherit;font-weight:700;font-size:13px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--purple)}
 
 table{width:100%;border-collapse:separate;border-spacing:0}
-th{position:sticky;top:0;background:var(--purple-l);color:var(--purple);font-weight:900;font-size:13px;text-align:center;padding:11px 8px;z-index:2}
+th{position:sticky;top:0;background:var(--thbg);color:var(--purple);font-weight:900;font-size:13px;text-align:center;padding:11px 8px;z-index:2}
 th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
 td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center;font-size:14px;vertical-align:middle}
-tr:hover td{background:#fff6fb}
+tr:hover td{background:var(--hover)}
 td.l,th.l{text-align:left}
 td.name{font-weight:800}
 td.val{font-weight:900;color:var(--purple);font-size:15px;white-space:nowrap}
@@ -115,7 +126,7 @@ td.notes{text-align:left;color:var(--muted);font-size:12.5px;line-height:1.35;ma
 .about h2{color:var(--purple);font-size:18px;margin:18px 0 8px}
 .about h2:first-child{margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.box{background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line)}
+.box{background:var(--card-solid);border-radius:16px;padding:14px;border:1px solid var(--line)}
 .box b{color:var(--pink-d)}
 .box p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
@@ -131,13 +142,13 @@ footer a{color:var(--pink-d);font-weight:800}
 
 /* trade calculator */
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.side{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;min-height:260px;display:flex;flex-direction:column}
+.side{background:var(--card-solid);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:260px;display:flex;flex-direction:column}
 .side h3{margin:0 0 10px;font-size:16px;color:var(--purple);display:flex;justify-content:space-between;align-items:center}
 .side h3 .tot{font-size:20px;font-weight:900;color:var(--pink-d)}
 .pick{position:relative}
 .pick input{width:100%;font:inherit;font-size:14px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);outline:none}
 .pick input:focus{border-color:#e0457b}
-.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #6a1b9a26;
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card-solid);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #6a1b9a26;
   max-height:260px;overflow:auto;z-index:20;display:none}
 .sugg.open{display:block}
 .sugg button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:none;font:inherit;font-size:13.5px;padding:8px 12px;cursor:pointer;text-align:left;color:var(--ink)}
@@ -154,7 +165,7 @@ footer a{color:var(--pink-d);font-weight:800}
 .qty span{min-width:22px;text-align:center;font-weight:800;font-size:13px}
 .rm{border:0;background:none;color:#c62828;font-size:16px;cursor:pointer;padding:0 2px}
 .empty-side{color:var(--muted);font-size:13px;text-align:center;padding:24px 6px;font-weight:600}
-.result{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.result{margin-top:16px;background:var(--card-solid);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
 .verdict-big{display:inline-block;font-size:22px;font-weight:900;padding:6px 18px;border-radius:999px;margin-bottom:6px}
 .verdict-big.win{background:#c8f0d2;color:#1b5e20}.verdict-big.fair{background:#fff3cd;color:#8a6d00}
 .verdict-big.loss{background:#f8d7da;color:#b71c1c}.verdict-big.none{background:#f3ecfb;color:var(--purple)}
@@ -166,12 +177,42 @@ footer a{color:var(--pink-d);font-weight:800}
 .calc-actions button.main{background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff}
 .calc-note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
 @media (max-width:760px){.calc{grid-template-columns:1fr}.side{min-height:0}}
+
+html[data-theme=dark]{--ink:#eee8f7;--muted:#a79fba;--card:#1d1830ee;--card-solid:#231d38;--line:#362d52;--purple:#d7b4ff;--purple-l:#2d2448;--pink-d:#ff7eb3;
+  --bg:linear-gradient(160deg,#120e1f 0%,#1a1230 50%,#0f1426 100%);--hover:#2a2342;--navbg:#1d1830d9;--navline:#3a3058;--tabtxt:#d7b4ff;--tabhover:#2d2448;--field:#171327;--thbg:#2d2448}
+html[data-theme=dark] body{color:var(--ink)}
+html[data-theme=dark] .panel{border-color:#2f2748;box-shadow:0 10px 40px #0007}
+html[data-theme=dark] .search input,html[data-theme=dark] select.sort,html[data-theme=dark] .pick input{background:var(--field);color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .chip:not([data-t]),html[data-theme=dark] .chip[data-t=""]{background:#2d2448;color:var(--purple)}
+html[data-theme=dark] .box,html[data-theme=dark] .side,html[data-theme=dark] .result,html[data-theme=dark] .sugg,html[data-theme=dark] .chg{background:var(--card-solid);border-color:var(--line)}
+html[data-theme=dark] .sugg button{color:var(--ink)} html[data-theme=dark] .sugg button:hover,html[data-theme=dark] .sugg button.hl{background:#2d2448}
+html[data-theme=dark] .qty button{background:#2d2448} html[data-theme=dark] .calc-actions button:not(.main){background:#2d2448}
+html[data-theme=dark] .verdict-big.none{background:#2d2448}
+html[data-theme=dark] .dem .bar{background:#2d2448}
+html[data-theme=dark] .verdict{color:#222}
+html[data-theme=dark] .petal{opacity:.25}
+html[data-theme=dark] .badge.C{background:#3a3550;color:#d6d2e6}
+.theme{position:fixed;top:12px;right:12px;z-index:40;width:42px;height:42px;border-radius:14px;border:1px solid var(--navline);background:var(--navbg);
+  backdrop-filter:blur(10px);font-size:19px;cursor:pointer;box-shadow:0 6px 18px #6a1b9a22}
+@media (max-width:760px){.theme{top:8px;right:8px;width:38px;height:38px}}
+
+.chg-day{margin:6px 0 14px}
+.chg-day h3{margin:0 0 8px;font-size:15px;color:var(--purple)}
+.chg{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:8px}
+.chg .it{font-weight:900}
+.chg .mv{font-weight:900;white-space:nowrap;text-align:right}
+.chg .mv .from{color:var(--muted);text-decoration:line-through;font-weight:700;margin-right:6px}
+.chg .why{grid-column:1/-1;color:var(--muted);font-size:13px}
+.up{color:#2e9d48}.down{color:#d33a3a}
+.delta{display:inline-block;margin-left:6px;font-size:11px;font-weight:900;padding:1px 6px;border-radius:6px;vertical-align:middle}
+.delta.up{background:#2e9d4818}.delta.down{background:#d33a3a18}
 footer{text-align:center;margin-top:26px;color:var(--muted);font-size:13px;font-weight:600}
 footer b{color:var(--purple)}
 
 /* mobile: rows become cards */
 @media (max-width:760px){
   .panel{padding:12px;border-radius:18px}
+  tr{background:var(--card-solid)!important}
   thead{display:none}
   table,tbody,tr,td{display:block;width:100%}
   tr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px;position:relative}
@@ -186,6 +227,7 @@ footer b{color:var(--purple)}
 </head>
 <body>
 <div class="petals" id="petals"></div>
+<button class="theme" id="theme" aria-label="Toggle dark mode">🌙</button>
 <div class="wrap">
   <header>
     <img class="logo" src="logo.png?v=2" alt="Anime Crusaders X" width="380" height="119">
@@ -195,16 +237,21 @@ footer b{color:var(--purple)}
     <a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener">💬 Suggest a value / give feedback</a>
   </header>
 
-  <nav class="tabs" id="tabs">
-    <button data-tab="units" class="on">🌸 Units</button>
-    <button data-tab="calc">🧮 Trade Calc</button>
-    <button data-tab="stats">📊 Stat Values</button>
-    <button data-tab="evo">🧪 Evo Items</button>
-    <button data-tab="bundles">📦 Bundles</button>
-    <button data-tab="skins">🎨 Skins</button>
-    <button data-tab="sleepers">💤 Sleepers</button>
-    <button data-tab="wl">⚖️ W/L Checks</button>
-    <button data-tab="about">📖 How it works</button>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <div class="tabrow">
+      <button data-tab="units" class="on"><span class="ic">🌸</span>Units</button>
+      <button data-tab="calc"><span class="ic">🧮</span>Trade Calc</button>
+      <button data-tab="changes"><span class="ic">📝</span>Changes</button>
+      <i class="sep"></i>
+      <button data-tab="stats"><span class="ic">📊</span>Stats</button>
+      <button data-tab="evo"><span class="ic">🧪</span>Evo Items</button>
+      <button data-tab="bundles"><span class="ic">📦</span>Bundles</button>
+      <button data-tab="skins"><span class="ic">🎨</span>Skins</button>
+      <button data-tab="sleepers"><span class="ic">💤</span>Sleepers</button>
+      <i class="sep"></i>
+      <button data-tab="wl"><span class="ic">⚖️</span>W/L</button>
+      <button data-tab="about"><span class="ic">📖</span>How it works</button>
+    </div>
   </nav>
 
   <main class="panel">
@@ -238,6 +285,7 @@ const SRC = {
   sleepers:{gid:10, range:"A5:F300"},
   wl:      {gid:11, range:"A5:F200"},
   meta:    {gid:1,  range:"A3:A3"},
+  changes: {gid:12, range:"A5:E1000"},
 };
 const url = s => `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=0&gid=${s.gid}&range=${s.range}`;
 
@@ -284,6 +332,7 @@ function sortRows(rows,vk,dk,nk){
 
 const R = {
   async units(){
+    await changes(); const dm=deltaMap();
     const rows=(await load("units")).map(r=>({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),trend:r[4],lf:r[5],notes:r[6]})).filter(r=>r.name);
     let list=rows.filter(r=>match(r.name,r.notes,r.tier) && (tierFilter=="All" || (tierFilter=="B/C"?["B","C"].includes(r.tier):tierFilter=="SSS/SS"?["SSS","SS"].includes(r.tier):r.tier==tierFilter)));
     list=sortRows(list,"value","demand","name");
@@ -292,29 +341,32 @@ const R = {
     return `<table><thead><tr><th>Tier</th><th class="l">Name</th><th>Value</th><th>Demand</th><th>Trend</th><th>LF / Offering</th><th class="l">Notes</th></tr></thead><tbody>${
       list.map(r=>{
         return `<tr><td class="tiercell"><span class="badge ${esc(r.tier)}">${esc(r.tier)}</span></td>
-        <td class="l name">${esc(r.name)}</td>
+        <td class="l name">${esc(r.name)}${delta(r.name,dm)}</td>
         <td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td>
         <td data-k="Trend"><span class="trend ${esc(r.trend)}">${esc(r.trend||"—")}</span></td>
         <td data-k="LF / Offer">${esc(r.lf||"—")}</td><td class="notes">${esc(r.notes)}</td></tr>`}).join("")}</tbody></table>`;
   },
   async stats(){
+    await changes(); const dm=deltaMap();
     const rows=(await load("stats")).map(r=>({stat:r[0],roll:r[1],value:num(r[2]),demand:num(r[3]),notes:r[4]})).filter(r=>r.stat);
     const list=rows.filter(r=>match(r.stat,r.roll,r.notes)); count.textContent=`${list.length} rows`;
     return `<table><thead><tr><th class="l">Stat</th><th>Roll</th><th>Value</th><th>Demand</th><th class="l">Notes</th></tr></thead><tbody>${
-      list.map(r=>`<tr><td class="l name">${esc(r.stat)}</td><td data-k="Roll">${esc(r.roll)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
+      list.map(r=>`<tr><td class="l name">${esc(r.stat)}${delta(r.stat+" "+r.roll,dm)}</td><td data-k="Roll">${esc(r.roll)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
   },
   async simple(key){
+    await changes(); const dm=deltaMap();
     const rows=(await load(key)).map(r=>({name:r[0],value:num(r[1]),demand:num(r[2]),notes:r[3]})).filter(r=>r.name);
     let list=sortRows(rows.filter(r=>match(r.name,r.notes)),"value","demand","name"); count.textContent=`${list.length} of ${rows.length}`;
     return `<table><thead><tr><th class="l">Name</th><th>Value</th><th>Demand</th><th class="l">Notes</th></tr></thead><tbody>${
-      list.map(r=>`<tr><td class="l name">${esc(r.name)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
+      list.map(r=>`<tr><td class="l name">${esc(r.name)}${delta(r.name,dm)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
   },
   evo(){return R.simple("evo")}, bundles(){return R.simple("bundles")}, skins(){return R.simple("skins")},
   async sleepers(){
+    await changes(); const dm=deltaMap();
     const rows=(await load("sleepers")).filter(r=>r[0]!=="Name").map(r=>({name:r[0],value:num(r[1]),demand:num(r[2]),lf:r[3],asked:r[4],notes:r[5]})).filter(r=>r.name);
     let list=sortRows(rows.filter(r=>match(r.name,r.asked,r.notes)),"value","demand","name"); count.textContent=`${list.length} of ${rows.length}`;
     return `<table><thead><tr><th class="l">Name</th><th>Value</th><th>Demand</th><th>LF / Offering (March)</th><th class="l">What people asked</th><th class="l">Notes</th></tr></thead><tbody>${
-      list.map(r=>`<tr><td class="l name">${esc(r.name)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td data-k="LF / Offer">${esc(r.lf)}</td><td class="notes" style="color:var(--ink)">${esc(r.asked)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
+      list.map(r=>`<tr><td class="l name">${esc(r.name)}${delta(r.name,dm)}</td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td data-k="LF / Offer">${esc(r.lf)}</td><td class="notes" style="color:var(--ink)">${esc(r.asked)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
   },
   async wl(){
     const rows=(await load("wl")).filter(r=>!/^Trade \(/.test(r[0])).map(r=>({trade:r[0],w:r[1],m:r[2],l:r[3],v:r[4],says:r[5]})).filter(r=>r.trade);
@@ -345,6 +397,20 @@ const R = {
   }
 };
 
+
+
+// ---- recent changes ----
+let CH=null;
+async function changes(){ if(CH) return CH; try{ CH=(await load("changes")).filter(r=>r[1]&&r[0]!=="Date").map(r=>({date:r[0],name:r[1],from:num(r[2]),to:num(r[3]),why:r[4]})); }catch(e){ CH=[]; } return CH; }
+function deltaMap(){ const m={}; (CH||[]).forEach(c=>{ if(!(c.name in m) && c.from!=null && c.to!=null && c.to!==c.from) m[c.name]=c.to-c.from; }); return m; }
+function delta(name,dm){ const d=dm[name]; if(!d) return ""; return `<span class="delta ${d>0?"up":"down"}" title="Recently changed">${d>0?"▲ +":"▼ −"}${fmt(Math.abs(d))}</span>`; }
+R.changes=async function(){
+  const all=await changes(); const list=all.filter(c=>match(c.name,c.why)); count.textContent=`${list.length} changes`;
+  if(!list.length) return `<div class="empty">No changes logged yet.</div>`;
+  const days=[]; list.forEach(c=>{ let d=days.find(x=>x.date===c.date); if(!d) days.push(d={date:c.date,items:[]}); d.items.push(c); });
+  return days.map(d=>`<div class="chg-day"><h3>${esc(d.date)}</h3>${d.items.map(c=>{const up=(c.to??0)>(c.from??0);
+    return `<div class="chg"><span class="it">${esc(c.name)}</span><span class="mv"><span class="from">${fmt(c.from)}</span><span class="${up?"up":"down"}">${up?"▲":"▼"} ${fmt(c.to)}</span></span><span class="why">${esc(c.why)}</span></div>`}).join("")}</div>`).join("");
+};
 
 // ---- trade calculator ----
 let CAT=null; const calc={give:[],get:[]};
@@ -447,7 +513,7 @@ async function render(){
 document.getElementById("tabs").onclick=e=>{
   const b=e.target.closest("button"); if(!b) return;
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b));
-  tab=b.dataset.tab; history.replaceState(null,"",tab==="calc"?calcHash():"#"+tab); render();
+  b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); tab=b.dataset.tab; history.replaceState(null,"",tab==="calc"?calcHash():"#"+tab); render();
 };
 chips.onclick=e=>{const b=e.target.closest(".chip"); if(!b) return; tierFilter=b.dataset.f; render();};
 let tmr; q.oninput=()=>{clearTimeout(tmr); tmr=setTimeout(render,120)};
@@ -459,6 +525,14 @@ fromHash(); render();
 addEventListener("hashchange",()=>{fromHash();render();});
 load("meta").then(r=>{ const t=(r[0]||[])[0]||""; const m=t.match(/Updated[^·]*$/i); if(m) document.getElementById("updated").textContent="· "+m[0].trim(); }).catch(()=>{});
 
+// tab bar overflow fade
+const trow=document.querySelector(".tabrow");
+const ovf=()=>{ const o=trow.scrollWidth>trow.clientWidth+2; trow.classList.toggle("ovf",o); trow.classList.toggle("end",o&&trow.scrollLeft+trow.clientWidth>=trow.scrollWidth-4); };
+addEventListener("resize",ovf); trow.addEventListener("scroll",ovf,{passive:true}); ovf();
+// theme toggle
+const tb=document.getElementById("theme");
+const setIcon=()=>tb.textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";
+setIcon(); tb.onclick=()=>{ const t=document.documentElement.dataset.theme==="dark"?"light":"dark"; document.documentElement.dataset.theme=t; try{localStorage.setItem("acx-theme",t)}catch(e){} setIcon(); };
 // petals
 const P=document.getElementById("petals");
 for(let i=0;i<16;i++){const p=document.createElement("i");p.className="petal";
