@@ -885,22 +885,29 @@ usw.onclick=e=>{ const b=e.target.closest("button[data-u]"); if(!b||b.dataset.u=
 // works offline and can be added to a home screen from the browser menu. We never show our own install popup.
 addEventListener("beforeinstallprompt",e=>e.preventDefault());
 if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
-// background music: "Chilling" by HoobeZa, played through YouTube's player.
-// Nothing from YouTube loads until someone taps the button, and it's always off on a fresh visit.
-(()=>{ const btn=document.getElementById("music"); if(!btn) return; const VID="O6nMNPQ4Vf0";
-  let player=null, ready=false, on=false, fade;
+// background music: "Chilling" by HoobeZa, played through YouTube's player at low volume.
+// On by default, but browsers only allow sound after the visitor's first click/tap, so it starts then.
+// Turning it off is remembered on this device.
+(()=>{ const btn=document.getElementById("music"); if(!btn) return; const VID="O6nMNPQ4Vf0", VOL=15;
+  let pref="on"; try{ pref=localStorage.getItem("acx-music")||"on"; }catch(e){}
+  let player=null, ready=false, playing=false, fade, loading=false;
   const label=t=>btn.querySelector(".ml").textContent=t;
-  const set=v=>{ on=v; btn.classList.toggle("on",v); btn.setAttribute("aria-pressed",v); label(v?"Music on":"Music off"); };
+  const show=v=>{ btn.classList.toggle("on",v); btn.setAttribute("aria-pressed",v); label(v?"Music on":"Music off"); };
+  const save=v=>{ pref=v; try{ localStorage.setItem("acx-music",v); }catch(e){} };
   const ramp=(to,done)=>{ clearInterval(fade); let v=player.getVolume?player.getVolume():0;
-    fade=setInterval(()=>{ v+=to>v?3:-5; if((to>=v&&to-v<3)||(to<v&&v-to<5)||v<0||v>100){ v=to; clearInterval(fade); player.setVolume(v); done&&done(); } else player.setVolume(v); },60); };
-  const start=()=>{ player.setVolume(0); player.playVideo(); set(true); ramp(30); };
-  const load=()=>{ label("Loading…");
+    fade=setInterval(()=>{ v+=to>v?2:-3; if(Math.abs(to-v)<3||v<0){ v=to; clearInterval(fade); player.setVolume(v); done&&done(); } else player.setVolume(v); },80); };
+  const start=()=>{ if(!ready){ load(); return; } player.setVolume(0); player.playVideo(); playing=true; show(true); ramp(VOL); };
+  const stop=()=>{ if(player&&ready&&playing) ramp(0,()=>{ player.pauseVideo(); }); playing=false; show(false); };
+  function load(){ if(loading) return; loading=true;
     window.onYouTubeIframeAPIReady=()=>{ player=new YT.Player("ytbgm",{ host:"https://www.youtube-nocookie.com", videoId:VID,
       playerVars:{autoplay:0,controls:0,loop:1,playlist:VID,playsinline:1,disablekb:1,modestbranding:1,rel:0},
-      events:{ onReady:()=>{ ready=true; start(); }, onError:()=>{ label("Can't play"); setTimeout(()=>set(false),2000); } } }); };
-    const sc=document.createElement("script"); sc.src="https://www.youtube.com/iframe_api"; sc.onerror=()=>{ label("Can't play"); setTimeout(()=>set(false),2000); }; document.head.appendChild(sc); };
-  btn.onclick=()=>{ if(!player){ load(); return; } if(!ready) return;
-    if(on) ramp(0,()=>{ player.pauseVideo(); set(false); }); else start(); };
+      events:{ onReady:()=>{ ready=true; if(pref==="on") start(); }, onError:()=>{ label("Can't play"); } } }); };
+    const sc=document.createElement("script"); sc.src="https://www.youtube.com/iframe_api"; document.head.appendChild(sc); }
+  show(pref==="on");
+  // first interaction anywhere (except the music button itself) starts it, if it's on
+  const first=e=>{ if(btn.contains(e.target)) return; ["pointerdown","keydown","touchstart"].forEach(t=>document.removeEventListener(t,first,true)); if(pref==="on"&&!playing) start(); };
+  if(pref==="on") ["pointerdown","keydown","touchstart"].forEach(t=>document.addEventListener(t,first,true));
+  btn.onclick=()=>{ if(pref==="on"){ save("off"); stop(); } else { save("on"); start(); } };
 })();
 // petals
 const P=document.getElementById("petals");
