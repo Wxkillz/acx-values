@@ -297,6 +297,19 @@ html[data-theme=dark] .unitsw button:not(.on){color:#d7b8ff}
 html[data-theme=dark] .adds b{color:#e3c4ff}
 td.notes small.info{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--purple);opacity:.75}
 html[data-theme=dark] td.notes small.info{color:#d7b8ff}
+.uphead{background:var(--card-solid);border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:14px;font-size:13.5px;line-height:1.55}
+.uphead b{color:var(--purple);margin-right:6px}
+.plan h4{margin:14px 0 6px;font-size:14px;color:var(--purple)}
+.upcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--hover)}
+.upcard .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.upcard .g{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px;font-weight:700;flex:1;min-width:150px}
+.upcard .g .av{width:28px;height:28px}
+.upcard .g span{margin-left:4px}
+.upcard .arrow{font-size:20px;font-weight:900;color:#e0457b}
+.upcard .why{font-size:12px;color:var(--muted,#8a6f9e);margin:6px 0 4px;font-weight:600}
+.upcard .try{font:inherit;font-size:12px;font-weight:800;border:0;border-radius:999px;padding:5px 12px;cursor:pointer;background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff}
+.tips{margin-top:10px;font-size:13px;line-height:1.6}.tips ul{margin:6px 0 0;padding-left:18px}
+html[data-theme=dark] .plan h4,html[data-theme=dark] .uphead b{color:#e3c4ff}
 </style>
 </head>
 <body>
@@ -318,6 +331,7 @@ html[data-theme=dark] td.notes small.info{color:#d7b8ff}
       <button data-tab="units" class="on"><span class="ic">🌸</span>Units</button>
       <button data-tab="calc"><span class="ic">🧮</span>Trade Calc</button>
       <button data-tab="inv"><span class="ic">🎒</span>My Inventory</button>
+      <button data-tab="up"><span class="ic">🚀</span>Trade Up</button>
       <button data-tab="changes"><span class="ic">📝</span>Changes</button>
       <i class="sep"></i>
       <button data-tab="stats"><span class="ic">📊</span>Stats</button>
@@ -589,8 +603,8 @@ async function catalog(){
   if(CAT) return CAT;
   const [u,st,ev,bu,sk,sl]=await Promise.all(["units","stats","evo","bundles","skins","sleepers"].map(load));
   const seen=new Set(), out=[];
-  const add=(name,value,kind,demand)=>{ if(!name||value==null) return; const k=name.toLowerCase(); if(seen.has(k)) return; seen.add(k); out.push({name,value,kind,demand:demand??null}); };
-  u.forEach(r=>add(r[1],num(r[2]),"Unit · "+r[0],num(r[3])));
+  const add=(name,value,kind,demand,trend)=>{ if(!name||value==null) return; const k=name.toLowerCase(); if(seen.has(k)) return; seen.add(k); out.push({name,value,kind,demand:demand??null,trend:trend||""}); };
+  u.forEach(r=>add(r[1],num(r[2]),"Unit · "+r[0],num(r[3]),r[4]));
   ev.forEach(r=>add(r[0],num(r[1]),"Evo item",num(r[2])));
   bu.forEach(r=>add(r[0],num(r[1]),"Bundle / pass",num(r[2])));
   sk.forEach(r=>add(r[0],num(r[1]),"Skin",num(r[2])));
@@ -699,6 +713,64 @@ R.inv=async function(){
     <div class="calc-actions"><button class="main" id="inv-calc">🧮 Put it all in the Trade Calc</button><button id="inv-clear">Clear</button></div>
     <p class="calc-note">Saved only in this browser on this device. Nothing gets uploaded.</p>`;
 };
+R.up=async function(){
+  count.textContent=""; await catalog(); INV=INV.filter(x=>findItem(x.n));
+  return `<div class="uphead"><b>🚀 Trade Up helper</b> Add what you own and it builds a plan: which of your items to bundle together into one better, higher-demand item, which items to swap for something easier to trade, and what to hold. Same list as My Inventory, saved only in this browser.</div>
+    <div class="inv up"><div class="side"><h3>What you own<span class="tot" id="tot-inv">0</span></h3>
+    <div class="pick"><input placeholder="Add a unit, pass, bundle you own…" data-in="inv" autocomplete="off"><div class="sugg" id="sg-inv"></div></div>
+    <ul class="items" id="it-inv"></ul></div>
+    <div class="ideas plan" id="up-plan"></div></div>
+    <div class="calc-actions"><button class="main" id="inv-calc">🧮 Put it all in the Trade Calc</button><button id="inv-clear">Clear</button></div>
+    <p class="calc-note">Suggestions use the values and demand on this list. Real trades still depend on stats, serials and who you're trading with.</p>`;
+};
+const isBad=it=>/Declining|Overpriced/i.test(it.trend||""), isHot=it=>/Rising|Hyped/i.test(it.trend||"");
+const dumpScore=it=>(it.demand??3)*10+(isHot(it)?40:0)-(isBad(it)?15:0);
+const goodTarget=x=>!/^(Stat|Skin)/.test(x.kind)&&(x.demand??0)>=6&&!isBad(x)&&x.value>0;
+// picks pieces from what you own to cover a target value, giving away the least wanted stuff first
+function fillTo(V,pieces){
+  for(const order of [ (a,b)=>dumpScore(a)-dumpScore(b)||b.value-a.value, (a,b)=>b.value-a.value ]){
+    // tiny items (under 8% of the target) don't count: traders ignore offers stuffed with junk, and keep it to 6 pieces
+    const ps=pieces.filter(p=>p.value>=V*0.08).sort(order); let sum=0; const take=[];
+    for(const p of ps){ if(sum>=V*0.97||take.length>=6) break; if(sum+p.value<=V*1.2){ take.push(p); sum+=p.value; } }
+    if(sum>=V*0.9) return {take,sum};
+  }
+  return null;
+}
+const groupTake=take=>{ const m=new Map(); take.forEach(p=>m.set(p.name,(m.get(p.name)||0)+1)); return [...m].map(([n,q])=>({n,q})); };
+function planHTML(){
+  const owned=INV.map(x=>({it:findItem(x.n),q:x.q})).filter(o=>o.it&&o.it.value>0);
+  const pieces=[]; owned.forEach(o=>{ for(let i=0;i<Math.min(o.q,40);i++) pieces.push(o.it); });
+  const total=pieces.reduce((t,p)=>t+p.value,0), maxOne=Math.max(0,...pieces.map(p=>p.value)), names=new Set(owned.map(o=>o.it.name));
+  if(!total) return `<h3>Your trade-up plan</h3><p class="hint">Add a few things you own on the left (units, passes, bundles) and your plan shows up here.</p>
+    <div class="tips"><b>Trading up, the basics:</b><ul><li>Trade several low-demand items for <b>one</b> item people actually want.</li><li>Overpaying a little with stuff nobody wants is normal when you're getting something in high demand.</li><li>Avoid trading <i>for</i> items marked Declining; trade those away first.</li><li>Always check a trade in the Trade Calc before you accept.</li></ul></div>`;
+  const fitTxt=(sum,V)=>{ const r=sum/V; return r>1.05?`you overpay ${Math.round((r-1)*100)}% (normal for a trade-up)`:r>=0.97?"about fair":"a bit short, may need a small add"; };
+  const card=(give,get,why,fit)=>{ const gs=give.map(g=>`${g.q}× ${esc(g.n)}`).join(" + ");
+    return `<div class="upcard"><div class="flow"><div class="g">${give.slice(0,4).map(g=>av(g.n)).join("")}<span>${gs}</span></div><div class="arrow">→</div><div class="g get">${av(get.name)}<span><b>${esc(get.name)}</b> · ${fmt(get.value)}</span></div></div>
+      <div class="why">${why}${fit?` · <i>${fit}</i>`:""}</div><button class="try" data-give='${esc(JSON.stringify(give))}' data-get='${esc(JSON.stringify([{n:get.name,q:1}]))}'>Try in Trade Calc</button></div>`; };
+  // 1. combine up into one better item
+  const combos=[];
+  CAT.filter(x=>goodTarget(x)&&!names.has(x.name)&&x.value>maxOne*1.05&&x.value<=total*1.1).forEach(t=>{
+    const f=fillTo(t.value,pieces); if(!f||f.take.length<2) return;
+    const avgDump=f.take.reduce((a,p)=>a+dumpScore(p),0)/f.take.length;
+    combos.push({t,f,score:t.demand*12+(isHot(t)?15:0)+Math.log10(t.value)*12-avgDump*0.25});
+  });
+  combos.sort((a,b)=>b.score-a.score);
+  const seenT=new Set(), topC=[]; for(const c of combos){ if(seenT.has(c.t.name)) continue; seenT.add(c.t.name); topC.push(c); if(topC.length>=4) break; }
+  // 2. swap one weak item for a same-value item with better demand
+  const swaps=[]; owned.map(o=>o.it).filter(it=>(it.demand??3)<=5||isBad(it)).sort((a,b)=>b.value-a.value).forEach(it=>{
+    if(swaps.length>=4) return;
+    const best=CAT.filter(x=>goodTarget(x)&&x.name!==it.name&&x.value<=it.value*1.0&&x.value>=it.value*0.8&&(x.demand??0)>=(it.demand??3)+2)
+      .sort((a,b)=>(b.demand-a.demand)||(b.value-a.value))[0];
+    if(best) swaps.push({it,best});
+  });
+  const hold=owned.map(o=>o.it).filter(it=>!isBad(it)&&((it.demand??0)>=8||isHot(it)));
+  const dump=owned.map(o=>o.it).filter(it=>isBad(it)||(it.demand??3)<=2);
+  return `<h3>Your trade-up plan</h3><p class="hint">Your stuff is worth about <b>${fmt(total)}</b>. Here's how to turn it into fewer, more wanted items.</p>
+    <h4>⬆️ Combine up</h4>${topC.length?topC.map(c=>card(groupTake(c.f.take),c.t,`Demand ${c.t.demand}/10${isHot(c.t)?", rising":""}`,fitTxt(c.f.sum,c.t.value))).join(""):`<div class="empty">Nothing worth combining into yet. Add more of what you own, or try the swaps below.</div>`}
+    <h4>🔁 Swap for something easier to trade</h4>${swaps.length?swaps.map(s=>card([{n:s.it.name,q:1}],s.best,`Demand ${s.it.demand??"?"} → ${s.best.demand}/10 for about the same value`,"")).join(""):`<div class="empty">No easy swaps. Your items already have decent demand.</div>`}
+    ${hold.length?`<h4>✋ Hold these</h4><p class="hint">High demand or rising, so they're good to keep or to use as the main piece of a bigger trade: ${hold.map(h=>`<b>${esc(h.name)}</b>`).join(", ")}.</p>`:""}
+    ${dump.length?`<h4>📉 Trade these away first</h4><p class="hint">Low demand or dropping in value. Use them as adds before they're worth less: ${dump.map(h=>`<b>${esc(h.name)}</b>`).join(", ")}.</p>`:""}`;
+}
 function drawInv(){
   const ul=document.getElementById("it-inv"); if(!ul) return;
   ul.innerHTML = INV.length ? INV.map((x,i)=>{const it=findItem(x.n);return `<li><span class="nm">${esc(x.n)}<small>${esc(it.kind)} · ${fmt(it.value)} each</small></span>
@@ -707,6 +779,7 @@ function drawInv(){
     : `<li class="empty-side">Add what you own to see its total value</li>`;
   const total=INV.reduce((t,x)=>t+findItem(x.n).value*x.q,0);
   document.getElementById("tot-inv").textContent=fmt(total);
+  const plan=document.getElementById("up-plan"); if(plan){ plan.innerHTML=planHTML(); return; }
   const owned=new Set(INV.map(x=>x.n)), box=document.getElementById("inv-ideas");
   if(!total){ box.innerHTML=`<h3>Trade-up ideas</h3><p class="hint">Once you add your stuff, this shows popular units your inventory is worth, and which of your items are hard to trade.</p>`; return; }
   const row=x=>`<li>${av(x.name)}<span class="nm">${esc(x.name)}<small>${esc(x.kind)}${x.demand!=null?" · demand "+x.demand:""}</small></span><span class="v">${fmt(x.value)}</span></li>`;
@@ -728,6 +801,8 @@ function initInv(){
   clr.onclick=()=>{ if(!INV.length) return; if(!armed){ armed=true; clr.textContent="Tap again to clear"; setTimeout(()=>{armed=false;clr.textContent="Clear";},2500); return; }
     INV=[]; saveInv(); drawInv(); armed=false; clr.textContent="Clear"; };
   document.getElementById("inv-calc").onclick=()=>{ calc.give=INV.map(x=>({n:x.n,q:x.q})); calc.get=[]; location.hash=calcHash(); };
+  const plan=document.getElementById("up-plan"); if(plan) plan.addEventListener("click",e=>{ const b=e.target.closest("button.try"); if(!b) return;
+    calc.give=JSON.parse(b.dataset.give); calc.get=JSON.parse(b.dataset.get); location.hash=calcHash(); });
 }
 
 const TIERS=["All","SSS/SS","S","A","B/C"];
@@ -735,10 +810,10 @@ function drawChips(){
   chips.innerHTML = tab=="units" ? TIERS.map(t=>`<button class="chip ${t==tierFilter?"on":""}" data-t="${t.split("/")[0]=="All"?"":t.split("/")[0]}" data-f="${t}">${t}</button>`).join("") : "";
 }
 async function render(){
-  tools.style.display = (tab=="about"||tab=="calc"||tab=="inv") ? "none" : "";
+  tools.style.display = (tab=="about"||tab=="calc"||tab=="inv"||tab=="up") ? "none" : "";
   sortSel.style.display = ["units","evo","bundles","skins","sleepers"].includes(tab) ? "" : "none";
   drawChips();
-  try{ if(VU==="dio") await dioValue(); view.innerHTML = await R[tab](); if(tab==="calc") initCalc(); if(tab==="inv") initInv(); if(tab==="about"&&wantInstall){ wantInstall=false; setTimeout(()=>document.getElementById("install")?.scrollIntoView({behavior:"smooth",block:"start"}),50); } }
+  try{ if(VU==="dio") await dioValue(); view.innerHTML = await R[tab](); if(tab==="calc") initCalc(); if(tab==="inv"||tab==="up") initInv(); if(tab==="about"&&wantInstall){ wantInstall=false; setTimeout(()=>document.getElementById("install")?.scrollIntoView({behavior:"smooth",block:"start"}),50); } }
   catch(e){ view.innerHTML=`<div class="status">Couldn't load the values right now. Refresh the page in a moment.</div>`; console.error(e); }
 }
 
