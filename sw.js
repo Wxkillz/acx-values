@@ -1,6 +1,6 @@
 // Keeps the site working offline. Pages and values always try the network first,
 // so people never get stuck on old values; pictures load from cache and refresh in the background.
-const C = "acx-v3";
+const C = "acx-v4";
 self.addEventListener("install", e => {
   self.skipWaiting();
   e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "logo.png?v=2", "icon-192.png"])).catch(() => {}));
