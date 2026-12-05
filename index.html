@@ -91,11 +91,72 @@ nav.tabs{position:sticky;top:10px;z-index:30;margin:18px auto 16px;max-width:100
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font:inherit;font-weight:800;font-size:13px;border:2px solid transparent;cursor:pointer;padding:6px 12px;border-radius:999px;background:#f3ecfb;color:var(--purple)}
 .chip.on{border-color:currentColor}
-.chip[data-t=SSS]{background:linear-gradient(115deg,#f57c00,#e0457b 50%,#9c27b0);color:#fff;text-shadow:0 1px 2px #0004}
-.chip[data-t=S]{background:linear-gradient(115deg,#e53950,#ff6f4f);color:#fff;text-shadow:0 1px 2px #0003}
-.chip[data-t=A]{background:linear-gradient(115deg,#ffd28a,#ffb366);color:#a33d00}
-.chip[data-t=B]{background:linear-gradient(115deg,#bfe0ff,#9cc9ff);color:#0d47a1}
-.chip.on{border-color:var(--purple);box-shadow:0 0 0 2px #fff inset}
+/* tier chips: same size as before, themed looks */
+.chip[data-t]{position:relative;isolation:isolate;letter-spacing:.3px}
+.chip[data-t]::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;pointer-events:none;
+  background:linear-gradient(100deg,transparent 30%,#ffffff99 45%,transparent 60%) -150% 0/250% 100% no-repeat;animation:chipglint 5s ease-in-out infinite}
+@keyframes chipglint{0%,60%{background-position:150% 0}100%{background-position:-150% 0}}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ringspin{to{--a:360deg}}
+/* All: dark glass with a spinning rainbow rim */
+.chip[data-t=""]{color:#fff;background:linear-gradient(#2a1f45,#1a1430) padding-box,conic-gradient(from var(--a),#ff5fa2,#ffb36b,#ffe66b,#6bffb8,#6bc8ff,#b46bff,#ff5fa2) border-box;
+  animation:ringspin 4s linear infinite;text-shadow:0 0 8px #ff9ad5aa}
+.chip[data-t=""]::after{display:none}
+/* SSS/SS: left half ice, right half fire */
+.chip[data-t=SSS]{overflow:hidden;color:#fff;background:
+  radial-gradient(circle at 12% 30%,#ffffffcc 0 6%,transparent 14%),
+  linear-gradient(110deg,#e9f8ff 0%,#9fdcff 22%,#4aa8f0 46%,#2a2250 49%,#2a2250 51%,#ff4b1f 54%,#ff8a1f 78%,#ffd24a 100%);
+  box-shadow:inset 0 0 0 1px #ffffff66}
+.chip[data-t=SSS] .ice{color:#0d3c78;text-shadow:0 0 6px #fff,0 0 2px #fff;animation:frost 3s ease-in-out infinite}
+.chip[data-t=SSS] .sl{opacity:.75;margin:0 1px}
+.chip[data-t=SSS] .fire{display:inline-block;color:#fff6d0;text-shadow:0 0 4px #ffb300,0 -2px 6px #ff4b1f,0 -4px 10px #ff2a00aa;animation:heat 1.2s ease-in-out infinite}
+@keyframes frost{0%,100%{text-shadow:0 0 6px #fff,0 0 2px #fff}50%{text-shadow:0 0 10px #bdf0ff,0 0 3px #fff,0 0 16px #7fd4ff}}
+@keyframes heat{0%,100%{transform:skewX(0) translateY(0);filter:blur(0)}25%{transform:skewX(-3deg) translateY(-.5px);filter:blur(.15px)}50%{transform:skewX(2deg) translateY(.3px)}75%{transform:skewX(-1.5deg) translateY(-.4px);filter:blur(.2px)}}
+/* falling snow on the ice side, rising embers on the fire side */
+.chip[data-t=SSS]::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 6px 0/14px 12px,radial-gradient(circle,#ffffffcc 0 .8px,transparent 1.4px) 13px 5px/17px 15px;
+  -webkit-mask:linear-gradient(90deg,#000 44%,transparent 50%);mask:linear-gradient(90deg,#000 44%,transparent 50%);animation:snow 3s linear infinite}
+.chip[data-t=SSS]>span{position:relative;z-index:2}
+.chip[data-t=SSS] .embers{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle,#ffe27a 0 1px,transparent 1.7px) 0 0/11px 13px,radial-gradient(circle,#ff7a2a 0 .9px,transparent 1.5px) 5px 6px/15px 11px;
+  -webkit-mask:linear-gradient(90deg,transparent 52%,#000 58%);mask:linear-gradient(90deg,transparent 52%,#000 58%);animation:embers 1.6s linear infinite}
+@keyframes snow{from{background-position:6px -12px,13px -10px}to{background-position:10px 12px,9px 20px}}
+@keyframes embers{from{background-position:0 13px,5px 17px;opacity:1}to{background-position:2px -13px,3px -5px;opacity:.6}}
+/* S: water with a rolling wave and drips */
+.chip[data-t=S]{overflow:visible;color:#fff;text-shadow:0 1px 2px #003a6b99;
+  background:linear-gradient(180deg,#7fe3ff 0%,#22a7f0 40%,#0b6fd0 80%,#0a4fa8 100%);box-shadow:inset 0 0 0 1px #c9f3ff99,inset 0 -4px 8px #0a3a8a55}
+.chip[data-t=S]::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0z' fill='%23ffffff'/%3E%3C/svg%3E") 0 55%/24px 7px repeat-x;
+  animation:wave 2.2s linear infinite;mix-blend-mode:soft-light}
+@keyframes wave{to{background-position:24px 55%}}
+.chip[data-t=S] .drip{position:absolute;bottom:1px;width:5px;height:7px;z-index:0;pointer-events:none;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:linear-gradient(#5cc8ff,#0b6fd0);animation:drip 2.6s cubic-bezier(.55,0,.8,.4) infinite;opacity:0}
+.chip[data-t=S] .drip:nth-of-type(1){left:28%}
+.chip[data-t=S] .drip:nth-of-type(2){left:62%;animation-delay:1.3s;width:4px;height:6px}
+@keyframes drip{0%{transform:translateY(-4px) scale(.3,.2);opacity:0}25%{transform:translateY(0) scale(.9,1.1);opacity:1}55%{transform:translateY(1px) scale(1,1.25);opacity:1}100%{transform:translateY(16px) scale(.8,1);opacity:0}}
+.chip[data-t=S] .t{position:relative;z-index:2}
+/* A: polished gold */
+.chip[data-t=A]{overflow:hidden;color:#5a2a00;background:linear-gradient(160deg,#fff4c2 0%,#ffd45c 30%,#e8a92a 55%,#ffe58a 75%,#c98512 100%);
+  text-shadow:0 1px 0 #fff6;box-shadow:inset 0 0 0 1px #fff3b0,inset 0 -4px 8px #a0600040}
+.chip[data-t=A]::after{animation-delay:1.5s}
+/* B/C: moss and leaves with a slow sway */
+.chip[data-t=B]{overflow:hidden;color:#fff;text-shadow:0 1px 2px #12360f;
+  background:radial-gradient(circle at 20% 25%,#b7f08a88 0 10%,transparent 26%),radial-gradient(circle at 80% 80%,#2d6a1f 0 14%,transparent 30%),linear-gradient(160deg,#7fcf5a,#3f9a35 55%,#256b26);
+  box-shadow:inset 0 0 0 1px #d9ffb866,inset 0 -4px 8px #0f3a0f55;background-size:100% 100%,100% 100%,100% 100%}
+.chip[data-t=B]::before{content:"🍃";position:absolute;top:-2px;right:3px;font-size:9px;z-index:0;opacity:.85;transform-origin:20% 80%;animation:sway 2.8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(14deg) translateY(1px)}}
+.chip[data-t=B]::after{animation-delay:3s}
+.chip[data-t]:hover{filter:brightness(1.12) saturate(1.15)}
+.chip[data-t=S]:hover .drip{animation-duration:1.3s}
+.chip[data-t=SSS]:hover .fire{animation-duration:.6s}
+/* selected: glowing ring outside the chip so the size never changes */
+.chip.on{border-color:transparent}
+.chip[data-t].on{box-shadow:0 0 0 2px var(--card-solid),0 0 0 4px #e0457b,0 0 16px #e0457b99}
+.chip[data-t=""].on{box-shadow:0 0 14px #ff7ec7aa}
+.chip[data-t=SSS].on{box-shadow:0 0 0 2px var(--card-solid),0 0 0 4px #b98cff,-6px 0 14px #7fd4ffaa,6px 0 14px #ff6a2baa}
+.chip[data-t=S].on{box-shadow:0 0 0 2px var(--card-solid),0 0 0 4px #22a7f0,0 0 16px #22a7f0aa}
+.chip[data-t=A].on{box-shadow:0 0 0 2px var(--card-solid),0 0 0 4px #e8a92a,0 0 16px #ffd45caa}
+.chip[data-t=B].on{box-shadow:0 0 0 2px var(--card-solid),0 0 0 4px #5fbf45,0 0 16px #7fcf5aaa}
 select.sort{font:inherit;font-weight:700;font-size:13px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--purple)}
 
 table{width:100%;border-collapse:separate;border-spacing:0}
@@ -197,7 +258,7 @@ html[data-theme=dark]{--ink:#eee8f7;--muted:#a79fba;--card:#1d1830ee;--card-soli
 html[data-theme=dark] body{color:var(--ink)}
 html[data-theme=dark] .panel{border-color:#2f2748;box-shadow:0 10px 40px #0007}
 html[data-theme=dark] .search input,html[data-theme=dark] select.sort,html[data-theme=dark] .pick input{background:var(--field);color:var(--ink);border-color:var(--line)}
-html[data-theme=dark] .chip:not([data-t]),html[data-theme=dark] .chip[data-t=""]{background:#2d2448;color:var(--purple)}
+html[data-theme=dark] .chip:not([data-t]){background:#2d2448;color:var(--purple)}
 html[data-theme=dark] .box,html[data-theme=dark] .side,html[data-theme=dark] .result,html[data-theme=dark] .sugg,html[data-theme=dark] .chg{background:var(--card-solid);border-color:var(--line)}
 html[data-theme=dark] .sugg button{color:var(--ink)} html[data-theme=dark] .sugg button:hover,html[data-theme=dark] .sugg button.hl{background:#2d2448}
 html[data-theme=dark] .qty button{background:#2d2448} html[data-theme=dark] .calc-actions button:not(.main){background:#2d2448}
@@ -387,7 +448,7 @@ header .logo{animation:floaty 5s ease-in-out infinite}
 .chip,.unitsw button,.calc-actions button,.upcard .try,.adds button,.qty button,.fb,#inv-clear,.try{transition:transform .22s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,filter .25s,background .25s}
 .chip:hover,.unitsw button:hover,.calc-actions button:hover,.upcard .try:hover,.adds button:hover,.qty button:hover{transform:translateY(-2px);filter:brightness(1.06)}
 .chip:active,.unitsw button:active,.calc-actions button:active,.upcard .try:active,.adds button:active,.qty button:active,.fb:active{transform:scale(.92)}
-.chip.on,.unitsw button.on{animation:bounceon .4s cubic-bezier(.3,1.6,.5,1)}
+.chip:not([data-t]).on,.unitsw button.on{animation:bounceon .4s cubic-bezier(.3,1.6,.5,1)}
 /* shine sweep on gradient buttons */
 .fb,.calc-actions button.main,.upcard .try,.adds button{position:relative;overflow:hidden}
 .fb::after,.calc-actions button.main::after,.upcard .try::after,.adds button::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
@@ -422,7 +483,48 @@ tr.click:hover .av{transform:scale(1.15) rotate(-4deg)}
 .modal.open .mcard{animation:modalpop .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes fadein{from{opacity:0}}
 @keyframes modalpop{from{opacity:0;transform:translateY(24px) scale(.9)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ================= hover micro-animations ================= */
+@keyframes jelly{0%,100%{transform:scale(1)}30%{transform:scale(1.18,.86)}50%{transform:scale(.9,1.12)}70%{transform:scale(1.06,.96)}}
+@keyframes tada{0%,100%{transform:none}20%{transform:scale(1.15) rotate(-8deg)}40%{transform:scale(1.15) rotate(8deg)}60%{transform:scale(1.15) rotate(-5deg)}80%{transform:scale(1.1) rotate(3deg)}}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 #e0457b00}50%{box-shadow:0 0 18px 2px #e0457b55}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.badge,.dem,.trend,.delta,.count,.tiercell{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+tr:hover .badge,.tiercell:hover{animation:jelly .6s ease}
+tr:hover .trend,tr:hover .dem{transform:scale(1.12)}
+.delta:hover,.count:hover{animation:tada .7s ease}
+tbody tr:hover td{background:color-mix(in srgb,var(--hover) 70%,transparent)}
+.box,.panel,.side,.ideas,.install,.result,.tips,.verdict{transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s,border-color .3s}
+.box:hover,.side:hover,.ideas:hover,.install:hover,.tips:hover{transform:translateY(-3px);box-shadow:0 12px 30px #9c27b022;border-color:#e0457b66}
+.result:hover,.verdict:hover{animation:glowpulse 1.6s ease-in-out infinite}
+.search,.pick,input[type=text],input[type=search],input[type=number],select,textarea{transition:box-shadow .3s,transform .25s cubic-bezier(.3,1.5,.5,1),border-color .3s}
+.search:hover,.pick:hover,input[type=text]:hover,input[type=search]:hover,select:hover{border-color:#e0457b88}
+.search:focus,.pick:focus,input[type=text]:focus,input[type=search]:focus,input[type=number]:focus,select:focus{box-shadow:0 0 0 4px #e0457b33,0 8px 22px #9c27b022;transform:scale(1.01)}
+.items li{transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .25s}
+.items li:hover{transform:translateX(5px);background:var(--hover)}
+.items li:hover .av,.ig:hover .av,.mpics img:hover{animation:jelly .6s ease}
+.rm{transition:transform .3s cubic-bezier(.3,1.6,.5,1),color .2s}
+.rm:hover{transform:rotate(90deg) scale(1.25);color:#e0457b}
+.mclose{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.mclose:hover{transform:rotate(180deg) scale(1.15)}
+.mpics img{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.mpics img:hover{transform:scale(1.12) rotate(-3deg)}
+.logo{transition:transform .4s cubic-bezier(.3,1.5,.5,1),filter .4s}
+.logo:hover{transform:scale(1.04) rotate(-1.5deg);filter:drop-shadow(0 8px 24px #e0457b66) brightness(1.08)}
+.kicker:hover,h1:hover{animation:hue 3s linear infinite}
+.chg{transition:transform .25s,background .25s}.chg:hover{transform:translateX(4px);background:var(--hover)}
+.tiers>*{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.tiers>*:hover{transform:translateY(-3px) scale(1.04)}
+.ic{display:inline-block}
+main a,footer a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s ease,color .2s;text-decoration:none}
+main a:hover,footer a:hover{background-size:100% 2px}
+.sugg,.adds button{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.sugg:hover{transform:translateY(-2px) scale(1.03)}
+.upcard:hover .av{animation:tada .7s ease}
+.qty button:hover{animation:jelly .5s ease}
+/* cursor sparkles (mouse only) */
+.spark-dot{position:fixed;z-index:9;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 25%,#ff7eb3 45%,#ff7eb300 70%);animation:sparkfade .7s ease-out forwards}
+@keyframes sparkfade{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.spark-dot{display:none}}
 </style>
 </head>
 <body>
@@ -647,7 +749,7 @@ const IMG={"Ant King":"ant-king","Ryoma":"ryoma","Insanity Bundle (8k)":"insanit
  "Shiny Cell":"shiny-cell","Cell":"cell","Shiny Jolyne (evo)":"shiny-jolyne","Jolyne (evo)":"jolyne","Shiny Sung Jin Woo":"shiny-sung-jin-woo","Sung Jin Woo":"sung-jin-woo",
  "Shiny Esdeath":"shiny-esdeath","Esdeath":"esdeath","Shiny Hidan (evo)":"shiny-hidan","Hidan (evo)":"hidan","Hidan (unevo)":"hidan","Shiny Senku":"shiny-senku","Senku":"senku",
  "Shiny Igris":"shiny-igris","Igris":"igris","Shiny Rias":"shiny-rias","Rias":"rias","Shiny Blur (evo)":"shiny-blur","Blur":"blur","Shiny Jiren":"shiny-jiren","Jiren":"jiren",
- "Hikari":"hikari","Shiny Geto":"shiny-geto","Geto":"geto","Toshiru":"toshiru","Toshiro":"toshiru","Frieren":"frieren","Killua":"killua","Shiny Hakari":"shiny-hikari","Hakari":"hikari"};
+ "Hikari":"hikari","Shiny Geto":"shiny-geto","Geto":"geto","Toshiru":"toshiru","Toshiro":"toshiru","Frieren":"frieren","Killua":"killua","Shiny Hakari":"shiny-hikari","Hakari":"hikari","King / Arthur":"king","Seraph / Angel":"seraph","Claw / Toichiro":"claw","Kurim / Karim":"kurim","Shaoten (Dizzy)":"shaoten"};
 function imgKey(name){ if(IMG[name]) return IMG[name];
   const m=/^Shiny (.+)$/.exec(name||""); if(!m) return null; const b=IMG[m[1]]; if(!b) return null;
   const sk="shiny-"+b.replace(/^shiny-/,""); return IMG_FILES.has(sk)?sk:null; }
@@ -655,9 +757,9 @@ function av(name){ const k=imgKey(name);
   return k?`<img class="av" src="units/${k}.webp?v=1" alt="" loading="lazy" width="34" height="34">`:""; }
 
 
-const IMG_FILES=new Set(["haku", "shiny-haku", "alphonse", "shiny-alphonse", "ghost-san", "shiny-ghost-san", "gon", "shiny-gon", "trunks", "shiny-trunks", "brook", "shiny-brook", "rimuru", "shiny-rimuru", "emilia", "shiny-emilia", "hiei", "shiny-hiei", "dante", "shiny-dante", "rain", "shiny-rain", "choi-jong-in", "shiny-choi-jong-in", "golden-spirit", "shiny-golden-spirit", "rookie", "shiny-rookie", "chaos-mage", "shiny-chaos-mage", "girlgamesh", "battlepass", "thanksgiving-premium", "prismatic-pass", "vip", "shiny-hunter", "one-eyed-bundle", "mob", "shiny-mob", "vergil", "shiny-vergil", "edward", "shiny-edward", "kirito", "shiny-kirito", "asuna", "shiny-asuna", "kurapika", "shiny-kurapika", "ant-king", "shiny-ant-king", "ryoma", "shiny-ryoma", "monkey-god", "shiny-monkey-god", "vegeta-ape", "shiny-vegeta-ape", "hestia", "shiny-hestia", "haein", "shiny-haein", "kuzan", "shiny-kuzan", "grey", "shiny-grey", "makima", "shiny-makima", "alucard", "android-21", "blur", "broly", "cell", "chrollo", "dio-over-heaven", "esdeath", "frieren", "geto", "gilgamesh", "hero-x", "hidan", "hikari", "hisoka", "igris", "jiren", "jolyne", "jotaro", "katakuri", "kayt", "killua", "kurumi", "law", "morell", "nagumo", "pucci", "reigen", "reze", "rias", "rio", "rohan", "saiki-k", "senku", "shadow", "shiny-alucard", "shiny-android-21", "shiny-blur", "shiny-broly", "shiny-cell", "shiny-chrollo", "shiny-cid-shadow", "shiny-dio-over-heaven", "shiny-esdeath", "shiny-frieren", "shiny-geto", "shiny-gilgamesh", "shiny-hero-x", "shiny-hidan", "shiny-hikari", "shiny-hisoka", "shiny-igris", "shiny-jiren", "shiny-jolyne", "shiny-jotaro", "shiny-katakuri", "shiny-kayt", "shiny-killua", "shiny-kurumi", "shiny-law", "shiny-morell", "shiny-nagumo", "shiny-pucci-mih", "shiny-reigen", "shiny-reze", "shiny-rias", "shiny-rio", "shiny-rohan", "shiny-saiki-k", "shiny-senku", "shiny-sinbad", "shiny-space-drifter", "shiny-space-hand", "shiny-sung-jin-woo", "shiny-sweet-witch", "shiny-tengen", "shiny-toshiru", "shiny-yamamoto", "sinbad", "space-drifter", "space-hand", "sung-jin-woo", "sweet-witch", "tengen", "toshiru", "yamamoto"]);
+const IMG_FILES=new Set(["king","seraph","shiny-seraph","claw","shiny-claw","shaoten","shiny-shaoten","kurim","shiny-kurim","haku", "shiny-haku", "alphonse", "shiny-alphonse", "ghost-san", "shiny-ghost-san", "gon", "shiny-gon", "trunks", "shiny-trunks", "brook", "shiny-brook", "rimuru", "shiny-rimuru", "emilia", "shiny-emilia", "hiei", "shiny-hiei", "dante", "shiny-dante", "rain", "shiny-rain", "choi-jong-in", "shiny-choi-jong-in", "golden-spirit", "shiny-golden-spirit", "rookie", "shiny-rookie", "chaos-mage", "shiny-chaos-mage", "girlgamesh", "battlepass", "thanksgiving-premium", "prismatic-pass", "vip", "shiny-hunter", "one-eyed-bundle", "mob", "shiny-mob", "vergil", "shiny-vergil", "edward", "shiny-edward", "kirito", "shiny-kirito", "asuna", "shiny-asuna", "kurapika", "shiny-kurapika", "ant-king", "shiny-ant-king", "ryoma", "shiny-ryoma", "monkey-god", "shiny-monkey-god", "vegeta-ape", "shiny-vegeta-ape", "hestia", "shiny-hestia", "haein", "shiny-haein", "kuzan", "shiny-kuzan", "grey", "shiny-grey", "makima", "shiny-makima", "alucard", "android-21", "blur", "broly", "cell", "chrollo", "dio-over-heaven", "esdeath", "frieren", "geto", "gilgamesh", "hero-x", "hidan", "hikari", "hisoka", "igris", "jiren", "jolyne", "jotaro", "katakuri", "kayt", "killua", "kurumi", "law", "morell", "nagumo", "pucci", "reigen", "reze", "rias", "rio", "rohan", "saiki-k", "senku", "shadow", "shiny-alucard", "shiny-android-21", "shiny-blur", "shiny-broly", "shiny-cell", "shiny-chrollo", "shiny-cid-shadow", "shiny-dio-over-heaven", "shiny-esdeath", "shiny-frieren", "shiny-geto", "shiny-gilgamesh", "shiny-hero-x", "shiny-hidan", "shiny-hikari", "shiny-hisoka", "shiny-igris", "shiny-jiren", "shiny-jolyne", "shiny-jotaro", "shiny-katakuri", "shiny-kayt", "shiny-killua", "shiny-kurumi", "shiny-law", "shiny-morell", "shiny-nagumo", "shiny-pucci-mih", "shiny-reigen", "shiny-reze", "shiny-rias", "shiny-rio", "shiny-rohan", "shiny-saiki-k", "shiny-senku", "shiny-sinbad", "shiny-space-drifter", "shiny-space-hand", "shiny-sung-jin-woo", "shiny-sweet-witch", "shiny-tengen", "shiny-toshiru", "shiny-yamamoto", "sinbad", "space-drifter", "space-hand", "sung-jin-woo", "sweet-witch", "tengen", "toshiru", "yamamoto"]);
 // ---- in-game names, matched by picture key ----
-const INGAME={haku:"Hako (Silent Frost)",alphonse:"Alfonz (Kind Heart)","ghost-san":"Ghost-san (Bounded)",gon:"Gone (Sacrifice)",trunks:"Tranks (Future Blade)",brook:"Bones (Soul Guitarist)",rimuru:"Slime (Demon Lord)",emilia:"Milia (Silver Witch)",hiei:"Hie (Black Dragon)",dante:"Dunté (Infernal Wrath)",rain:"Rain (Heavy)","choi-jong-in":"Chonin (Flame Master)","golden-spirit":"Golden Spirit (Divine)",rookie:"Rookie (Rising Adventurer)","chaos-mage":"Chaos Mage (Darkness)",mob:"Psycho (???%)",vergil:"Virgile (Azure Storm)",edward:"Edwao (Fullmetal)",kirito:"Kyruto (Dual Wielder)",asuna:"Asuno (Flashblade)",kurapika:"Kuropiko (Scarlet Chains)","ant-king":"Ant King (Shadow Fang)",ryoma:"Ryoma (Sword God)","monkey-god":"Monkey God","vegeta-ape":"Vejita (Ape)",hestia:"Hesia (Sacred Flame)",haein:"Haein (Sword Queen)",kuzan:"Kuzen (Blue Admiral)",grey:"Grey (Ice Mage)",makima:"Maki (Authority)",morell:"Morell","hero-x":"✕ (Hero X)","space-drifter":"Space Drifter","saiki-k":"Psyki",gilgamesh:"Gilgamesh (The Golden King)",
+const INGAME={king:"King",seraph:"Seraph (Fallen)","shiny-seraph":"Seraph (Fallen)",claw:"Claw (Boss)","shiny-claw":"Claw (Boss)",shaoten:"Shaoten (Dizzy)","shiny-shaoten":"Shaoten (Dizzy)",kurim:"Kurim (Hot Ice)","shiny-kurim":"Kurim (Hot Ice)",haku:"Hako (Silent Frost)",alphonse:"Alfonz (Kind Heart)","ghost-san":"Ghost-san (Bounded)",gon:"Gone (Sacrifice)",trunks:"Tranks (Future Blade)",brook:"Bones (Soul Guitarist)",rimuru:"Slime (Demon Lord)",emilia:"Milia (Silver Witch)",hiei:"Hie (Black Dragon)",dante:"Dunté (Infernal Wrath)",rain:"Rain (Heavy)","choi-jong-in":"Chonin (Flame Master)","golden-spirit":"Golden Spirit (Divine)",rookie:"Rookie (Rising Adventurer)","chaos-mage":"Chaos Mage (Darkness)",mob:"Psycho (???%)",vergil:"Virgile (Azure Storm)",edward:"Edwao (Fullmetal)",kirito:"Kyruto (Dual Wielder)",asuna:"Asuno (Flashblade)",kurapika:"Kuropiko (Scarlet Chains)","ant-king":"Ant King (Shadow Fang)",ryoma:"Ryoma (Sword God)","monkey-god":"Monkey God","vegeta-ape":"Vejita (Ape)",hestia:"Hesia (Sacred Flame)",haein:"Haein (Sword Queen)",kuzan:"Kuzen (Blue Admiral)",grey:"Grey (Ice Mage)",makima:"Maki (Authority)",morell:"Morell","hero-x":"✕ (Hero X)","space-drifter":"Space Drifter","saiki-k":"Psyki",gilgamesh:"Gilgamesh (The Golden King)",
  "dio-over-heaven":"Beyond Heaven","cid-shadow":"Shadow (Atomic)",shadow:"Shadow (Atomic)",broly:"Brulo (Rage)",reze:"Rose (Fallen Blossom)",alucard:"Dracula (Vampire King)",
  "pucci-mih":"Puci (Made in Heaven)",pucci:"Puci (Made in Heaven)",law:"Lao (Heart)",rio:"Rio",rohan:"Heavenly Author",sinbad:"Sin (Seven Seas)","space-hand":"Space Hand",
  tengen:"Tengin (God of Echoes)",kurumi:"Kurimi (Time Queen)",chrollo:"Chrolla (Phantom)",jotaro:"Jootaru (The World)",hisoka:"Joker (Magician)",
@@ -958,7 +1060,7 @@ function initInv(){
 
 const TIERS=["All","SSS/SS","S","A","B/C"];
 function drawChips(){
-  chips.innerHTML = tab=="units" ? TIERS.map(t=>`<button class="chip ${t==tierFilter?"on":""}" data-t="${t.split("/")[0]=="All"?"":t.split("/")[0]}" data-f="${t}">${t}</button>`).join("") : "";
+  chips.innerHTML = tab=="units" ? TIERS.map(t=>`<button class="chip ${t==tierFilter?"on":""}" data-t="${t.split("/")[0]=="All"?"":t.split("/")[0]}" data-f="${t}">${chipLabel(t)}</button>`).join("") : "";
 }
 async function render(){
   tools.style.display = (tab=="about"||tab=="calc"||tab=="inv"||tab=="up") ? "none" : "";
@@ -973,6 +1075,8 @@ document.getElementById("tabs").onclick=e=>{
   document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b));
   b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); tab=b.dataset.tab; history.replaceState(null,"",tab==="calc"?calcHash():"#"+tab); render();
 };
+function chipLabel(t){ if(t=="SSS/SS") return `<span class="embers"></span><span class="ice">SSS</span><span class="sl">/</span><span class="fire">SS</span>`;
+  if(t=="S") return `<span class="t">S</span><i class="drip"></i><i class="drip"></i>`; return t; }
 chips.onclick=e=>{const b=e.target.closest(".chip"); if(!b) return; tierFilter=b.dataset.f; render();};
 let tmr; q.oninput=()=>{clearTimeout(tmr); tmr=setTimeout(render,120)};
 sortSel.onchange=render;
@@ -1024,6 +1128,18 @@ if("serviceWorker" in navigator && location.protocol==="https:") navigator.servi
   vbtn.addEventListener("click",()=>{ const o=vol.classList.toggle("open"); vbtn.setAttribute("aria-expanded",o); });
   document.addEventListener("pointerdown",e=>{ if(!vol.contains(e.target)){ vol.classList.remove("open"); vbtn.setAttribute("aria-expanded",false); } });
   sl.addEventListener("input",()=>{ VOL=+sl.value; put("acx-vol",VOL); paintVol(); if(playing){ clearInterval(fade); a.volume=VOL/100; } else if(VOL>0&&pref==="on") start(); });
+})();
+// little sparkles that trail the mouse when hovering clickable things (mouse only, skipped with reduced motion)
+(()=>{ if(!matchMedia("(pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  let last=0; document.addEventListener("pointermove",e=>{ const now=performance.now(); if(now-last<45) return;
+    if(!e.target.closest("button,a,tr.click,.chip,.upcard,.box,.items li,.av,input,select,.logo")) return; last=now;
+    const d=document.createElement("span"); d.className="spark-dot"; const a=Math.random()*6.28, r=14+Math.random()*16;
+    d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r+10}px`;
+    document.body.appendChild(d); setTimeout(()=>d.remove(),720); },{passive:true});
+  // gentle 3D tilt on cards that follows the cursor
+  document.addEventListener("pointermove",e=>{ const c=e.target.closest(".upcard,.box,.side,.install"); document.querySelectorAll(".tilt").forEach(x=>{ if(x!==c){ x.classList.remove("tilt"); x.style.transform=""; } });
+    if(!c) return; const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    c.classList.add("tilt"); c.style.transform=`perspective(900px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg) translateY(-3px)`; },{passive:true});
 })();
 // petals
 const P=document.getElementById("petals");
