@@ -168,50 +168,26 @@ td.l,th.l{text-align:left}
 td.name{font-weight:800}
 td.val{font-weight:900;color:var(--purple);font-size:15px;white-space:nowrap}
 td.notes{text-align:left;color:var(--muted);font-size:12.5px;line-height:1.35;max-width:420px}
-.badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 6px;border-radius:9px;
-  font-weight:900;font-size:12px;letter-spacing:.02em;position:relative;text-shadow:0 1px 0 #0003;
-  clip-path:polygon(18% 0,82% 0,100% 30%,100% 70%,82% 100%,18% 100%,0 70%,0 30%)}
-.badge.SSS{min-width:38px}
-/* tier badges: same themes as the tier filter chips */
-.badge{overflow:hidden;isolation:isolate}
-.badge::before,.badge::after{pointer-events:none}
-/* SSS: ice */
-.badge.SSS{color:#0d3c78;text-shadow:0 0 5px #fff,0 0 2px #fff;background:linear-gradient(115deg,#f2fbff 0%,#a8e0ff 40%,#4aa8f0 100%);
-  box-shadow:0 0 0 1px #ffffff99 inset;filter:drop-shadow(0 0 5px #7fd4ffaa);animation:bfrost 3s ease-in-out infinite}
-.badge.SSS::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 4px 0/11px 10px,radial-gradient(circle,#ffffffcc 0 .8px,transparent 1.4px) 9px 4px/14px 13px;animation:bsnow 2.6s linear infinite}
-.badge.SSS::after{content:"❄";position:absolute;right:4px;top:-1px;font-size:8px;font-style:normal;color:#fff;text-shadow:0 0 3px #4aa8f0;animation:spinflake 5s linear infinite}
-@keyframes bfrost{50%{filter:drop-shadow(0 0 9px #bdf0ff)}}
-@keyframes bsnow{from{background-position:4px -10px,9px -9px}to{background-position:7px 10px,6px 17px}}
-@keyframes spinflake{to{transform:rotate(360deg)}}
-/* SS: fire with a little heat */
-.badge.SS{color:#fff6d0;text-shadow:0 0 4px #ffb300,0 -1px 5px #ff4b1f;background:linear-gradient(0deg,#7a0010,#e0213f 35%,#ff6a2b 65%,#ffc04a) 50% 100%/100% 250%;
-  filter:drop-shadow(0 0 5px #ff6a2b99);animation:bflame 2.2s ease-in-out infinite}
-.badge.SS::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:radial-gradient(circle,#ffe27a 0 1px,transparent 1.7px) 0 0/10px 12px,radial-gradient(circle,#ffb04a 0 .8px,transparent 1.4px) 5px 5px/13px 10px;animation:bembers 1.4s linear infinite}
-.badge.SS::after{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(0deg,#ffb30033,transparent 60%);animation:bheat 1.1s ease-in-out infinite}
-@keyframes bflame{0%,100%{background-position:50% 100%}50%{background-position:50% 0}}
-@keyframes bembers{from{background-position:0 12px,5px 15px}to{background-position:2px -12px,3px -5px}}
-@keyframes bheat{0%,100%{transform:skewX(0) scaleY(1)}33%{transform:skewX(-4deg) scaleY(1.06)}66%{transform:skewX(3deg) scaleY(.97)}}
-/* S: water with drips */
-.badge.S{color:#fff;text-shadow:0 1px 2px #003a6b99;background:linear-gradient(180deg,#7fe3ff 0%,#22a7f0 45%,#0b6fd0 85%,#0a4fa8 100%);
-  box-shadow:0 0 0 1px #c9f3ff88 inset;filter:drop-shadow(0 0 4px #22a7f088)}
-.badge.S::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;mix-blend-mode:soft-light;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0z' fill='%23ffffff'/%3E%3C/svg%3E") 0 60%/20px 6px repeat-x;animation:bwave 2s linear infinite}
-.badge.S::after{content:"";position:absolute;left:68%;top:-6px;width:4px;height:5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#d9f6ff;
-  box-shadow:0 0 2px #fff;animation:bdrip 2.4s cubic-bezier(.55,0,.8,.4) infinite}
-@keyframes bwave{to{background-position:20px 60%}}
-@keyframes bdrip{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1;transform:translateY(5px) scale(1)}80%{opacity:.9}100%{transform:translateY(32px) scale(.8,1.2);opacity:0}}
-/* A: polished gold */
-.badge.A{color:#5a2a00;text-shadow:0 1px 0 #fff6;background:linear-gradient(160deg,#fff4c2 0%,#ffd45c 30%,#e8a92a 55%,#ffe58a 75%,#c98512 100%);box-shadow:0 0 0 1px #fff3b0 inset}
-.badge.A::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,#fff9 45%,transparent 60%);transform:translateX(-120%);animation:bshine 3.6s ease-in-out infinite}
-@keyframes bshine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
-/* B: moss, C: stone and moss */
-.badge.B{color:#fff;text-shadow:0 1px 2px #12360f;background:radial-gradient(circle at 20% 25%,#b7f08a88 0 12%,transparent 30%),linear-gradient(160deg,#7fcf5a,#3f9a35 55%,#256b26)}
-.badge.B::after{content:"🍃";position:absolute;right:3px;top:-2px;font-size:8px;font-style:normal;transform-origin:20% 80%;animation:sway 2.8s ease-in-out infinite}
-.badge.C{color:#eef5ea;text-shadow:0 1px 2px #1c2a1a;background:radial-gradient(circle at 75% 70%,#5f9a4a99 0 16%,transparent 34%),linear-gradient(160deg,#8a948a,#5d665e 60%,#454c46)}
-@keyframes sway{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg) translateY(1px)}}
-.badge.A,.badge.B{text-shadow:none}.badge.B{text-shadow:0 1px 2px #12360f}
+th.tiercol,td.tiercell{width:66px;padding-left:4px;padding-right:4px}
+/* tier badges: sleek slim pills, themed like the filter chips (ice, fire, water, gold, moss, stone) */
+.badge{display:inline-flex;align-items:center;justify-content:center;width:58px;height:20px;padding:2px 0 0 .1em;box-sizing:border-box;border-radius:6px;position:relative;overflow:hidden;
+  font-weight:900;font-size:11px;letter-spacing:.1em;line-height:1;border:1px solid var(--bc);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 75%,#fff 10%),color-mix(in srgb,var(--bc) 55%,#0b0820));
+  color:#fff;text-shadow:0 1px 1px #0006,0 0 6px var(--gl);box-shadow:0 0 10px -2px var(--gl),inset 0 1px 0 #ffffff30}
+.badge::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff70 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:bsweep 4.5s ease-in-out infinite}
+@keyframes bsweep{0%,65%{background-position:150% 0}100%{background-position:-150% 0}}
+.badge.SSS{--bc:#7fd4ff;--tc:#dff6ff;--gl:#7fd4ffcc;animation:bfrost 3s ease-in-out infinite}
+.badge.SS{--bc:#ff6a2b;--tc:#ffe2b0;--gl:#ff6a2bcc;animation:bheat 1.6s ease-in-out infinite}
+.badge.S{--bc:#22a7f0;--tc:#bfeaff;--gl:#22a7f0aa}
+.badge.A{--bc:#e8a92a;--tc:#ffe08a;--gl:#ffd45caa}
+.badge.B{--bc:#5fbf45;--tc:#c8f5b0;--gl:#7fcf5a99}
+.badge.C{--bc:#8a948a;--tc:#d6ddd4;--gl:#8a948a66}
+.badge.SSS::after{animation-delay:.2s}.badge.SS::after{animation-delay:.9s}.badge.S::after{animation-delay:1.6s}.badge.A::after{animation-delay:2.3s}
+.badge.S::before{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(0deg,#22a7f055,transparent);animation:bwater 2.4s ease-in-out infinite}
+@keyframes bfrost{50%{box-shadow:0 0 14px -1px #bdf0ff,inset 0 1px 0 #ffffff50}}
+@keyframes bheat{0%,100%{box-shadow:0 0 10px -2px #ff6a2bcc,inset 0 1px 0 #ffffff30}50%{box-shadow:0 -2px 14px -1px #ffb300cc,inset 0 1px 0 #ffffff30}}
+@keyframes bwater{50%{height:55%}}
+
 .dem{display:inline-flex;align-items:center;gap:6px;font-weight:800}
 .dem .bar{width:54px;height:7px;border-radius:9px;background:#efe6f6;overflow:hidden}
 .dem .bar i{display:block;height:100%;border-radius:9px}
@@ -540,8 +516,9 @@ tr.click:hover .av{transform:scale(1.15) rotate(-4deg)}
 @keyframes tada{0%,100%{transform:none}20%{transform:scale(1.15) rotate(-8deg)}40%{transform:scale(1.15) rotate(8deg)}60%{transform:scale(1.15) rotate(-5deg)}80%{transform:scale(1.1) rotate(3deg)}}
 @keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 #e0457b00}50%{box-shadow:0 0 18px 2px #e0457b55}}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
-.badge,.dem,.trend,.delta,.count,.tiercell{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-tr:hover .badge,.tiercell:hover{animation:jelly .6s ease}
+.badge,.dem,.trend,.delta,.count{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+tr:hover .badge{animation:bpop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bpop{40%{transform:scale(1.15)}}
 tr:hover .trend,tr:hover .dem{transform:scale(1.12)}
 .delta:hover,.count:hover{animation:tada .7s ease}
 tbody tr:hover td{background:color-mix(in srgb,var(--hover) 70%,transparent)}
@@ -717,7 +694,7 @@ const R = {
     list=sortRows(list,"value","demand","name");
     count.textContent=`${list.length} of ${rows.length}`;
     if(!list.length) return `<div class="empty">No units match that search.</div>`;
-    return `<table><thead><tr><th>Tier</th><th class="l">Name</th><th>Value</th><th>Demand</th><th>Trend</th><th>LF / Offering</th><th class="l">Notes</th></tr></thead><tbody>${
+    return `<table><thead><tr><th class="tiercol">Tier</th><th class="l">Name</th><th>Value</th><th>Demand</th><th>Trend</th><th>LF / Offering</th><th class="l">Notes</th></tr></thead><tbody>${
       list.map(r=>{
         return `<tr class="click" data-unit="${esc(r.name)}"><td class="tiercell"><span class="badge ${esc(r.tier)}">${esc(r.tier)}</span></td>
         <td class="l name"><span class="nmw">${av(r.name)}<span>${esc(r.name)}${delta(r.name,dm)}${ingame(r.name)&&ingame(r.name).replace(/^Shiny /,"")!==r.name.replace(/^Shiny /,"")?`<small class="ig">in-game: ${esc(ingame(r.name))}</small>`:""}</span></span></td>
@@ -1183,9 +1160,15 @@ const SFX=(()=>{ let ctx=null, on=true; try{ on=localStorage.getItem("acx-sfx")!
     off:()=>{ tone(784,.09,{g:.04}); tone(523,.12,{g:.04,at:.07}); },
     add:()=>tone(600,.09,{to:980,g:.04,type:"triangle"}),
     remove:()=>tone(520,.1,{to:260,g:.04,type:"triangle"}),
-    chip:()=>tone(990,.06,{to:1320,g:.03,type:"triangle"})
+    chip:()=>tone(990,.06,{to:1320,g:.03,type:"triangle"}),
+    key:(del)=>{ const c=ac(); if(!c) return; const t=c.currentTime, n=Math.floor(c.sampleRate*.025), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0);
+      for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+      const src=c.createBufferSource(), f=c.createBiquadFilter(), v=c.createGain(); src.buffer=buf;
+      f.type="bandpass"; f.frequency.value=del?1400:2200+Math.random()*1400; f.Q.value=1.4; v.gain.value=del?.09:.07;
+      src.connect(f).connect(v).connect(c.destination); src.start(t);
+      tone(del?260:340+Math.random()*120,.03,{type:"triangle",g:.018}); }
   };
-  return { play(n){ if(on&&S[n]) try{ S[n](); }catch(e){} }, get on(){ return on; },
+  return { play(n,x){ if(on&&S[n]) try{ S[n](x); }catch(e){} }, get on(){ return on; },
     set(v){ on=v; try{ localStorage.setItem("acx-sfx",v?"on":"off"); }catch(e){} }, unlock(){ if(on) ac(); } };
 })();
 (()=>{ const b=document.getElementById("sfxbtn"); if(!b) return; const paint=()=>b.setAttribute("aria-pressed",SFX.on);
@@ -1201,6 +1184,11 @@ const SFX=(()=>{ let ctx=null, on=true; try{ on=localStorage.getItem("acx-sfx")!
     if(t.closest(".mclose")) return;
     if(t.closest("button,a,select,summary,.theme")) SFX.play("click");
   },true);
+  // typing sounds in any text box (backspace sounds a little deeper)
+  let lastKey=0;
+  document.addEventListener("keydown",e=>{ const t=e.target; if(!t.matches||!t.matches("input[type=text],input[type=search],input:not([type]),textarea")) return;
+    if(e.ctrlKey||e.metaKey||e.altKey) return; const del=e.key==="Backspace"||e.key==="Delete"; if(!del&&e.key.length!==1&&e.key!=="Enter") return;
+    const now=performance.now(); if(now-lastKey<25) return; lastKey=now; SFX.play("key",del); },true);
   // soft tick when the cursor moves onto a unit row, chip, tab or card
   let lastEl=null, lastT=0;
   document.addEventListener("pointerover",e=>{ if(e.pointerType!=="mouse") return; const el=e.target.closest("tr.click,.chip,.tabrow button,.upcard,.items li");
