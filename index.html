@@ -770,16 +770,27 @@ function planHTML(){
   // 3. direct 1-for-1 trade-ups, no adds: wanted items get a little overpay, so ask for something worth a bit more
   const steps=[]; owned.map(o=>o.it).sort((a,b)=>b.value-a.value).slice(0,5).forEach(it=>{
     const top=it.value*(1+stretch(it));
-    CAT.filter(x=>!/^(Stat|Skin)/.test(x.kind)&&!isBad(x)&&!names.has(x.name)&&(x.demand??0)>=5&&x.value>it.value*1.02&&x.value<=top&&worth(x)>=worth(it)*0.92)
-      .sort((a,b)=>(b.value-a.value)||((b.demand??0)-(a.demand??0))).filter(t=>!steps.some(s=>s.t.name===t.name)).slice(0,2)
+    CAT.filter(x=>!/^(Stat|Skin)/.test(x.kind)&&!isBad(x)&&!names.has(x.name)&&(x.demand??0)>=5&&x.value>=it.value*0.85&&x.value<=top*1.1&&worth(x)>worth(it)*1.01)
+      .sort((a,b)=>(worth(b)-worth(a))||((b.demand??0)-(a.demand??0))).filter(t=>!steps.some(s=>s.t.name===t.name)).slice(0,2)
       .forEach(t=>steps.push({it,t,gain:Math.round((t.value/it.value-1)*100)}));
+  });
+  for(let i=swaps.length-1;i>=0;i--){ if(steps.some(st=>st.it.name===swaps[i].it.name&&st.t.name===swaps[i].best.name)) swaps.splice(i,1); }
+  // stack up: N copies of something you own -> one better, more wanted item (for when you only have one or two)
+  const stacks=[]; owned.slice().sort((a,b)=>b.it.value-a.it.value).slice(0,4).forEach(o=>{
+    const it=o.it; let best=null;
+    CAT.filter(x=>goodTarget(x)&&!names.has(x.name)&&(x.demand??0)>(it.demand??0)).forEach(t=>{
+      const n=Math.ceil(t.value*0.9/it.value); if(n<2||n>6||n<=o.q) return; if(it.value*n>t.value*1.15) return;
+      const sc=(t.demand??0)*10+(isHot(t)?8:0)-n*3; if(!best||sc>best.sc) best={t,n,sc};
+    });
+    if(best&&!topC.some(c=>c.t.name===best.t.name)) stacks.push({it,q:o.q,...best});
   });
   const hold=owned.map(o=>o.it).filter(it=>!isBad(it)&&((it.demand??0)>=8||isHot(it)));
   const dump=owned.map(o=>o.it).filter(it=>isBad(it)||(it.demand??3)<=2);
   return `<h3>Your trade-up plan</h3><p class="hint">Your stuff is worth about <b>${fmt(total)}</b>. Here's how to turn it into fewer, more wanted items.</p>
-    <h4>🪜 Direct trade-ups (no adds)</h4><p class="hint">Straight swaps for something worth a bit more. People pay a little extra for wanted items, so the higher your item's demand, the bigger the upgrade you can ask for.</p>
-    ${steps.length?steps.map(s=>card([{n:s.it.name,q:1}],s.t,`+${s.gain}% value · your ${esc(s.it.name)} has demand ${s.it.demand??"?"}${isHot(s.it)?" and is "+esc(s.it.trend).toLowerCase():""}, theirs is ${s.t.demand}/10`,"")).join(""):`<div class="empty">No straight upgrades right now: your items don't have enough demand for people to pay extra. Try the combine and swap ideas.</div>`}
-    <h4>⬆️ Combine up</h4>${topC.length?topC.map(c=>card(groupTake(c.f.take),c.t,`Demand ${c.t.demand}/10${isHot(c.t)?", rising":""}`,fitTxt(c.f.sum,c.t.value))).join(""):`<div class="empty">${pieces.length<2?"Add more than one item to see combine ideas.":"Nothing worth combining into yet. Try the upgrade steps and swaps below."}</div>`}
+    <h4>🪜 Direct trade-ups (no adds)</h4><p class="hint">Straight 1-for-1 swaps into something better: more value, more demand, or both. People pay a little extra for wanted items, so the higher your item's demand, the bigger the upgrade you can ask for.</p>
+    ${steps.length?steps.map(s=>card([{n:s.it.name,q:1}],s.t,`${s.gain>=0?"+":""}${s.gain}% value · your ${esc(s.it.name)} has demand ${s.it.demand??"?"}${isHot(s.it)?" and is "+esc(s.it.trend).toLowerCase():""}, theirs is ${s.t.demand}/10`,"")).join(""):`<div class="empty">No straight upgrades right now. Your items are already about as good as anything near their value. Try combining them into something bigger.</div>`}
+    <h4>⬆️ Combine up</h4>${topC.length?topC.map(c=>card(groupTake(c.f.take),c.t,`Demand ${c.t.demand}/10${isHot(c.t)?", rising":""}`,fitTxt(c.f.sum,c.t.value))).join(""):(stacks.length?"":`<div class="empty">${pieces.length<2?"Add more than one item to see combine ideas.":"Nothing worth combining into yet. Try the trade-ups and swaps."}</div>`)}
+    ${stacks.map(s=>card([{n:s.it.name,q:s.n}],s.t,`Stack up: you have ${s.q}, get ${s.n-s.q} more and trade all ${s.n} · demand ${s.it.demand??"?"} → ${s.t.demand}/10${isHot(s.t)?", rising":""}`,"")).join("")}
     <h4>🔁 Swap for something easier to trade</h4>${swaps.length?swaps.map(s=>card([{n:s.it.name,q:1}],s.best,`Demand ${s.it.demand??"?"} → ${s.best.demand}/10 for about the same value`,"")).join(""):`<div class="empty">No easy swaps. Your items already have decent demand.</div>`}
     ${hold.length?`<h4>✋ Hold these</h4><p class="hint">High demand or rising, so they're good to keep or to use as the main piece of a bigger trade: ${hold.map(h=>`<b>${esc(h.name)}</b>`).join(", ")}.</p>`:""}
     ${dump.length?`<h4>📉 Trade these away first</h4><p class="hint">Low demand or dropping in value. Use them as adds before they're worth less: ${dump.map(h=>`<b>${esc(h.name)}</b>`).join(", ")}.</p>`:""}`;
