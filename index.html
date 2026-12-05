@@ -295,6 +295,8 @@ html[data-theme=dark] .unitsw button:not(.on){color:#d7b8ff}
 .adds b{color:var(--purple)}
 .adds button{font:inherit;font-weight:800;font-size:12.5px;border:0;border-radius:999px;padding:5px 12px;margin-left:6px;cursor:pointer;background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff}
 html[data-theme=dark] .adds b{color:#e3c4ff}
+td.notes small.info{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--purple);opacity:.75}
+html[data-theme=dark] td.notes small.info{color:#d7b8ff}
 </style>
 </head>
 <body>
@@ -352,7 +354,7 @@ html[data-theme=dark] .adds b{color:#e3c4ff}
 // ---- data source: the public Google Sheet (edit the sheet and the site updates) ----
 const SHEET = "1qSpxVYc17BRAjrX4yF0HGuzRPv9-uAhdK5j4M5Dhh3c";
 const SRC = {
-  units:   {gid:1,  range:"A6:G400"},
+  units:   {gid:1,  range:"A6:H400"},
   stats:   {gid:6,  range:"A6:E200"},
   evo:     {gid:7,  range:"A6:E200"},
   bundles: {gid:8,  range:"A6:E200"},
@@ -412,8 +414,8 @@ function sortRows(rows,vk,dk,nk){
 const R = {
   async units(){
     await changes(); const dm=deltaMap();
-    const rows=(await load("units")).map(r=>({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),trend:r[4],lf:r[5],notes:r[6]})).filter(r=>r.name);
-    let list=rows.filter(r=>match(r.name,r.notes,r.tier,aliasText(r.name)) && (tierFilter=="All" || (tierFilter=="B/C"?["B","C"].includes(r.tier):tierFilter=="SSS/SS"?["SSS","SS"].includes(r.tier):r.tier==tierFilter)));
+    const rows=(await load("units")).map(r=>({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),trend:r[4],lf:r[5],notes:r[6],info:r[7]})).filter(r=>r.name);
+    let list=rows.filter(r=>match(r.name,r.notes,r.tier,aliasText(r.name),r.info||"") && (tierFilter=="All" || (tierFilter=="B/C"?["B","C"].includes(r.tier):tierFilter=="SSS/SS"?["SSS","SS"].includes(r.tier):r.tier==tierFilter)));
     list=sortRows(list,"value","demand","name");
     count.textContent=`${list.length} of ${rows.length}`;
     if(!list.length) return `<div class="empty">No units match that search.</div>`;
@@ -423,7 +425,7 @@ const R = {
         <td class="l name"><span class="nmw">${av(r.name)}<span>${esc(r.name)}${delta(r.name,dm)}${ingame(r.name)&&ingame(r.name).replace(/^Shiny /,"")!==r.name.replace(/^Shiny /,"")?`<small class="ig">in-game: ${esc(ingame(r.name))}</small>`:""}</span></span></td>
         <td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td>
         <td data-k="Trend"><span class="trend ${esc(r.trend)}">${esc(r.trend||"—")}</span></td>
-        <td data-k="LF / Offer">${esc(r.lf||"—")}</td><td class="notes">${esc(r.notes)}</td></tr>`}).join("")}</tbody></table>`;
+        <td data-k="LF / Offer">${esc(r.lf||"—")}</td><td class="notes">${esc(r.notes)}${r.info?`<small class="info">${esc(r.info)}</small>`:""}</td></tr>`}).join("")}</tbody></table>`;
   },
   async stats(){
     await changes(); const dm=deltaMap();
@@ -489,7 +491,7 @@ const R = {
 
 
 // ---- unit pictures (file in units/<slug>.webp) ----
-const IMG={"Insanity Bundle (8k)":"insanity-bundle","Reze":"reze","Rio":"rio","Heavenly Author / Rohan":"rohan","Space Hand / Okayasu":"space-hand","Sweet Witch":"sweet-witch","Yamamoto":"yamamoto","Android 21":"android-21","Haku":"haku","Alphonse":"alphonse","Ghost San / Hanako":"ghost-san","Gon":"gon","Trunks":"trunks","Weather Report (Rain)":"rain","Brook":"brook","Rimuru (Slime)":"rimuru","Emilia":"emilia","Hiei":"hiei","Dante":"dante","Rain":"rain","Choi Jong-In":"choi-jong-in","Golden Spirit / Dimple":"golden-spirit","Rookie":"rookie","Chaos Mage / Judar":"chaos-mage","MIH Bundle (10k)":"mih-bundle","Assault Bundle (5k)":"assault-bundle","Prideful Prince Bundle (2.5k)":"prideful-prince-bundle","Chroma Bundle":"chroma-bundle","Girlgamesh (evo skin)":"girlgamesh","Girlgamesh (Gilgamesh)":"girlgamesh","Battlepass":"battlepass","Battlepass / Premium BP":"battlepass","Thanksgiving Premium Pass":"thanksgiving-premium","Thanksgiving Pass (regular)":"thanksgiving-pass","Prismatic Pass":"prismatic-pass","White Reaper Bundle (10k)":"white-reaper-bundle","Ultra Instinct Bundle (10k)":"ultra-instinct-bundle","Fallen Owl Bundle (3k)":"fallen-owl-bundle","Destruction / God of Destruction Bundle":"destruction-bundle","Pirate King Bundle":"pirate-king-bundle","Mangekyo Bundle":"mangekyo-bundle","Ultra Ego Bundle":"ultra-ego-bundle","One Eyed (Ghoul) Bundle (5k)":"one-eyed-bundle","One Eyed Bundle":"one-eyed-bundle","Bloodlust Bundle (1k)":"bloodlust-bundle","Cat Burglar Bundle":"cat-burglar-bundle","Unit Storage gamepass":"unit-storage","Shiny Hunter (gamepass)":"shiny-hunter","VIP":"vip","Insanity Bundle":"insanity-bundle","Mob":"mob","Vergil":"vergil","Edward":"edward","Kirito":"kirito","Asuna":"asuna","Shiny Kurapika (Kuropiko)":"shiny-kurapika","Shiny Ant King":"shiny-ant-king","Shiny Ryoma":"shiny-ryoma","Monkey God (Jin Mori)":"monkey-god","Vegeta (Ape)":"vegeta-ape","Hestia":"hestia","Haein":"haein","Kuzan":"kuzan","Grey":"grey","Makima":"makima","Shiny Morell":"shiny-morell","Morell":"morell","Shiny Hero X":"shiny-hero-x","Hero X":"hero-x",
+const IMG={"Ant King":"ant-king","Ryoma":"ryoma","Insanity Bundle (8k)":"insanity-bundle","Reze":"reze","Rio":"rio","Heavenly Author / Rohan":"rohan","Space Hand / Okayasu":"space-hand","Sweet Witch":"sweet-witch","Yamamoto":"yamamoto","Android 21":"android-21","Haku":"haku","Alphonse":"alphonse","Ghost San / Hanako":"ghost-san","Gon":"gon","Trunks":"trunks","Weather Report (Rain)":"rain","Brook":"brook","Rimuru (Slime)":"rimuru","Emilia":"emilia","Hiei":"hiei","Dante":"dante","Rain":"rain","Choi Jong-In":"choi-jong-in","Golden Spirit / Dimple":"golden-spirit","Rookie":"rookie","Chaos Mage / Judar":"chaos-mage","MIH Bundle (10k)":"mih-bundle","Assault Bundle (5k)":"assault-bundle","Prideful Prince Bundle (2.5k)":"prideful-prince-bundle","Chroma Bundle":"chroma-bundle","Girlgamesh (evo skin)":"girlgamesh","Girlgamesh (Gilgamesh)":"girlgamesh","Battlepass":"battlepass","Battlepass / Premium BP":"battlepass","Thanksgiving Premium Pass":"thanksgiving-premium","Thanksgiving Pass (regular)":"thanksgiving-pass","Prismatic Pass":"prismatic-pass","White Reaper Bundle (10k)":"white-reaper-bundle","Ultra Instinct Bundle (10k)":"ultra-instinct-bundle","Fallen Owl Bundle (3k)":"fallen-owl-bundle","Destruction / God of Destruction Bundle":"destruction-bundle","Pirate King Bundle":"pirate-king-bundle","Mangekyo Bundle":"mangekyo-bundle","Ultra Ego Bundle":"ultra-ego-bundle","One Eyed (Ghoul) Bundle (5k)":"one-eyed-bundle","One Eyed Bundle":"one-eyed-bundle","Bloodlust Bundle (1k)":"bloodlust-bundle","Cat Burglar Bundle":"cat-burglar-bundle","Unit Storage gamepass":"unit-storage","Shiny Hunter (gamepass)":"shiny-hunter","VIP":"vip","Insanity Bundle":"insanity-bundle","Mob":"mob","Vergil":"vergil","Edward":"edward","Kirito":"kirito","Asuna":"asuna","Shiny Kurapika (Kuropiko)":"shiny-kurapika","Shiny Ant King":"shiny-ant-king","Shiny Ryoma":"shiny-ryoma","Monkey God (Jin Mori)":"monkey-god","Vegeta (Ape)":"vegeta-ape","Hestia":"hestia","Haein":"haein","Kuzan":"kuzan","Grey":"grey","Makima":"makima","Shiny Morell":"shiny-morell","Morell":"morell","Shiny Hero X":"shiny-hero-x","Hero X":"hero-x",
  "Shiny Space Drifter / Spike":"shiny-space-drifter","Space Drifter / Spike":"space-drifter","Shiny Saiki K":"shiny-saiki-k","Saiki K":"saiki-k",
  "Shiny Gilgamesh":"shiny-gilgamesh","Gilgamesh (evo / unevo)":"gilgamesh","Shiny Dio Over Heaven":"shiny-dio-over-heaven","Dio Over Heaven":"dio-over-heaven",
  "Shiny Cid / Shadow":"shiny-cid-shadow","Shadow (Atomic)":"shadow","Shiny Broly":"shiny-broly","Broly":"broly","Shiny Reze":"shiny-reze","Reze":"reze",
@@ -567,6 +569,7 @@ function openModal(r,kind){
       <div class="mtitle">${kind==="unit"?`<span class="badge ${esc(r.tier)}">${esc(r.tier)}</span>`:""}<h2>${esc(r.name)}</h2>${ingame(r.name)?`<span class="ig">In-game: ${esc(ingame(r.name))}</span>`:""}</div></div>
     <div class="mstats">${stats.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
     ${r.asked?`<p class="mnotes"><b>What people asked:</b> ${esc(r.asked)}</p>`:""}
+    ${r.info?`<p class="mnotes"><b>Copies / how to get:</b> ${esc(r.info)}</p>`:""}
     ${r.notes?`<p class="mnotes">${esc(r.notes)}</p>`:""}
     <div class="mhist"><h3>Value history</h3>${h.length?chart(h,r.value)+`<ul>${h.slice().reverse().map(c=>`<li><b>${esc(c.date)}:</b> ${fmt(c.from)} → <b class="${c.to>c.from?"up":"down"}">${fmt(c.to)}</b> · ${esc(c.why)}</li>`).join("")}</ul>`:`<p class="mnotes" style="color:var(--muted)">No changes logged yet. This value has held steady.</p>`}</div>`;
   document.getElementById("modal").classList.add("open"); document.body.style.overflow="hidden";
@@ -576,7 +579,7 @@ document.getElementById("modal").addEventListener("click",e=>{ if(e.target.id===
 addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
 view.addEventListener("click",async e=>{
   const tr=e.target.closest("tr.click"); if(!tr) return;
-  if(tr.dataset.unit){ const r=(await load("units")).find(x=>x[1]===tr.dataset.unit); if(r) openModal({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),trend:r[4],lf:r[5],notes:r[6]},"unit"); }
+  if(tr.dataset.unit){ const r=(await load("units")).find(x=>x[1]===tr.dataset.unit); if(r) openModal({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),trend:r[4],lf:r[5],notes:r[6],info:r[7]},"unit"); }
   else if(tr.dataset.sleeper){ const r=(await load("sleepers")).find(x=>x[0]===tr.dataset.sleeper); if(r) openModal({name:r[0],value:num(r[1]),demand:num(r[2]),lf:r[3],asked:r[4],notes:r[5]},"sleeper"); }
 });
 
