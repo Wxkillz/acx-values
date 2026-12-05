@@ -310,6 +310,14 @@ html[data-theme=dark] td.notes small.info{color:#d7b8ff}
 .upcard .try{font:inherit;font-size:12px;font-weight:800;border:0;border-radius:999px;padding:5px 12px;cursor:pointer;background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff}
 .tips{margin-top:10px;font-size:13px;line-height:1.6}.tips ul{margin:6px 0 0;padding-left:18px}
 html[data-theme=dark] .plan h4,html[data-theme=dark] .uphead b{color:#e3c4ff}
+.music{position:fixed;left:16px;bottom:16px;z-index:5;display:flex;align-items:center;gap:6px;font:inherit;font-weight:800;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;background:var(--card-solid);color:var(--purple);box-shadow:0 6px 18px rgba(120,40,120,.18)}
+.music.on{background:linear-gradient(135deg,#e0457b,#9c27b0);color:#fff;border-color:transparent}
+.music.on .mi{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-8deg)}}
+@media (max-width:760px){.music{left:12px;bottom:12px;padding:10px 12px}.music .ml{display:none}}
+footer small.credit{display:block;margin-top:6px;font-size:11px;opacity:.7}
+html[data-theme=dark] .music:not(.on){color:#e3c4ff}
+@media (prefers-reduced-motion:reduce){.music.on .mi{animation:none}}
 </style>
 </head>
 <body>
@@ -360,7 +368,9 @@ html[data-theme=dark] .plan h4,html[data-theme=dark] .uphead b{color:#e3c4ff}
     <div id="view"><div class="status">Loading values…</div></div>
   </main>
 
-  <footer>Values are a guide, not a rule. Trades always come down to what both sides agree on.<br>Think something's off? <a href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener">Send feedback</a><span class="mobile-only"><br><a href="#about" id="inst-link">📱 How to add this to your home screen</a></span><br><b>Made by wxkillz</b></footer>
+  <footer>Values are a guide, not a rule. Trades always come down to what both sides agree on.<br>Think something's off? <a href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener">Send feedback</a><span class="mobile-only"><br><a href="#about" id="inst-link">📱 How to add this to your home screen</a></span><br><b>Made by wxkillz</b><br><small class="credit">Music: “Local Forecast” by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small></footer>
+<button class="music" id="music" type="button" aria-pressed="false" title="Background music: “Local Forecast” by Kevin MacLeod (incompetech.com), CC BY 4.0"><span class="mi">🎵</span><span class="ml">Music off</span></button>
+<audio id="bgm" loop preload="none" src="https://upload.wikimedia.org/wikipedia/commons/6/60/Local_Forecast_%28ISRC_USUAN1300010%29.mp3"></audio>
 <a class="fb fbfloat" href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener" aria-label="Give feedback">💬 Feedback</a>
 </div>
 
@@ -874,6 +884,13 @@ usw.onclick=e=>{ const b=e.target.closest("button[data-u]"); if(!b||b.dataset.u=
 // works offline and can be added to a home screen from the browser menu. We never show our own install popup.
 addEventListener("beforeinstallprompt",e=>e.preventDefault());
 if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+// background music: always off until someone taps the button, fades in softly
+(()=>{ const btn=document.getElementById("music"), a=document.getElementById("bgm"); if(!btn||!a) return;
+  const set=on=>{ btn.classList.toggle("on",on); btn.setAttribute("aria-pressed",on); btn.querySelector(".ml").textContent=on?"Music on":"Music off"; };
+  let fade; const ramp=(to,done)=>{ clearInterval(fade); fade=setInterval(()=>{ const v=a.volume+(to>a.volume?0.03:-0.05); if((to>a.volume&&v>=to)||(to<=a.volume&&v<=to)){ a.volume=Math.max(0,Math.min(1,to)); clearInterval(fade); done&&done(); } else a.volume=Math.max(0,Math.min(1,v)); },60); };
+  btn.onclick=()=>{ if(a.paused){ a.volume=0; a.play().then(()=>{ set(true); ramp(0.3); }).catch(()=>{ btn.querySelector(".ml").textContent="Can't play"; setTimeout(()=>set(false),2000); }); }
+    else ramp(0,()=>{ a.pause(); set(false); }); };
+})();
 // petals
 const P=document.getElementById("petals");
 for(let i=0;i<16;i++){const p=document.createElement("i");p.className="petal";
