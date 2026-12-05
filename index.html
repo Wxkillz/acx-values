@@ -172,21 +172,44 @@ th.tiercol,td.tiercell{width:66px;padding-left:4px;padding-right:4px}
 /* tier badges: sleek slim pills, themed like the filter chips (ice, fire, water, gold, moss, stone) */
 .badge{display:inline-flex;align-items:center;justify-content:center;width:58px;height:20px;padding:2px 0 0 .1em;box-sizing:border-box;border-radius:6px;position:relative;overflow:hidden;
   font-weight:900;font-size:11px;letter-spacing:.1em;line-height:1;border:1px solid var(--bc);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 75%,#fff 10%),color-mix(in srgb,var(--bc) 55%,#0b0820));
-  color:#fff;text-shadow:0 1px 1px #0006,0 0 6px var(--gl);box-shadow:0 0 10px -2px var(--gl),inset 0 1px 0 #ffffff30}
+box-shadow:0 0 10px -2px var(--gl),inset 0 1px 0 #ffffff30}
 .badge::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff70 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:bsweep 4.5s ease-in-out infinite}
 @keyframes bsweep{0%,65%{background-position:150% 0}100%{background-position:-150% 0}}
-.badge.SSS{--bc:#7fd4ff;--tc:#dff6ff;--gl:#7fd4ffcc;animation:bfrost 3s ease-in-out infinite}
-.badge.SS{--bc:#ff6a2b;--tc:#ffe2b0;--gl:#ff6a2bcc;animation:bheat 1.6s ease-in-out infinite}
-.badge.S{--bc:#22a7f0;--tc:#bfeaff;--gl:#22a7f0aa}
-.badge.A{--bc:#e8a92a;--tc:#ffe08a;--gl:#ffd45caa}
-.badge.B{--bc:#5fbf45;--tc:#c8f5b0;--gl:#7fcf5a99}
-.badge.C{--bc:#8a948a;--tc:#d6ddd4;--gl:#8a948a66}
-.badge.SSS::after{animation-delay:.2s}.badge.SS::after{animation-delay:.9s}.badge.S::after{animation-delay:1.6s}.badge.A::after{animation-delay:2.3s}
-.badge.S::before{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(0deg,#22a7f055,transparent);animation:bwater 2.4s ease-in-out infinite}
-@keyframes bfrost{50%{box-shadow:0 0 14px -1px #bdf0ff,inset 0 1px 0 #ffffff50}}
-@keyframes bheat{0%,100%{box-shadow:0 0 10px -2px #ff6a2bcc,inset 0 1px 0 #ffffff30}50%{box-shadow:0 -2px 14px -1px #ffb300cc,inset 0 1px 0 #ffffff30}}
-@keyframes bwater{50%{height:55%}}
+.badge{isolation:isolate}
+.badge::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.badge::after{display:flex;align-items:flex-start;justify-content:flex-end;padding:1px 3px 0 0;font-size:7px;font-style:normal;color:#fff}
+/* SSS: ice, snow falling, frosty glow */
+.badge.SSS{--bc:#7fd4ff;--gl:#7fd4ffcc;color:#0d3c78;text-shadow:0 0 4px #fff,0 0 1px #fff;
+  background:linear-gradient(180deg,#f2fbff 0%,#a8e0ff 45%,#4aa8f0 100%);animation:bfrost 3s ease-in-out infinite}
+.badge.SSS::before{background:radial-gradient(circle,#fff 0 .9px,transparent 1.5px) 3px 0/10px 9px,radial-gradient(circle,#ffffffcc 0 .7px,transparent 1.3px) 8px 4px/13px 11px;animation:bsnow 2.6s linear infinite}
+.badge.SSS::after{content:"❄";text-shadow:0 0 3px #4aa8f0}
+@keyframes bfrost{50%{box-shadow:0 0 12px -1px #bdf0ff,inset 0 1px 0 #ffffff80}}
+@keyframes bsnow{from{background-position:3px -9px,8px -11px}to{background-position:6px 9px,5px 11px}}
+/* SS: fire, flames rolling up, embers, heat flicker */
+.badge.SS{--bc:#ff6a2b;--gl:#ff6a2bcc;color:#fff6d0;text-shadow:0 0 4px #ffb300,0 -1px 4px #ff4b1f;
+  background:linear-gradient(0deg,#7a0010,#e0213f 35%,#ff6a2b 65%,#ffc04a) 50% 100%/100% 250%;animation:bflame 2.2s ease-in-out infinite,bheat 1.2s ease-in-out infinite}
+.badge.SS::before{background:radial-gradient(circle,#ffe27a 0 .9px,transparent 1.5px) 0 0/9px 10px,radial-gradient(circle,#ffb04a 0 .7px,transparent 1.3px) 4px 4px/12px 9px;animation:bembers 1.3s linear infinite}
+@keyframes bflame{0%,100%{background-position:50% 100%}50%{background-position:50% 0}}
+@keyframes bheat{0%,100%{box-shadow:0 0 8px -2px #ff6a2bcc,inset 0 1px 0 #ffffff30}50%{box-shadow:0 -3px 12px -1px #ffb300dd,inset 0 1px 0 #ffffff40}}
+@keyframes bembers{from{background-position:0 10px,4px 13px}to{background-position:2px -10px,2px -5px}}
+/* S: water, rolling wave and a drip */
+.badge.S{--bc:#22a7f0;--gl:#22a7f0aa;color:#fff;text-shadow:0 1px 2px #003a6b99;background:linear-gradient(180deg,#7fe3ff 0%,#22a7f0 45%,#0b6fd0 85%,#0a4fa8 100%)}
+.badge.S::before{background:
+  radial-gradient(ellipse 1.7px 2.3px at 50% 60%,#e6f9ff 0 90%,transparent 100%) 82% -6px/5px 6px no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0z' fill='%23ffffff55'/%3E%3C/svg%3E") 0 115%/16px 6px repeat-x;
+  animation:bwater 2.4s linear infinite}
+@keyframes bwater{0%{background-position:82% -6px,0 115%}70%{background-position:82% 24px,11px 115%}100%{background-position:82% 24px,16px 115%}}
+/* A: polished gold */
+.badge.A{--bc:#e8a92a;--gl:#ffd45caa;color:#4a2400;text-shadow:0 1px 0 #fff8;background:linear-gradient(160deg,#fff4c2 0%,#ffd45c 30%,#e8a92a 55%,#ffe58a 75%,#c98512 100%)}
+.badge.A::after{content:"✦";color:#fff;text-shadow:0 0 3px #ffd45c;animation:bsweep 4.5s ease-in-out infinite 2.3s,twink 1.8s ease-in-out infinite}
+@keyframes twink{50%{color:#fff0}}
+/* B: moss with a swaying leaf */
+.badge.B{--bc:#5fbf45;--gl:#7fcf5a99;color:#fff;text-shadow:0 1px 2px #12360f;background:radial-gradient(circle at 20% 25%,#b7f08a88 0 12%,transparent 30%),linear-gradient(160deg,#7fcf5a,#3f9a35 55%,#256b26)}
+.badge.B::before{content:"🍃";inset:auto 2px auto auto;top:-1px;font-size:7px;transform-origin:20% 80%;animation:sway 2.8s ease-in-out infinite}
+/* C: mossy stone */
+.badge.C{--bc:#8a948a;--gl:#8a948a66;color:#eef5ea;text-shadow:0 1px 2px #1c2a1a;background:radial-gradient(circle at 78% 72%,#5f9a4a99 0 14%,transparent 32%),radial-gradient(circle at 15% 30%,#ffffff22 0 10%,transparent 24%),linear-gradient(160deg,#8a948a,#5d665e 60%,#454c46)}
+.badge.SSS::after,.badge.SS::after,.badge.S::after,.badge.B::after,.badge.C::after{animation:bsweep 4.5s ease-in-out infinite}
+.badge.SS::after{animation-delay:.9s}.badge.S::after{animation-delay:1.6s}.badge.B::after{animation-delay:3s}
 
 .dem{display:inline-flex;align-items:center;gap:6px;font-weight:800}
 .dem .bar{width:54px;height:7px;border-radius:9px;background:#efe6f6;overflow:hidden}
@@ -1161,12 +1184,19 @@ const SFX=(()=>{ let ctx=null, on=true; try{ on=localStorage.getItem("acx-sfx")!
     add:()=>tone(600,.09,{to:980,g:.04,type:"triangle"}),
     remove:()=>tone(520,.1,{to:260,g:.04,type:"triangle"}),
     chip:()=>tone(990,.06,{to:1320,g:.03,type:"triangle"}),
-    key:(del)=>{ const c=ac(); if(!c) return; const t=c.currentTime, n=Math.floor(c.sampleRate*.025), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0);
-      for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
-      const src=c.createBufferSource(), f=c.createBiquadFilter(), v=c.createGain(); src.buffer=buf;
-      f.type="bandpass"; f.frequency.value=del?1400:2200+Math.random()*1400; f.Q.value=1.4; v.gain.value=del?.09:.07;
-      src.connect(f).connect(v).connect(c.destination); src.start(t);
-      tone(del?260:340+Math.random()*120,.03,{type:"triangle",g:.018}); }
+    key:(kind)=>{ const c=ac(); if(!c) return; const t=c.currentTime, deep=kind==="space"||kind==="del";
+      // muffled "thock": low-passed noise for the keycap hitting the board...
+      const n=Math.floor(c.sampleRate*.06), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0);
+      for(let i=0;i<n;i++){ const e=i/n; d[i]=(Math.random()*2-1)*Math.exp(-e*9); }
+      const src=c.createBufferSource(), lp=c.createBiquadFilter(), pk=c.createBiquadFilter(), v=c.createGain(); src.buffer=buf;
+      lp.type="lowpass"; lp.frequency.value=(deep?650:900)+Math.random()*180; lp.Q.value=.9;
+      pk.type="peaking"; pk.frequency.value=deep?260:340; pk.gain.value=9; pk.Q.value=1.2;
+      v.gain.setValueAtTime(deep?.32:.26,t); v.gain.exponentialRampToValueAtTime(.0001,t+.06);
+      src.connect(lp).connect(pk).connect(v).connect(c.destination); src.start(t);
+      // ...plus a soft rounded body tone and a tiny bottom-out tap
+      tone((deep?150:190)+Math.random()*25,.05,{g:deep?.05:.04,to:deep?110:140,attack:.002});
+      tone(deep?420:520,.018,{type:"triangle",g:.008,at:.012,attack:.001}); }
+
   };
   return { play(n,x){ if(on&&S[n]) try{ S[n](x); }catch(e){} }, get on(){ return on; },
     set(v){ on=v; try{ localStorage.setItem("acx-sfx",v?"on":"off"); }catch(e){} }, unlock(){ if(on) ac(); } };
@@ -1188,7 +1218,8 @@ const SFX=(()=>{ let ctx=null, on=true; try{ on=localStorage.getItem("acx-sfx")!
   let lastKey=0;
   document.addEventListener("keydown",e=>{ const t=e.target; if(!t.matches||!t.matches("input[type=text],input[type=search],input:not([type]),textarea")) return;
     if(e.ctrlKey||e.metaKey||e.altKey) return; const del=e.key==="Backspace"||e.key==="Delete"; if(!del&&e.key.length!==1&&e.key!=="Enter") return;
-    const now=performance.now(); if(now-lastKey<25) return; lastKey=now; SFX.play("key",del); },true);
+    const kind=del?"del":(e.key===" "||e.key==="Enter")?"space":"key";
+    const now=performance.now(); if(now-lastKey<25) return; lastKey=now; SFX.play("key",kind); },true);
   // soft tick when the cursor moves onto a unit row, chip, tab or card
   let lastEl=null, lastT=0;
   document.addEventListener("pointerover",e=>{ if(e.pointerType!=="mouse") return; const el=e.target.closest("tr.click,.chip,.tabrow button,.upcard,.items li");
