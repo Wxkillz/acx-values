@@ -30,7 +30,7 @@
 <style>
 :root{
   --bg:linear-gradient(160deg,#fff0f6 0%,#f6ecff 45%,#e9f1ff 100%);--card-solid:#fff;--hover:#fff6fb;
-  --navbg:#ffffffc7;--navline:#ecdff7;--tabtxt:#6a1b9a;--tabhover:#f6ecff;--field:#fff;--thbg:#ebddfb;
+  --navbg:#ffffffeb;--navline:#ecdff7;--tabtxt:#6a1b9a;--tabhover:#f6ecff;--field:#fff;--thbg:#ebddfb;
   --pink:#e0457b; --pink-d:#c2185b; --purple:#6a1b9a; --purple-l:#ebddfb;
   --ink:#2b2140; --muted:#6b6b7b; --card:#ffffffee; --line:#eadff5;
   --sss-bg:#f8bbd9; --sss:#880e4f; --ss-bg:#e1bee7; --ss:#4a148c;
@@ -65,7 +65,7 @@ h1 .spark{color:#e0457b;-webkit-text-fill-color:#e0457b;font-size:.6em;vertical-
 
 nav.tabs{position:sticky;top:10px;z-index:30;margin:18px auto 16px;max-width:100%;display:flex;justify-content:center}
 .tabrow{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:4px;padding:6px;border-radius:18px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#c2185b80 transparent;
-  background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--navline);
+  background:var(--navbg);border:1px solid var(--navline);
   box-shadow:0 8px 30px #6a1b9a1f}
 .tabrow::-webkit-scrollbar{height:6px}
 .tabrow::-webkit-scrollbar-track{background:transparent;margin:0 14px}
@@ -80,7 +80,7 @@ nav.tabs{position:sticky;top:10px;z-index:30;margin:18px auto 16px;max-width:100
 .tabrow.ovf{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .tabrow.ovf.end{-webkit-mask-image:none;mask-image:none}
 @media (max-width:760px){nav.tabs{justify-content:flex-start;top:6px}.tabrow{border-radius:16px}.tabrow button{padding:8px 11px;font-size:13px}.tabrow .sep{display:none}}
-.panel{background:var(--card);backdrop-filter:blur(8px);border-radius:22px;padding:18px;
+.panel{background:var(--card);border-radius:22px;padding:18px;
   box-shadow:0 10px 40px #6a1b9a18,0 1px 0 #fff inset;border:1px solid #fff}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .search{flex:1 1 240px;position:relative}
@@ -176,6 +176,8 @@ box-shadow:0 0 10px -2px var(--gl),inset 0 1px 0 #ffffff30}
 .badge::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff70 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:bsweep 4.5s ease-in-out infinite}
 @keyframes bsweep{0%,65%{background-position:150% 0}100%{background-position:-150% 0}}
 .badge{isolation:isolate}
+.badge,.badge::before,.badge::after{animation-play-state:paused!important}
+tr.vis .badge,tr.vis .badge::before,tr.vis .badge::after,.mtitle .badge,.mtitle .badge::before,.mtitle .badge::after{animation-play-state:running!important}
 .badge::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .badge::after{display:flex;align-items:flex-start;justify-content:flex-end;padding:1px 3px 0 0;font-size:7px;font-style:normal;color:#fff}
 /* SSS: ice, snow falling, frosty glow */
@@ -183,14 +185,14 @@ box-shadow:0 0 10px -2px var(--gl),inset 0 1px 0 #ffffff30}
   background:linear-gradient(180deg,#f2fbff 0%,#a8e0ff 45%,#4aa8f0 100%);animation:bfrost 3s ease-in-out infinite}
 .badge.SSS::before{background:radial-gradient(circle,#fff 0 .9px,transparent 1.5px) 3px 0/10px 9px,radial-gradient(circle,#ffffffcc 0 .7px,transparent 1.3px) 8px 4px/13px 11px;animation:bsnow 2.6s linear infinite}
 .badge.SSS::after{content:"❄";text-shadow:0 0 3px #4aa8f0}
-@keyframes bfrost{50%{box-shadow:0 0 12px -1px #bdf0ff,inset 0 1px 0 #ffffff80}}
+@keyframes bfrost{50%{filter:brightness(1.12)}}
 @keyframes bsnow{from{background-position:3px -9px,8px -11px}to{background-position:6px 9px,5px 11px}}
 /* SS: fire, flames rolling up, embers, heat flicker */
 .badge.SS{--bc:#ff6a2b;--gl:#ff6a2bcc;color:#fff6d0;text-shadow:0 0 4px #ffb300,0 -1px 4px #ff4b1f;
   background:linear-gradient(0deg,#7a0010,#e0213f 35%,#ff6a2b 65%,#ffc04a) 50% 100%/100% 250%;animation:bflame 2.2s ease-in-out infinite,bheat 1.2s ease-in-out infinite}
 .badge.SS::before{background:radial-gradient(circle,#ffe27a 0 .9px,transparent 1.5px) 0 0/9px 10px,radial-gradient(circle,#ffb04a 0 .7px,transparent 1.3px) 4px 4px/12px 9px;animation:bembers 1.3s linear infinite}
 @keyframes bflame{0%,100%{background-position:50% 100%}50%{background-position:50% 0}}
-@keyframes bheat{0%,100%{box-shadow:0 0 8px -2px #ff6a2bcc,inset 0 1px 0 #ffffff30}50%{box-shadow:0 -3px 12px -1px #ffb300dd,inset 0 1px 0 #ffffff40}}
+@keyframes bheat{50%{filter:brightness(1.15) saturate(1.1)}}
 @keyframes bembers{from{background-position:0 10px,4px 13px}to{background-position:2px -10px,2px -5px}}
 /* S: water, rolling wave and a drip */
 .badge.S{--bc:#22a7f0;--gl:#22a7f0aa;color:#fff;text-shadow:0 1px 2px #003a6b99;background:linear-gradient(180deg,#7fe3ff 0%,#22a7f0 45%,#0b6fd0 85%,#0a4fa8 100%)}
@@ -281,7 +283,7 @@ footer a{color:var(--pink-d);font-weight:800}
 @media (max-width:760px){.calc{grid-template-columns:1fr}.side{min-height:0}}
 
 html[data-theme=dark]{--ink:#eee8f7;--muted:#a79fba;--card:#1d1830ee;--card-solid:#231d38;--line:#362d52;--purple:#d7b4ff;--purple-l:#2d2448;--pink-d:#ff7eb3;
-  --bg:linear-gradient(160deg,#120e1f 0%,#1a1230 50%,#0f1426 100%);--hover:#2a2342;--navbg:#1d1830d9;--navline:#3a3058;--tabtxt:#d7b4ff;--tabhover:#2d2448;--field:#171327;--thbg:#2d2448}
+  --bg:linear-gradient(160deg,#120e1f 0%,#1a1230 50%,#0f1426 100%);--hover:#2a2342;--navbg:#1d1830f2;--navline:#3a3058;--tabtxt:#d7b4ff;--tabhover:#2d2448;--field:#171327;--thbg:#2d2448}
 html[data-theme=dark] body{color:var(--ink)}
 html[data-theme=dark] .panel{border-color:#2f2748;box-shadow:0 10px 40px #0007}
 html[data-theme=dark] .search input,html[data-theme=dark] select.sort,html[data-theme=dark] .pick input{background:var(--field);color:var(--ink);border-color:var(--line)}
@@ -295,7 +297,7 @@ html[data-theme=dark] .verdict{color:#222}
 html[data-theme=dark] .petal{opacity:.25}
 
 .theme{position:fixed;top:12px;right:12px;z-index:40;width:42px;height:42px;border-radius:14px;border:1px solid var(--navline);background:var(--navbg);
-  backdrop-filter:blur(10px);font-size:19px;cursor:pointer;box-shadow:0 6px 18px #6a1b9a22}
+  font-size:19px;cursor:pointer;box-shadow:0 6px 18px #6a1b9a22}
 @media (max-width:760px){.theme{top:8px;right:8px;width:38px;height:38px}}
 
 .chg-day{margin:6px 0 14px}
@@ -318,7 +320,7 @@ html[data-theme=dark] .av.ph.sh{background:linear-gradient(135deg,#4a2346,#33285
 
 .ig{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:1px}
 tr.click{cursor:pointer}
-.modal{position:fixed;inset:0;z-index:60;background:#1a0f2a99;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal{position:fixed;inset:0;z-index:60;background:#1a0f2acc;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
 .mcard{background:var(--card-solid);color:var(--ink);border-radius:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:20px;position:relative;box-shadow:0 20px 60px #0006;border:1px solid var(--line)}
 .mclose{position:absolute;top:12px;right:12px;border:0;background:var(--thbg);color:var(--purple);width:32px;height:32px;border-radius:10px;font-size:16px;cursor:pointer}
@@ -326,6 +328,7 @@ tr.click{cursor:pointer}
 .mpics{display:flex;gap:8px}
 .mpics figure{margin:0;text-align:center;font-size:10.5px;font-weight:800;color:var(--muted)}
 .mpics img{width:84px;height:84px;border-radius:16px;object-fit:cover;display:block;margin-bottom:3px;box-shadow:0 0 0 3px var(--line)}
+.mtitle .badge{margin-bottom:6px}
 .mtitle h2{margin:0 0 3px;font-size:21px;line-height:1.15}
 .mtitle .ig{font-size:12px}
 .mstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
@@ -411,9 +414,27 @@ footer small.credit{display:block;margin-top:6px;font-size:11px;opacity:.7}
 .r-rare{background:linear-gradient(115deg,#1f4fd1,#4a8bff)!important}
 @keyframes holo{to{background-position:300% 50%}}
 .mpics figure img{transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.zoomable{position:relative;display:block;padding:0;border:0;background:none;cursor:zoom-in;border-radius:inherit}
+.zoomable .zi{position:absolute;right:4px;bottom:4px;font-size:11px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#000a;opacity:0;transform:scale(.6);transition:.25s cubic-bezier(.3,1.6,.5,1)}
+.zoomable:hover .zi,.zoomable:focus-visible .zi{opacity:1;transform:none}
+.zoomable:hover img{transform:scale(1.06)}
+.lightbox{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:#0c0716e6;cursor:zoom-out}
+.lightbox.open{display:flex;animation:fadein .22s ease}
+.lightbox.closing{animation:fadeout .22s ease forwards}
+@keyframes fadeout{to{opacity:0}}
+.lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lightbox img{width:min(78vw,78vh,420px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;cursor:default;
+  box-shadow:0 0 0 2px #ffffff22,0 20px 60px #000a,0 0 40px #e0457b55;animation:lbpop .4s cubic-bezier(.2,1.4,.4,1)}
+.lightbox img.lowres{image-rendering:auto;filter:contrast(1.04) saturate(1.05)}
+.lightbox.closing img{animation:lbout .22s ease forwards}
+@keyframes lbpop{from{transform:scale(.55) rotate(-4deg);opacity:0}}
+@keyframes lbout{to{transform:scale(.8);opacity:0}}
+.lightbox figcaption{color:#fff;font-weight:800;font-size:15px;text-shadow:0 2px 8px #000}
+.lbclose{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:17px;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .2s}
+.lbclose:hover{transform:rotate(90deg) scale(1.1);background:#ffffff33}
 /* ================= music dock ================= */
 .mdock{position:fixed;left:16px;bottom:16px;z-index:6;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;
-  background:color-mix(in srgb,var(--card-solid) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:color-mix(in srgb,var(--card-solid) 94%,transparent);
   border:1px solid var(--line);box-shadow:0 10px 28px rgba(120,40,120,.22);animation:dockin .7s cubic-bezier(.2,1.4,.4,1) both .3s}
 @keyframes dockin{from{opacity:0;transform:translateY(30px) scale(.8)}to{opacity:1;transform:none}}
 .mtoggle{position:relative;display:flex;align-items:center;gap:8px;font:inherit;font-weight:800;font-size:13px;border:0;border-radius:999px;padding:7px 12px 7px 10px;cursor:pointer;
@@ -514,7 +535,7 @@ header .logo{animation:floaty 5s ease-in-out infinite}
 .theme.spin{animation:spinpop .55s cubic-bezier(.3,1.3,.5,1)}
 /* content */
 #view.anim>*{animation:popin .45s cubic-bezier(.2,1,.3,1) both}
-#view.anim tbody tr{animation:fadeup .4s ease both}
+#view.anim tbody tr:nth-child(-n+25){animation:fadeup .4s ease both}
 #view.anim tbody tr:nth-child(1){animation-delay:.03s}#view.anim tbody tr:nth-child(2){animation-delay:.06s}#view.anim tbody tr:nth-child(3){animation-delay:.09s}
 #view.anim tbody tr:nth-child(4){animation-delay:.12s}#view.anim tbody tr:nth-child(5){animation-delay:.15s}#view.anim tbody tr:nth-child(6){animation-delay:.18s}
 #view.anim tbody tr:nth-child(7){animation-delay:.21s}#view.anim tbody tr:nth-child(8){animation-delay:.24s}#view.anim tbody tr:nth-child(9){animation-delay:.27s}
@@ -539,6 +560,7 @@ tr.click:hover .av{transform:scale(1.15) rotate(-4deg)}
 @keyframes tada{0%,100%{transform:none}20%{transform:scale(1.15) rotate(-8deg)}40%{transform:scale(1.15) rotate(8deg)}60%{transform:scale(1.15) rotate(-5deg)}80%{transform:scale(1.1) rotate(3deg)}}
 @keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 #e0457b00}50%{box-shadow:0 0 18px 2px #e0457b55}}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
+.badge{display:inline-flex!important;text-align:center;vertical-align:middle}
 .badge,.dem,.trend,.delta,.count{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 tr:hover .badge{animation:bpop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes bpop{40%{transform:scale(1.15)}}
@@ -546,7 +568,7 @@ tr:hover .trend,tr:hover .dem{transform:scale(1.12)}
 .delta:hover,.count:hover{animation:tada .7s ease}
 tbody tr:hover td{background:color-mix(in srgb,var(--hover) 70%,transparent)}
 .box,.panel,.side,.ideas,.install,.result,.tips,.verdict{transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s,border-color .3s}
-.box:hover,.side:hover,.ideas:hover,.install:hover,.tips:hover{transform:translateY(-3px);box-shadow:0 12px 30px #9c27b022;border-color:#e0457b66}
+.box:hover,.tips:hover{transform:translateY(-3px);box-shadow:0 12px 30px #9c27b022;border-color:#e0457b66}
 .result:hover,.verdict:hover{animation:glowpulse 1.6s ease-in-out infinite}
 .search,.pick,input[type=text],input[type=search],input[type=number],select,textarea{transition:box-shadow .3s,transform .25s cubic-bezier(.3,1.5,.5,1),border-color .3s}
 .search:hover,.pick:hover,input[type=text]:hover,input[type=search]:hover,select:hover{border-color:#e0457b88}
@@ -813,6 +835,7 @@ function av(name){ const k=imgKey(name);
 
 
 const IMG_FILES=new Set(["skin-conqueror-law","skin-ichi-ghostbuster","skin-toju-ghostface","skin-shaoten-kurisu","skin-shunks-medieval","skin-sun-woo-skeleton","skin-ai-alya","skin-mundane","skin-fenrys","skin-yuzuriha","skin-samurai-sjw","skin-blacksmith-tengen","skin-karakuri-winter","skin-golden-freezo-winter","skin-greybeard-winter","skin-ichigoat-winter","skin-speedcart-winter","skin-winter-ai","skin-winter-maki","skin-samurai-excalibur","skin-casual","skin-loid","skin-arriva","skin-escanor-sunshine","skin-escanor-night","skin-gol-d-samurai","skin-jester","skin-lucid-dreamer","skin-king-zero","skin-miku","skin-zombie-getu","skin-takizora","skin-titan","skin-brandon","skin-corrupted-broly","skin-void-beerus","skin-chroma-hakari","skin-guts-alkides","skin-mely-knight","skin-denshi-reindeer","king","seraph","shiny-seraph","claw","shiny-claw","shaoten","shiny-shaoten","kurim","shiny-kurim","haku", "shiny-haku", "alphonse", "shiny-alphonse", "ghost-san", "shiny-ghost-san", "gon", "shiny-gon", "trunks", "shiny-trunks", "brook", "shiny-brook", "rimuru", "shiny-rimuru", "emilia", "shiny-emilia", "hiei", "shiny-hiei", "dante", "shiny-dante", "rain", "shiny-rain", "choi-jong-in", "shiny-choi-jong-in", "golden-spirit", "shiny-golden-spirit", "rookie", "shiny-rookie", "chaos-mage", "shiny-chaos-mage", "girlgamesh", "battlepass", "thanksgiving-premium", "prismatic-pass", "vip", "shiny-hunter", "one-eyed-bundle", "mob", "shiny-mob", "vergil", "shiny-vergil", "edward", "shiny-edward", "kirito", "shiny-kirito", "asuna", "shiny-asuna", "kurapika", "shiny-kurapika", "ant-king", "shiny-ant-king", "ryoma", "shiny-ryoma", "monkey-god", "shiny-monkey-god", "vegeta-ape", "shiny-vegeta-ape", "hestia", "shiny-hestia", "haein", "shiny-haein", "kuzan", "shiny-kuzan", "grey", "shiny-grey", "makima", "shiny-makima", "alucard", "android-21", "blur", "broly", "cell", "chrollo", "dio-over-heaven", "esdeath", "frieren", "geto", "gilgamesh", "hero-x", "hidan", "hikari", "hisoka", "igris", "jiren", "jolyne", "jotaro", "katakuri", "kayt", "killua", "kurumi", "law", "morell", "nagumo", "pucci", "reigen", "reze", "rias", "rio", "rohan", "saiki-k", "senku", "shadow", "shiny-alucard", "shiny-android-21", "shiny-blur", "shiny-broly", "shiny-cell", "shiny-chrollo", "shiny-cid-shadow", "shiny-dio-over-heaven", "shiny-esdeath", "shiny-frieren", "shiny-geto", "shiny-gilgamesh", "shiny-hero-x", "shiny-hidan", "shiny-hikari", "shiny-hisoka", "shiny-igris", "shiny-jiren", "shiny-jolyne", "shiny-jotaro", "shiny-katakuri", "shiny-kayt", "shiny-killua", "shiny-kurumi", "shiny-law", "shiny-morell", "shiny-nagumo", "shiny-pucci-mih", "shiny-reigen", "shiny-reze", "shiny-rias", "shiny-rio", "shiny-rohan", "shiny-saiki-k", "shiny-senku", "shiny-sinbad", "shiny-space-drifter", "shiny-space-hand", "shiny-sung-jin-woo", "shiny-sweet-witch", "shiny-tengen", "shiny-toshiru", "shiny-yamamoto", "sinbad", "space-drifter", "space-hand", "sung-jin-woo", "sweet-witch", "tengen", "toshiru", "yamamoto"]);
+const HD_FILES=new Set(["claw", "king", "kurim", "seraph", "shaoten", "shiny-claw", "shiny-kurim", "shiny-seraph", "shiny-shaoten", "skin-ai-alya", "skin-arriva", "skin-blacksmith-tengen", "skin-brandon", "skin-casual", "skin-chroma-hakari", "skin-conqueror-law", "skin-corrupted-broly", "skin-denshi-reindeer", "skin-escanor-night", "skin-escanor-sunshine", "skin-fenrys", "skin-gol-d-samurai", "skin-golden-freezo-winter", "skin-greybeard-winter", "skin-guts-alkides", "skin-ichi-ghostbuster", "skin-ichigoat-winter", "skin-jester", "skin-karakuri-winter", "skin-king-zero", "skin-loid", "skin-lucid-dreamer", "skin-mely-knight", "skin-miku", "skin-mundane", "skin-samurai-excalibur", "skin-samurai-sjw", "skin-shaoten-kurisu", "skin-shunks-medieval", "skin-speedcart-winter", "skin-sun-woo-skeleton", "skin-takizora", "skin-titan", "skin-toju-ghostface", "skin-void-beerus", "skin-winter-ai", "skin-winter-maki", "skin-yuzuriha", "skin-zombie-getu"]);
 // ---- in-game names, matched by picture key ----
 const INGAME={"skin-conqueror-law":"Lao (Conqueror)","skin-ichi-ghostbuster":"Ghostbuster Ichi","skin-toju-ghostface":"GhostFace","skin-shaoten-kurisu":"Kurisu","skin-shunks-medieval":"Medieval Shunks","skin-sun-woo-skeleton":"Sun Woo (Skeleton)","skin-ai-alya":"Alya","skin-mundane":"Mundane","skin-fenrys":"Fenrys","skin-yuzuriha":"Yuzuriha","skin-samurai-sjw":"Samurai Sun Woo","skin-blacksmith-tengen":"Blacksmith Tengin","skin-karakuri-winter":"Karakuri (Winter)","skin-golden-freezo-winter":"Golden Freezo (Winter)","skin-greybeard-winter":"GreyBeard (Winter)","skin-ichigoat-winter":"Ichigoat (Winter)","skin-speedcart-winter":"Speedcart (Winter)","skin-winter-ai":"AI (Winter)","skin-winter-maki":"Maki (Winter)","skin-samurai-excalibur":"Excalibur (Samurai)","skin-casual":"Casual","skin-loid":"Loid","skin-arriva":"Arriva (Virtual)","skin-escanor-sunshine":"Eskanoor (Sunshine)","skin-escanor-night":"Eskanoor (Night)","skin-gol-d-samurai":"Gol D. (Samurai)","skin-jester":"Jester","skin-lucid-dreamer":"Denshi (Lucid Dreamer)","skin-king-zero":"King Zero","skin-miku":"Miku","skin-zombie-getu":"Zombie Getu","skin-takizora":"Takizora (Aegis)","skin-titan":"Gilgamesh (Titan)","skin-brandon":"Brandon Haha","skin-corrupted-broly":"Corrupted Brulo","skin-void-beerus":"Beeros (Void)","skin-chroma-hakari":"Hikari (Chroma)","skin-guts-alkides":"Berserk (Alkides)","skin-mely-knight":"Mely (Knight)","skin-denshi-reindeer":"Denshi (Reindeer)",king:"King",seraph:"Seraph (Fallen)","shiny-seraph":"Seraph (Fallen)",claw:"Claw (Boss)","shiny-claw":"Claw (Boss)",shaoten:"Shaoten (Dizzy)","shiny-shaoten":"Shaoten (Dizzy)",kurim:"Kurim (Hot Ice)","shiny-kurim":"Kurim (Hot Ice)",haku:"Hako (Silent Frost)",alphonse:"Alfonz (Kind Heart)","ghost-san":"Ghost-san (Bounded)",gon:"Gone (Sacrifice)",trunks:"Tranks (Future Blade)",brook:"Bones (Soul Guitarist)",rimuru:"Slime (Demon Lord)",emilia:"Milia (Silver Witch)",hiei:"Hie (Black Dragon)",dante:"Dunté (Infernal Wrath)",rain:"Rain (Heavy)","choi-jong-in":"Chonin (Flame Master)","golden-spirit":"Golden Spirit (Divine)",rookie:"Rookie (Rising Adventurer)","chaos-mage":"Chaos Mage (Darkness)",mob:"Psycho (???%)",vergil:"Virgile (Azure Storm)",edward:"Edwao (Fullmetal)",kirito:"Kyruto (Dual Wielder)",asuna:"Asuno (Flashblade)",kurapika:"Kuropiko (Scarlet Chains)","ant-king":"Ant King (Shadow Fang)",ryoma:"Ryoma (Sword God)","monkey-god":"Monkey God","vegeta-ape":"Vejita (Ape)",hestia:"Hesia (Sacred Flame)",haein:"Haein (Sword Queen)",kuzan:"Kuzen (Blue Admiral)",grey:"Grey (Ice Mage)",makima:"Maki (Authority)",morell:"Morell","hero-x":"✕ (Hero X)","space-drifter":"Space Drifter","saiki-k":"Psyki",gilgamesh:"Gilgamesh (The Golden King)",
  "dio-over-heaven":"Beyond Heaven","cid-shadow":"Shadow (Atomic)",shadow:"Shadow (Atomic)",broly:"Brulo (Rage)",reze:"Rose (Fallen Blossom)",alucard:"Dracula (Vampire King)",
@@ -867,7 +890,7 @@ function openModal(r,kind){
     : [["Value",fmt(r.value)],["Demand",r.demand??"—"],["Type",{skins:"Skin",bundles:"Bundle / pass",evo:"Evo item"}[kind]||"Item"]];
   const si=kind==="skins"?SKIN_INFO[k]:null;
   document.getElementById("mcard").innerHTML=`<button class="mclose" aria-label="Close">✕</button>
-    <div class="mhead">${pics.length?`<div class="mpics">${pics.map(([f,l])=>`<figure><img src="units/${f}.webp?v=1" alt="">${l}</figure>`).join("")}</div>`:""}
+    <div class="mhead">${pics.length?`<div class="mpics">${pics.map(([f,l])=>`<figure><button class="zoomable" type="button" data-zoom="${f}" data-label="${esc(l||r.name)}" aria-label="View bigger picture"><img src="units/${f}.webp?v=1" alt=""><span class="zi">🔍</span></button>${l}</figure>`).join("")}</div>`:""}
       <div class="mtitle">${kind==="unit"?`<span class="badge ${esc(r.tier)}">${esc(r.tier)}</span>`:""}<h2>${esc(r.name)}</h2>${ingame(r.name)?`<span class="ig">In-game: ${esc(ingame(r.name))}</span>`:""}</div></div>
     <div class="mstats">${stats.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
     ${si?`<div class="skinfo"><span class="rar r-${esc(si.r.toLowerCase())}">${esc(si.r)}</span>${si.unit?`<span class="sk-on">🎭 Equips on <b>${esc(si.unit)}</b></span>`:""}<span class="sk-src">📍 Only from <b>${esc(si.src)}</b></span></div>`:""}
@@ -877,9 +900,19 @@ function openModal(r,kind){
     <div class="mhist"><h3>Value history</h3>${h.length?chart(h,r.value)+`<ul>${h.slice().reverse().map(c=>`<li><b>${esc(c.date)}:</b> ${fmt(c.from)} → <b class="${c.to>c.from?"up":"down"}">${fmt(c.to)}</b> · ${esc(c.why)}</li>`).join("")}</ul>`:`<p class="mnotes" style="color:var(--muted)">No changes logged yet. This value has held steady.</p>`}</div>`;
   document.getElementById("modal").classList.add("open"); document.body.style.overflow="hidden"; if(typeof SFX!=="undefined") SFX.play("open");
 }
+// click a picture in the info window to see it big
+function openZoom(f,label){ let lb=document.getElementById("lightbox");
+  if(!lb){ lb=document.createElement("div"); lb.id="lightbox"; lb.className="lightbox"; lb.innerHTML=`<figure><img alt=""><figcaption></figcaption></figure><button class="lbclose" aria-label="Close">✕</button>`;
+    document.body.appendChild(lb); lb.addEventListener("click",e=>{ if(!e.target.closest("img")) closeZoom(); }); }
+  const img=lb.querySelector("img"), hd=typeof HD_FILES!=="undefined"&&HD_FILES.has(f);
+  img.src=`units/${hd?"hd/":""}${f}.webp?v=1`; img.classList.toggle("lowres",!hd); lb.querySelector("figcaption").textContent=label||"";
+  lb.classList.remove("closing"); lb.classList.add("open"); if(typeof SFX!=="undefined") SFX.play("open"); }
+function closeZoom(){ const lb=document.getElementById("lightbox"); if(!lb||!lb.classList.contains("open")) return false;
+  lb.classList.add("closing"); if(typeof SFX!=="undefined") SFX.play("close"); setTimeout(()=>lb.classList.remove("open","closing"),220); return true; }
+document.addEventListener("click",e=>{ const z=e.target.closest(".zoomable"); if(z){ e.stopPropagation(); openZoom(z.dataset.zoom,z.dataset.label); } },true);
 function closeModal(){ const m=document.getElementById("modal"); if(m.classList.contains("open")&&typeof SFX!=="undefined") SFX.play("close"); m.classList.remove("open"); document.body.style.overflow=""; }
 document.getElementById("modal").addEventListener("click",e=>{ if(e.target.id==="modal"||e.target.closest(".mclose")) closeModal(); });
-addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(!closeZoom()) closeModal(); } });
 view.addEventListener("click",async e=>{
   const tr=e.target.closest("tr.click"); if(!tr) return;
   if(tr.dataset.unit){ const r=(await load("units")).find(x=>x[1]===tr.dataset.unit); if(r) openModal({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),trend:r[4],lf:r[5],notes:r[6],info:r[7]},"unit"); }
@@ -887,6 +920,9 @@ view.addEventListener("click",async e=>{
   else if(tr.dataset.sleeper){ const r=(await load("sleepers")).find(x=>x[0]===tr.dataset.sleeper); if(r) openModal({name:r[0],value:num(r[1]),demand:num(r[2]),lf:r[3],asked:r[4],notes:r[5]},"sleeper"); }
 });
 
+// only animate badges for rows that are actually on screen
+const rowIO=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("vis",e.isIntersecting)),{rootMargin:"100px 0px"}):null;
+function watchRows(){ if(!rowIO){ view.querySelectorAll("tbody tr").forEach(t=>t.classList.add("vis")); return; } rowIO.disconnect(); view.querySelectorAll("tbody tr").forEach(t=>rowIO.observe(t)); }
 // ---- trade calculator ----
 let CAT=null; const calc={give:[],get:[]};
 async function catalog(){
@@ -1127,7 +1163,7 @@ async function render(){
   tools.style.display = (tab=="about"||tab=="calc"||tab=="inv"||tab=="up") ? "none" : "";
   sortSel.style.display = ["units","evo","bundles","skins","sleepers"].includes(tab) ? "" : "none";
   drawChips();
-  try{ if(VU==="dio") await dioValue(); view.classList.remove("anim"); view.innerHTML = await R[tab](); void view.offsetWidth; view.classList.add("anim"); if(tab==="calc") initCalc(); if(tab==="inv"||tab==="up") initInv(); if(tab==="about"&&wantInstall){ wantInstall=false; setTimeout(()=>document.getElementById("install")?.scrollIntoView({behavior:"smooth",block:"start"}),50); } }
+  try{ if(VU==="dio") await dioValue(); view.classList.remove("anim"); view.innerHTML = await R[tab](); void view.offsetWidth; view.classList.add("anim"); watchRows(); if(tab==="calc") initCalc(); if(tab==="inv"||tab==="up") initInv(); if(tab==="about"&&wantInstall){ wantInstall=false; setTimeout(()=>document.getElementById("install")?.scrollIntoView({behavior:"smooth",block:"start"}),50); } }
   catch(e){ view.innerHTML=`<div class="status">Couldn't load the values right now. Refresh the page in a moment.</div>`; console.error(e); }
 }
 
@@ -1258,10 +1294,11 @@ const SFX=(()=>{ let ctx=null, on=true; try{ on=localStorage.getItem("acx-sfx")!
     const d=document.createElement("span"); d.className="spark-dot"; const a=Math.random()*6.28, r=14+Math.random()*16;
     d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r+10}px`;
     document.body.appendChild(d); setTimeout(()=>d.remove(),720); },{passive:true});
-  // gentle 3D tilt on cards that follows the cursor
-  document.addEventListener("pointermove",e=>{ const c=e.target.closest(".upcard,.box,.side,.install"); document.querySelectorAll(".tilt").forEach(x=>{ if(x!==c){ x.classList.remove("tilt"); x.style.transform=""; } });
-    if(!c) return; const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-    c.classList.add("tilt"); c.style.transform=`perspective(900px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg) translateY(-3px)`; },{passive:true});
+  // gentle 3D tilt on small cards that follows the cursor (one card at a time, once per frame)
+  let tiltEl=null, raf=0, lastE=null;
+  document.addEventListener("pointermove",e=>{ lastE=e; if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; const ev=lastE, c=ev.target.closest&&ev.target.closest(".upcard,.box");
+    if(tiltEl&&tiltEl!==c){ tiltEl.style.transform=""; tiltEl=null; } if(!c) return; tiltEl=c; const r=c.getBoundingClientRect(), x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg) translateY(-3px)`; }); },{passive:true});
 })();
 // petals
 const P=document.getElementById("petals");
