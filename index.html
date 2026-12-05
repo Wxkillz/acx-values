@@ -171,19 +171,46 @@ td.notes{text-align:left;color:var(--muted);font-size:12.5px;line-height:1.35;ma
 .badge{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:24px;padding:0 9px;border-radius:7px;
   font-weight:900;font-size:12.5px;letter-spacing:.06em;font-style:italic;position:relative;
   clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);text-shadow:0 1px 0 #0003}
-.badge.SSS{color:#fff;background:linear-gradient(115deg,#ffb300 0%,#ff6fb5 45%,#b44dff 100%);
-  box-shadow:0 0 0 1px #fff6 inset;filter:drop-shadow(0 0 5px #ff6fb5aa);overflow:hidden}
-.badge.SSS::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#fff9 45%,transparent 60%);
-  transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
-.badge.SSS::after{content:"✦";position:absolute;right:3px;top:-1px;font-size:8px;font-style:normal;color:#fff}
-@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
-.badge.SS{color:#fff;background:linear-gradient(115deg,#7b2ff7 0%,#c04dff 55%,#ff7ad9 100%);filter:drop-shadow(0 0 4px #a64dffaa)}
-.badge.S{color:#fff;background:linear-gradient(115deg,#ff3d5a 0%,#ff7a59 100%);filter:drop-shadow(0 0 3px #ff3d5a77)}
-.badge.A{color:#a33d00;background:linear-gradient(115deg,#ffd28a,#ffb366)}
-.badge.B{color:#0d47a1;background:linear-gradient(115deg,#bfe0ff,#9cc9ff)}
-.badge.C{color:#4a4a55;background:#e3e1ea;text-shadow:none}
-.badge.A,.badge.B{text-shadow:none}
-@media (prefers-reduced-motion:reduce){.badge.SSS::before{animation:none}}
+/* tier badges: same themes as the tier filter chips */
+.badge{overflow:hidden;isolation:isolate}
+.badge::before,.badge::after{pointer-events:none}
+/* SSS: ice */
+.badge.SSS{color:#0d3c78;text-shadow:0 0 5px #fff,0 0 2px #fff;background:linear-gradient(115deg,#f2fbff 0%,#a8e0ff 40%,#4aa8f0 100%);
+  box-shadow:0 0 0 1px #ffffff99 inset;filter:drop-shadow(0 0 5px #7fd4ffaa);animation:bfrost 3s ease-in-out infinite}
+.badge.SSS::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 4px 0/11px 10px,radial-gradient(circle,#ffffffcc 0 .8px,transparent 1.4px) 9px 4px/14px 13px;animation:bsnow 2.6s linear infinite}
+.badge.SSS::after{content:"❄";position:absolute;right:4px;top:-1px;font-size:8px;font-style:normal;color:#fff;text-shadow:0 0 3px #4aa8f0;animation:spinflake 5s linear infinite}
+@keyframes bfrost{50%{filter:drop-shadow(0 0 9px #bdf0ff)}}
+@keyframes bsnow{from{background-position:4px -10px,9px -9px}to{background-position:7px 10px,6px 17px}}
+@keyframes spinflake{to{transform:rotate(360deg)}}
+/* SS: fire with a little heat */
+.badge.SS{color:#fff6d0;text-shadow:0 0 4px #ffb300,0 -1px 5px #ff4b1f;background:linear-gradient(0deg,#7a0010,#e0213f 35%,#ff6a2b 65%,#ffc04a) 50% 100%/100% 250%;
+  filter:drop-shadow(0 0 5px #ff6a2b99);animation:bflame 2.2s ease-in-out infinite}
+.badge.SS::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(circle,#ffe27a 0 1px,transparent 1.7px) 0 0/10px 12px,radial-gradient(circle,#ffb04a 0 .8px,transparent 1.4px) 5px 5px/13px 10px;animation:bembers 1.4s linear infinite}
+.badge.SS::after{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(0deg,#ffb30033,transparent 60%);animation:bheat 1.1s ease-in-out infinite}
+@keyframes bflame{0%,100%{background-position:50% 100%}50%{background-position:50% 0}}
+@keyframes bembers{from{background-position:0 12px,5px 15px}to{background-position:2px -12px,3px -5px}}
+@keyframes bheat{0%,100%{transform:skewX(0) scaleY(1)}33%{transform:skewX(-4deg) scaleY(1.06)}66%{transform:skewX(3deg) scaleY(.97)}}
+/* S: water with drips */
+.badge.S{color:#fff;text-shadow:0 1px 2px #003a6b99;background:linear-gradient(180deg,#7fe3ff 0%,#22a7f0 45%,#0b6fd0 85%,#0a4fa8 100%);
+  box-shadow:0 0 0 1px #c9f3ff88 inset;filter:drop-shadow(0 0 4px #22a7f088)}
+.badge.S::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;mix-blend-mode:soft-light;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0z' fill='%23ffffff'/%3E%3C/svg%3E") 0 60%/20px 6px repeat-x;animation:bwave 2s linear infinite}
+.badge.S::after{content:"";position:absolute;left:68%;top:-6px;width:4px;height:5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#d9f6ff;
+  box-shadow:0 0 2px #fff;animation:bdrip 2.4s cubic-bezier(.55,0,.8,.4) infinite}
+@keyframes bwave{to{background-position:20px 60%}}
+@keyframes bdrip{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1;transform:translateY(5px) scale(1)}80%{opacity:.9}100%{transform:translateY(32px) scale(.8,1.2);opacity:0}}
+/* A: polished gold */
+.badge.A{color:#5a2a00;text-shadow:0 1px 0 #fff6;background:linear-gradient(160deg,#fff4c2 0%,#ffd45c 30%,#e8a92a 55%,#ffe58a 75%,#c98512 100%);box-shadow:0 0 0 1px #fff3b0 inset}
+.badge.A::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,#fff9 45%,transparent 60%);transform:translateX(-120%);animation:bshine 3.6s ease-in-out infinite}
+@keyframes bshine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+/* B: moss, C: stone and moss */
+.badge.B{color:#fff;text-shadow:0 1px 2px #12360f;background:radial-gradient(circle at 20% 25%,#b7f08a88 0 12%,transparent 30%),linear-gradient(160deg,#7fcf5a,#3f9a35 55%,#256b26)}
+.badge.B::after{content:"🍃";position:absolute;right:3px;top:-2px;font-size:8px;font-style:normal;transform-origin:20% 80%;animation:sway 2.8s ease-in-out infinite}
+.badge.C{color:#eef5ea;text-shadow:0 1px 2px #1c2a1a;background:radial-gradient(circle at 75% 70%,#5f9a4a99 0 16%,transparent 34%),linear-gradient(160deg,#8a948a,#5d665e 60%,#454c46)}
+@keyframes sway{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg) translateY(1px)}}
+.badge.A,.badge.B{text-shadow:none}.badge.B{text-shadow:0 1px 2px #12360f}
 .dem{display:inline-flex;align-items:center;gap:6px;font-weight:800}
 .dem .bar{width:54px;height:7px;border-radius:9px;background:#efe6f6;overflow:hidden}
 .dem .bar i{display:block;height:100%;border-radius:9px}
@@ -266,7 +293,7 @@ html[data-theme=dark] .verdict-big.none{background:#2d2448}
 html[data-theme=dark] .dem .bar{background:#2d2448}
 html[data-theme=dark] .verdict{color:#222}
 html[data-theme=dark] .petal{opacity:.25}
-html[data-theme=dark] .badge.C{background:#3a3550;color:#d6d2e6}
+
 .theme{position:fixed;top:12px;right:12px;z-index:40;width:42px;height:42px;border-radius:14px;border:1px solid var(--navline);background:var(--navbg);
   backdrop-filter:blur(10px);font-size:19px;cursor:pointer;box-shadow:0 6px 18px #6a1b9a22}
 @media (max-width:760px){.theme{top:8px;right:8px;width:38px;height:38px}}
@@ -372,6 +399,18 @@ html[data-theme=dark] td.notes small.info{color:#d7b8ff}
 .tips{margin-top:10px;font-size:13px;line-height:1.6}.tips ul{margin:6px 0 0;padding-left:18px}
 html[data-theme=dark] .plan h4,html[data-theme=dark] .uphead b{color:#e3c4ff}
 footer small.credit{display:block;margin-top:6px;font-size:11px;opacity:.7}
+.skinfo{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.skinfo>span{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--hover);border:1px solid var(--line);animation:popin .45s cubic-bezier(.2,1.4,.4,1) both}
+.skinfo>span:nth-child(2){animation-delay:.08s}.skinfo>span:nth-child(3){animation-delay:.16s}
+.rar{color:#fff!important;border:0!important;text-shadow:0 1px 2px #0005;font-weight:900!important;letter-spacing:.4px}
+.r-secret{background:linear-gradient(115deg,#5a0010,#e0213f,#5a0010)!important;background-size:200% 100%!important;animation:popin .45s both,holo 3s linear infinite!important}
+.r-exclusive{background:linear-gradient(115deg,#1f6fd1,#6bc8ff)!important}
+.r-mythic{background:linear-gradient(115deg,#ff5fa2,#ffb36b,#ffe66b,#6bffb8,#6bc8ff,#b46bff)!important;background-size:300% 100%!important;animation:popin .45s both,holo 4s linear infinite!important}
+.r-legendary{background:linear-gradient(115deg,#c98512,#ffd45c)!important;color:#4a2400!important;text-shadow:none!important}
+.r-epic{background:linear-gradient(115deg,#6a1fd1,#b46bff)!important}
+.r-rare{background:linear-gradient(115deg,#1f4fd1,#4a8bff)!important}
+@keyframes holo{to{background-position:300% 50%}}
+.mpics figure img{transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
 /* ================= music dock ================= */
 .mdock{position:fixed;left:16px;bottom:16px;z-index:6;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;
   background:color-mix(in srgb,var(--card-solid) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -428,6 +467,18 @@ html[data-theme=dark] .mdock:not(.on) .mtoggle,html[data-theme=dark] .vbtn,html[
 html[data-theme=dark] .sw,html[data-theme=dark] .vsl input{background-color:#4a3a62}
 @media (max-width:760px){.mdock{left:10px;bottom:10px}.mtoggle .ml{display:none}.vol:hover .vsl{width:0;opacity:0;padding:0}.vol.open .vsl{width:146px;opacity:1;padding:0 8px 0 2px}}
 
+.sfxbtn{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:transparent;color:var(--purple);transition:background .3s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.sfxbtn:hover{background:var(--hover);transform:scale(1.12) rotate(12deg)}
+.sfxbtn:active{transform:scale(.88)}
+.sfxbtn svg{width:19px;height:19px}
+.sfxbtn .star{fill:currentColor;transform-origin:12px 12px;transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.sfxbtn .slash{stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:23;stroke-dashoffset:23;transition:stroke-dashoffset .35s ease}
+.sfxbtn[aria-pressed=true] .star{animation:twinkle 2.4s ease-in-out infinite}
+.sfxbtn[aria-pressed=false] .star{opacity:.45;transform:scale(.8)}
+.sfxbtn[aria-pressed=false] .slash{stroke-dashoffset:0}
+.sfxbtn.pop .star{animation:tada .6s ease}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(18deg)}}
+html[data-theme=dark] .sfxbtn{color:#e3c4ff}
 /* ================= animations everywhere ================= */
 @keyframes popin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -582,6 +633,9 @@ main a:hover,footer a:hover{background-size:100% 2px}
     <span class="sw" aria-hidden="true"><b></b></span>
     <span class="ml">Music</span>
   </button>
+  <button class="sfxbtn" id="sfxbtn" type="button" aria-pressed="true" aria-label="Sound effects on or off" title="Sound effects">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="star" d="M12 3l2.1 5.4L20 9.2l-4.5 3.8 1.4 5.8L12 15.8 7.1 18.8l1.4-5.8L4 9.2l5.9-.8z"/><path class="slash" d="M4 4l16 16"/></svg>
+  </button>
   <div class="vol" id="vol">
     <button class="vbtn" id="vbtn" type="button" aria-label="Volume" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="w w1" d="M15 9.6a3.4 3.4 0 0 1 0 4.8"/><path class="w w2" d="M17.4 7.3a6.6 6.6 0 0 1 0 9.4"/><path class="w w3" d="M19.8 5a9.8 9.8 0 0 1 0 14"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
@@ -682,7 +736,7 @@ const R = {
     const rows=(await load(key)).map(r=>({name:r[0],value:num(r[1]),demand:num(r[2]),notes:r[3]})).filter(r=>r.name);
     let list=sortRows(rows.filter(r=>match(r.name,r.notes)),"value","demand","name"); count.textContent=`${list.length} of ${rows.length}`;
     return `<table><thead><tr><th class="l">Name</th><th>Value</th><th>Demand</th><th class="l">Notes</th></tr></thead><tbody>${
-      list.map(r=>`<tr><td class="l name"><span class="nmw">${av(r.name)}<span>${esc(r.name)}${delta(r.name,dm)}</span></span></td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
+      list.map(r=>`<tr class="click" data-simple="${key}" data-name="${esc(r.name)}"><td class="l name"><span class="nmw">${av(r.name)}<span>${esc(r.name)}${delta(r.name,dm)}</span></span></td><td class="val" data-k="Value">${fmt(r.value)}</td><td data-k="Demand">${demand(r.demand)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")}</tbody></table>`;
   },
   evo(){return R.simple("evo")}, bundles(){return R.simple("bundles")}, skins(){return R.simple("skins")},
   async sleepers(){
@@ -749,7 +803,7 @@ const IMG={"Ant King":"ant-king","Ryoma":"ryoma","Insanity Bundle (8k)":"insanit
  "Shiny Cell":"shiny-cell","Cell":"cell","Shiny Jolyne (evo)":"shiny-jolyne","Jolyne (evo)":"jolyne","Shiny Sung Jin Woo":"shiny-sung-jin-woo","Sung Jin Woo":"sung-jin-woo",
  "Shiny Esdeath":"shiny-esdeath","Esdeath":"esdeath","Shiny Hidan (evo)":"shiny-hidan","Hidan (evo)":"hidan","Hidan (unevo)":"hidan","Shiny Senku":"shiny-senku","Senku":"senku",
  "Shiny Igris":"shiny-igris","Igris":"igris","Shiny Rias":"shiny-rias","Rias":"rias","Shiny Blur (evo)":"shiny-blur","Blur":"blur","Shiny Jiren":"shiny-jiren","Jiren":"jiren",
- "Hikari":"hikari","Shiny Geto":"shiny-geto","Geto":"geto","Toshiru":"toshiru","Toshiro":"toshiru","Frieren":"frieren","Killua":"killua","Shiny Hakari":"shiny-hikari","Hakari":"hikari","King / Arthur":"king","Seraph / Angel":"seraph","Claw / Toichiro":"claw","Kurim / Karim":"kurim","Shaoten (Dizzy)":"shaoten","Ichi (Ghostbuster)":"skin-ichi-ghostbuster","Toju (Ghostface)":"skin-toju-ghostface","Shaoten (Kurisu)":"skin-shaoten-kurisu","Shunks (Medieval)":"skin-shunks-medieval","Sun Woo (Skeleton)":"skin-sun-woo-skeleton","AI (Alya)":"skin-ai-alya","Mundane (Shadow/Cid)":"skin-mundane","Fenrys (Haein)":"skin-fenrys","Yuzuriha (Ai)":"skin-yuzuriha","Samurai (Sung Jin Woo)":"skin-samurai-sjw","Blacksmith (Tengen)":"skin-blacksmith-tengen","Karakuri (Winter)":"skin-karakuri-winter","Golden Freezo (Winter)":"skin-golden-freezo-winter","GreyBeard (Winter)":"skin-greybeard-winter","Ichigoat (Winter)":"skin-ichigoat-winter","Speedcart (Winter)":"skin-speedcart-winter","Winter (Ai)":"skin-winter-ai","Winter (Maki)":"skin-winter-maki","Samurai (Excalibur)":"skin-samurai-excalibur","Casual (Shadow/Cid)":"skin-casual","Loid (Halloween)":"skin-loid","Arriva (Virtual)":"skin-arriva","Escanor (Sunshine)":"skin-escanor-sunshine","Escanor (Night)":"skin-escanor-night","Gol D. / Roger (Samurai)":"skin-gol-d-samurai","Jester (Shadow/Cid)":"skin-jester","Lucid Dreamer (Denji)":"skin-lucid-dreamer","King Zero (Lelouch)":"skin-king-zero","Miku (Ai Hoshino)":"skin-miku","Getu (Zombie)":"skin-zombie-getu","Takizora (Aegis)":"skin-takizora","Titan (Gilgamesh)":"skin-titan","Brandon (Dio OH)":"skin-brandon","Corrupted (Broly)":"skin-corrupted-broly","Void (Beerus)":"skin-void-beerus","Chroma / Chromakopia (Hakari)":"skin-chroma-hakari","Guts (Alkides)":"skin-guts-alkides","Mely (Knight)":"skin-mely-knight","Denshi (Reindeer)":"skin-denshi-reindeer"};
+ "Hikari":"hikari","Shiny Geto":"shiny-geto","Geto":"geto","Toshiru":"toshiru","Toshiro":"toshiru","Frieren":"frieren","Killua":"killua","Shiny Hakari":"shiny-hikari","Hakari":"hikari","King / Arthur":"king","Seraph / Angel":"seraph","Claw / Toichiro":"claw","Kurim / Karim":"kurim","Shaoten (Dizzy)":"shaoten","Conqueror (Law)":"skin-conqueror-law","Ichi (Ghostbuster)":"skin-ichi-ghostbuster","Toju (Ghostface)":"skin-toju-ghostface","Shaoten (Kurisu)":"skin-shaoten-kurisu","Shunks (Medieval)":"skin-shunks-medieval","Sun Woo (Skeleton)":"skin-sun-woo-skeleton","AI (Alya)":"skin-ai-alya","Mundane (Shadow/Cid)":"skin-mundane","Fenrys (Haein)":"skin-fenrys","Yuzuriha (Ai)":"skin-yuzuriha","Samurai (Sung Jin Woo)":"skin-samurai-sjw","Blacksmith (Tengen)":"skin-blacksmith-tengen","Karakuri (Winter)":"skin-karakuri-winter","Golden Freezo (Winter)":"skin-golden-freezo-winter","GreyBeard (Winter)":"skin-greybeard-winter","Ichigoat (Winter)":"skin-ichigoat-winter","Speedcart (Winter)":"skin-speedcart-winter","Winter (Ai)":"skin-winter-ai","Winter (Maki)":"skin-winter-maki","Samurai (Excalibur)":"skin-samurai-excalibur","Casual (Shadow/Cid)":"skin-casual","Loid (Halloween)":"skin-loid","Arriva (Virtual)":"skin-arriva","Escanor (Sunshine)":"skin-escanor-sunshine","Escanor (Night)":"skin-escanor-night","Gol D. / Roger (Samurai)":"skin-gol-d-samurai","Jester (Shadow/Cid)":"skin-jester","Lucid Dreamer (Denji)":"skin-lucid-dreamer","King Zero (Lelouch)":"skin-king-zero","Miku (Ai Hoshino)":"skin-miku","Getu (Zombie)":"skin-zombie-getu","Takizora (Aegis)":"skin-takizora","Titan (Gilgamesh)":"skin-titan","Brandon (Dio OH)":"skin-brandon","Corrupted (Broly)":"skin-corrupted-broly","Void (Beerus)":"skin-void-beerus","Chroma / Chromakopia (Hakari)":"skin-chroma-hakari","Guts (Alkides)":"skin-guts-alkides","Mely (Knight)":"skin-mely-knight","Denshi (Reindeer)":"skin-denshi-reindeer"};
 function imgKey(name){ if(IMG[name]) return IMG[name];
   const m=/^Shiny (.+)$/.exec(name||""); if(!m) return null; const b=IMG[m[1]]; if(!b) return null;
   const sk="shiny-"+b.replace(/^shiny-/,""); return IMG_FILES.has(sk)?sk:null; }
@@ -757,9 +811,9 @@ function av(name){ const k=imgKey(name);
   return k?`<img class="av" src="units/${k}.webp?v=1" alt="" loading="lazy" width="34" height="34">`:""; }
 
 
-const IMG_FILES=new Set(["skin-ichi-ghostbuster","skin-toju-ghostface","skin-shaoten-kurisu","skin-shunks-medieval","skin-sun-woo-skeleton","skin-ai-alya","skin-mundane","skin-fenrys","skin-yuzuriha","skin-samurai-sjw","skin-blacksmith-tengen","skin-karakuri-winter","skin-golden-freezo-winter","skin-greybeard-winter","skin-ichigoat-winter","skin-speedcart-winter","skin-winter-ai","skin-winter-maki","skin-samurai-excalibur","skin-casual","skin-loid","skin-arriva","skin-escanor-sunshine","skin-escanor-night","skin-gol-d-samurai","skin-jester","skin-lucid-dreamer","skin-king-zero","skin-miku","skin-zombie-getu","skin-takizora","skin-titan","skin-brandon","skin-corrupted-broly","skin-void-beerus","skin-chroma-hakari","skin-guts-alkides","skin-mely-knight","skin-denshi-reindeer","king","seraph","shiny-seraph","claw","shiny-claw","shaoten","shiny-shaoten","kurim","shiny-kurim","haku", "shiny-haku", "alphonse", "shiny-alphonse", "ghost-san", "shiny-ghost-san", "gon", "shiny-gon", "trunks", "shiny-trunks", "brook", "shiny-brook", "rimuru", "shiny-rimuru", "emilia", "shiny-emilia", "hiei", "shiny-hiei", "dante", "shiny-dante", "rain", "shiny-rain", "choi-jong-in", "shiny-choi-jong-in", "golden-spirit", "shiny-golden-spirit", "rookie", "shiny-rookie", "chaos-mage", "shiny-chaos-mage", "girlgamesh", "battlepass", "thanksgiving-premium", "prismatic-pass", "vip", "shiny-hunter", "one-eyed-bundle", "mob", "shiny-mob", "vergil", "shiny-vergil", "edward", "shiny-edward", "kirito", "shiny-kirito", "asuna", "shiny-asuna", "kurapika", "shiny-kurapika", "ant-king", "shiny-ant-king", "ryoma", "shiny-ryoma", "monkey-god", "shiny-monkey-god", "vegeta-ape", "shiny-vegeta-ape", "hestia", "shiny-hestia", "haein", "shiny-haein", "kuzan", "shiny-kuzan", "grey", "shiny-grey", "makima", "shiny-makima", "alucard", "android-21", "blur", "broly", "cell", "chrollo", "dio-over-heaven", "esdeath", "frieren", "geto", "gilgamesh", "hero-x", "hidan", "hikari", "hisoka", "igris", "jiren", "jolyne", "jotaro", "katakuri", "kayt", "killua", "kurumi", "law", "morell", "nagumo", "pucci", "reigen", "reze", "rias", "rio", "rohan", "saiki-k", "senku", "shadow", "shiny-alucard", "shiny-android-21", "shiny-blur", "shiny-broly", "shiny-cell", "shiny-chrollo", "shiny-cid-shadow", "shiny-dio-over-heaven", "shiny-esdeath", "shiny-frieren", "shiny-geto", "shiny-gilgamesh", "shiny-hero-x", "shiny-hidan", "shiny-hikari", "shiny-hisoka", "shiny-igris", "shiny-jiren", "shiny-jolyne", "shiny-jotaro", "shiny-katakuri", "shiny-kayt", "shiny-killua", "shiny-kurumi", "shiny-law", "shiny-morell", "shiny-nagumo", "shiny-pucci-mih", "shiny-reigen", "shiny-reze", "shiny-rias", "shiny-rio", "shiny-rohan", "shiny-saiki-k", "shiny-senku", "shiny-sinbad", "shiny-space-drifter", "shiny-space-hand", "shiny-sung-jin-woo", "shiny-sweet-witch", "shiny-tengen", "shiny-toshiru", "shiny-yamamoto", "sinbad", "space-drifter", "space-hand", "sung-jin-woo", "sweet-witch", "tengen", "toshiru", "yamamoto"]);
+const IMG_FILES=new Set(["skin-conqueror-law","skin-ichi-ghostbuster","skin-toju-ghostface","skin-shaoten-kurisu","skin-shunks-medieval","skin-sun-woo-skeleton","skin-ai-alya","skin-mundane","skin-fenrys","skin-yuzuriha","skin-samurai-sjw","skin-blacksmith-tengen","skin-karakuri-winter","skin-golden-freezo-winter","skin-greybeard-winter","skin-ichigoat-winter","skin-speedcart-winter","skin-winter-ai","skin-winter-maki","skin-samurai-excalibur","skin-casual","skin-loid","skin-arriva","skin-escanor-sunshine","skin-escanor-night","skin-gol-d-samurai","skin-jester","skin-lucid-dreamer","skin-king-zero","skin-miku","skin-zombie-getu","skin-takizora","skin-titan","skin-brandon","skin-corrupted-broly","skin-void-beerus","skin-chroma-hakari","skin-guts-alkides","skin-mely-knight","skin-denshi-reindeer","king","seraph","shiny-seraph","claw","shiny-claw","shaoten","shiny-shaoten","kurim","shiny-kurim","haku", "shiny-haku", "alphonse", "shiny-alphonse", "ghost-san", "shiny-ghost-san", "gon", "shiny-gon", "trunks", "shiny-trunks", "brook", "shiny-brook", "rimuru", "shiny-rimuru", "emilia", "shiny-emilia", "hiei", "shiny-hiei", "dante", "shiny-dante", "rain", "shiny-rain", "choi-jong-in", "shiny-choi-jong-in", "golden-spirit", "shiny-golden-spirit", "rookie", "shiny-rookie", "chaos-mage", "shiny-chaos-mage", "girlgamesh", "battlepass", "thanksgiving-premium", "prismatic-pass", "vip", "shiny-hunter", "one-eyed-bundle", "mob", "shiny-mob", "vergil", "shiny-vergil", "edward", "shiny-edward", "kirito", "shiny-kirito", "asuna", "shiny-asuna", "kurapika", "shiny-kurapika", "ant-king", "shiny-ant-king", "ryoma", "shiny-ryoma", "monkey-god", "shiny-monkey-god", "vegeta-ape", "shiny-vegeta-ape", "hestia", "shiny-hestia", "haein", "shiny-haein", "kuzan", "shiny-kuzan", "grey", "shiny-grey", "makima", "shiny-makima", "alucard", "android-21", "blur", "broly", "cell", "chrollo", "dio-over-heaven", "esdeath", "frieren", "geto", "gilgamesh", "hero-x", "hidan", "hikari", "hisoka", "igris", "jiren", "jolyne", "jotaro", "katakuri", "kayt", "killua", "kurumi", "law", "morell", "nagumo", "pucci", "reigen", "reze", "rias", "rio", "rohan", "saiki-k", "senku", "shadow", "shiny-alucard", "shiny-android-21", "shiny-blur", "shiny-broly", "shiny-cell", "shiny-chrollo", "shiny-cid-shadow", "shiny-dio-over-heaven", "shiny-esdeath", "shiny-frieren", "shiny-geto", "shiny-gilgamesh", "shiny-hero-x", "shiny-hidan", "shiny-hikari", "shiny-hisoka", "shiny-igris", "shiny-jiren", "shiny-jolyne", "shiny-jotaro", "shiny-katakuri", "shiny-kayt", "shiny-killua", "shiny-kurumi", "shiny-law", "shiny-morell", "shiny-nagumo", "shiny-pucci-mih", "shiny-reigen", "shiny-reze", "shiny-rias", "shiny-rio", "shiny-rohan", "shiny-saiki-k", "shiny-senku", "shiny-sinbad", "shiny-space-drifter", "shiny-space-hand", "shiny-sung-jin-woo", "shiny-sweet-witch", "shiny-tengen", "shiny-toshiru", "shiny-yamamoto", "sinbad", "space-drifter", "space-hand", "sung-jin-woo", "sweet-witch", "tengen", "toshiru", "yamamoto"]);
 // ---- in-game names, matched by picture key ----
-const INGAME={"skin-ichi-ghostbuster":"Ghostbuster Ichi","skin-toju-ghostface":"GhostFace","skin-shaoten-kurisu":"Kurisu","skin-shunks-medieval":"Medieval Shunks","skin-sun-woo-skeleton":"Sun Woo (Skeleton)","skin-ai-alya":"Alya","skin-mundane":"Mundane","skin-fenrys":"Fenrys","skin-yuzuriha":"Yuzuriha","skin-samurai-sjw":"Samurai Sun Woo","skin-blacksmith-tengen":"Blacksmith Tengin","skin-karakuri-winter":"Karakuri (Winter)","skin-golden-freezo-winter":"Golden Freezo (Winter)","skin-greybeard-winter":"GreyBeard (Winter)","skin-ichigoat-winter":"Ichigoat (Winter)","skin-speedcart-winter":"Speedcart (Winter)","skin-winter-ai":"AI (Winter)","skin-winter-maki":"Maki (Winter)","skin-samurai-excalibur":"Excalibur (Samurai)","skin-casual":"Casual","skin-loid":"Loid","skin-arriva":"Arriva (Virtual)","skin-escanor-sunshine":"Eskanoor (Sunshine)","skin-escanor-night":"Eskanoor (Night)","skin-gol-d-samurai":"Gol D. (Samurai)","skin-jester":"Jester","skin-lucid-dreamer":"Denshi (Lucid Dreamer)","skin-king-zero":"King Zero","skin-miku":"Miku","skin-zombie-getu":"Zombie Getu","skin-takizora":"Takizora (Aegis)","skin-titan":"Gilgamesh (Titan)","skin-brandon":"Brandon Haha","skin-corrupted-broly":"Corrupted Brulo","skin-void-beerus":"Beeros (Void)","skin-chroma-hakari":"Hikari (Chroma)","skin-guts-alkides":"Berserk (Alkides)","skin-mely-knight":"Mely (Knight)","skin-denshi-reindeer":"Denshi (Reindeer)",king:"King",seraph:"Seraph (Fallen)","shiny-seraph":"Seraph (Fallen)",claw:"Claw (Boss)","shiny-claw":"Claw (Boss)",shaoten:"Shaoten (Dizzy)","shiny-shaoten":"Shaoten (Dizzy)",kurim:"Kurim (Hot Ice)","shiny-kurim":"Kurim (Hot Ice)",haku:"Hako (Silent Frost)",alphonse:"Alfonz (Kind Heart)","ghost-san":"Ghost-san (Bounded)",gon:"Gone (Sacrifice)",trunks:"Tranks (Future Blade)",brook:"Bones (Soul Guitarist)",rimuru:"Slime (Demon Lord)",emilia:"Milia (Silver Witch)",hiei:"Hie (Black Dragon)",dante:"Dunté (Infernal Wrath)",rain:"Rain (Heavy)","choi-jong-in":"Chonin (Flame Master)","golden-spirit":"Golden Spirit (Divine)",rookie:"Rookie (Rising Adventurer)","chaos-mage":"Chaos Mage (Darkness)",mob:"Psycho (???%)",vergil:"Virgile (Azure Storm)",edward:"Edwao (Fullmetal)",kirito:"Kyruto (Dual Wielder)",asuna:"Asuno (Flashblade)",kurapika:"Kuropiko (Scarlet Chains)","ant-king":"Ant King (Shadow Fang)",ryoma:"Ryoma (Sword God)","monkey-god":"Monkey God","vegeta-ape":"Vejita (Ape)",hestia:"Hesia (Sacred Flame)",haein:"Haein (Sword Queen)",kuzan:"Kuzen (Blue Admiral)",grey:"Grey (Ice Mage)",makima:"Maki (Authority)",morell:"Morell","hero-x":"✕ (Hero X)","space-drifter":"Space Drifter","saiki-k":"Psyki",gilgamesh:"Gilgamesh (The Golden King)",
+const INGAME={"skin-conqueror-law":"Lao (Conqueror)","skin-ichi-ghostbuster":"Ghostbuster Ichi","skin-toju-ghostface":"GhostFace","skin-shaoten-kurisu":"Kurisu","skin-shunks-medieval":"Medieval Shunks","skin-sun-woo-skeleton":"Sun Woo (Skeleton)","skin-ai-alya":"Alya","skin-mundane":"Mundane","skin-fenrys":"Fenrys","skin-yuzuriha":"Yuzuriha","skin-samurai-sjw":"Samurai Sun Woo","skin-blacksmith-tengen":"Blacksmith Tengin","skin-karakuri-winter":"Karakuri (Winter)","skin-golden-freezo-winter":"Golden Freezo (Winter)","skin-greybeard-winter":"GreyBeard (Winter)","skin-ichigoat-winter":"Ichigoat (Winter)","skin-speedcart-winter":"Speedcart (Winter)","skin-winter-ai":"AI (Winter)","skin-winter-maki":"Maki (Winter)","skin-samurai-excalibur":"Excalibur (Samurai)","skin-casual":"Casual","skin-loid":"Loid","skin-arriva":"Arriva (Virtual)","skin-escanor-sunshine":"Eskanoor (Sunshine)","skin-escanor-night":"Eskanoor (Night)","skin-gol-d-samurai":"Gol D. (Samurai)","skin-jester":"Jester","skin-lucid-dreamer":"Denshi (Lucid Dreamer)","skin-king-zero":"King Zero","skin-miku":"Miku","skin-zombie-getu":"Zombie Getu","skin-takizora":"Takizora (Aegis)","skin-titan":"Gilgamesh (Titan)","skin-brandon":"Brandon Haha","skin-corrupted-broly":"Corrupted Brulo","skin-void-beerus":"Beeros (Void)","skin-chroma-hakari":"Hikari (Chroma)","skin-guts-alkides":"Berserk (Alkides)","skin-mely-knight":"Mely (Knight)","skin-denshi-reindeer":"Denshi (Reindeer)",king:"King",seraph:"Seraph (Fallen)","shiny-seraph":"Seraph (Fallen)",claw:"Claw (Boss)","shiny-claw":"Claw (Boss)",shaoten:"Shaoten (Dizzy)","shiny-shaoten":"Shaoten (Dizzy)",kurim:"Kurim (Hot Ice)","shiny-kurim":"Kurim (Hot Ice)",haku:"Hako (Silent Frost)",alphonse:"Alfonz (Kind Heart)","ghost-san":"Ghost-san (Bounded)",gon:"Gone (Sacrifice)",trunks:"Tranks (Future Blade)",brook:"Bones (Soul Guitarist)",rimuru:"Slime (Demon Lord)",emilia:"Milia (Silver Witch)",hiei:"Hie (Black Dragon)",dante:"Dunté (Infernal Wrath)",rain:"Rain (Heavy)","choi-jong-in":"Chonin (Flame Master)","golden-spirit":"Golden Spirit (Divine)",rookie:"Rookie (Rising Adventurer)","chaos-mage":"Chaos Mage (Darkness)",mob:"Psycho (???%)",vergil:"Virgile (Azure Storm)",edward:"Edwao (Fullmetal)",kirito:"Kyruto (Dual Wielder)",asuna:"Asuno (Flashblade)",kurapika:"Kuropiko (Scarlet Chains)","ant-king":"Ant King (Shadow Fang)",ryoma:"Ryoma (Sword God)","monkey-god":"Monkey God","vegeta-ape":"Vejita (Ape)",hestia:"Hesia (Sacred Flame)",haein:"Haein (Sword Queen)",kuzan:"Kuzen (Blue Admiral)",grey:"Grey (Ice Mage)",makima:"Maki (Authority)",morell:"Morell","hero-x":"✕ (Hero X)","space-drifter":"Space Drifter","saiki-k":"Psyki",gilgamesh:"Gilgamesh (The Golden King)",
  "dio-over-heaven":"Beyond Heaven","cid-shadow":"Shadow (Atomic)",shadow:"Shadow (Atomic)",broly:"Brulo (Rage)",reze:"Rose (Fallen Blossom)",alucard:"Dracula (Vampire King)",
  "pucci-mih":"Puci (Made in Heaven)",pucci:"Puci (Made in Heaven)",law:"Lao (Heart)",rio:"Rio",rohan:"Heavenly Author",sinbad:"Sin (Seven Seas)","space-hand":"Space Hand",
  tengen:"Tengin (God of Echoes)",kurumi:"Kurimi (Time Queen)",chrollo:"Chrolla (Phantom)",jotaro:"Jootaru (The World)",hisoka:"Joker (Magician)",
@@ -799,30 +853,36 @@ function chart(h,now){
   const up=pts[pts.length-1]>=pts[0], col=up?"#2e9d48":"#d33a3a";
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" points="${xy.map(p=>p.join(",")).join(" ")}"/>${xy.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${col}"/><text x="${p[0]}" y="${p[1]-8}" font-size="11" font-weight="800" text-anchor="${i==0?"start":i==xy.length-1?"end":"middle"}" fill="currentColor">${fmt(pts[i])}</text>`).join("")}</svg>`;
 }
+const SKIN_INFO={"skin-conqueror-law":{"r":"Exclusive","src":"Tournament #1-X (V2)","unit":"Law (Lao)"},"skin-casual": {"r": "Secret", "src": "Owning Shiny Shadow before he returned", "unit": "Shadow (Cid)"}, "skin-loid": {"r": "Legendary", "src": "Halloween Candy Banner", "unit": ""}, "skin-arriva": {"r": "Exclusive", "src": "White Reaper Bundle", "unit": ""}, "skin-escanor-sunshine": {"r": "Exclusive", "src": "Tournament #1-X (V2)", "unit": "Escanor"}, "skin-escanor-night": {"r": "Exclusive", "src": "The One Bundle", "unit": "Escanor"}, "skin-gol-d-samurai": {"r": "Exclusive", "src": "Pirate King Bundle", "unit": "Gol D. Roger"}, "skin-jester": {"r": "Secret", "src": "Jester Bundle", "unit": "Shadow (Cid)"}, "skin-lucid-dreamer": {"r": "Secret", "src": "Lucid Dreamer Bundle", "unit": "Denji"}, "skin-king-zero": {"r": "Secret", "src": "King's Bundle", "unit": "Lelouch"}, "skin-miku": {"r": "Mythic", "src": "Miku Bundle", "unit": "Ai Hoshino"}, "skin-zombie-getu": {"r": "Rare", "src": "Halloween Candy Banner", "unit": "Geto"}, "skin-takizora": {"r": "Exclusive", "src": "Fallen Owl Bundle", "unit": ""}, "skin-titan": {"r": "Secret", "src": "Redeeming the LazyMyhaz 2026 code", "unit": "Gilgamesh"}, "skin-brandon": {"r": "Secret", "src": "Redeeming the EarlyAprilFools 2026 code", "unit": "Dio Over Heaven"}, "skin-corrupted-broly": {"r": "Secret", "src": "Halloween Candy Banner", "unit": "Broly"}, "skin-void-beerus": {"r": "Exclusive", "src": "God of Destruction Bundle", "unit": "Beerus"}, "skin-chroma-hakari": {"r": "Secret", "src": "The Chroma Bundle", "unit": "Hakari"}, "skin-guts-alkides": {"r": "Secret", "src": "Alkides Bundle", "unit": ""}, "skin-mely-knight": {"r": "Exclusive", "src": "Assault Bundle", "unit": "Meliodas"}, "skin-denshi-reindeer": {"r": "Secret", "src": "Christmas P2 Banner", "unit": "Denji"}, "skin-ichi-ghostbuster": {"r": "Legendary", "src": "Halloween Candy Banner", "unit": "Ichi (Dusk)"}, "skin-toju-ghostface": {"r": "Epic", "src": "Halloween Candy Banner", "unit": ""}, "skin-shaoten-kurisu": {"r": "Mythic", "src": "Stone's Hunt Battlepass", "unit": ""}, "skin-shunks-medieval": {"r": "Rare", "src": "Halloween Candy Banner", "unit": "Shanks"}, "skin-sun-woo-skeleton": {"r": "Legendary", "src": "Christmas P2 Banner", "unit": "Sung Jin Woo"}, "skin-ai-alya": {"r": "Mythic", "src": "Slime Battlepass", "unit": ""}, "skin-mundane": {"r": "Mythic", "src": "Owning Shadow before he returned", "unit": "Shadow (Cid)"}, "skin-fenrys": {"r": "Mythic", "src": "Slime Battlepass", "unit": "Haein"}, "skin-yuzuriha": {"r": "Mythic", "src": "Stone's Hunt Battlepass", "unit": ""}, "skin-samurai-sjw": {"r": "Mythic", "src": "Halloween Candy Banner", "unit": "Sung Jin Woo"}, "skin-blacksmith-tengen": {"r": "Mythic", "src": "Halloween Candy Banner", "unit": "Tengen"}, "skin-karakuri-winter": {"r": "Secret", "src": "Christmas P2 Banner", "unit": "Katakuri"}, "skin-golden-freezo-winter": {"r": "Epic", "src": "Christmas P2 Banner", "unit": ""}, "skin-greybeard-winter": {"r": "Legendary", "src": "Christmas P2 Banner", "unit": ""}, "skin-ichigoat-winter": {"r": "Rare", "src": "Christmas P2 Banner", "unit": ""}, "skin-speedcart-winter": {"r": "Epic", "src": "Christmas P2 Banner", "unit": ""}, "skin-winter-ai": {"r": "Mythic", "src": "Christmas P2 Banner", "unit": "Ai"}, "skin-winter-maki": {"r": "Mythic", "src": "Christmas P2 Banner", "unit": "Maki"}, "skin-samurai-excalibur": {"r": "Mythic", "src": "Christmas P2 Banner", "unit": ""}};
 function openModal(r,kind){
   const k=imgKey(r.name), b=baseKey(r.name), shiny=/^Shiny /.test(r.name);
   const pics=[]; if(b){ if(IMG_FILES.has(b)) pics.push([b,"Normal"]); if(IMG_FILES.has("shiny-"+b)) pics.push(["shiny-"+b,"Shiny"]); }
   if(!pics.length && k) pics.push([k,""]);
+  if(kind!=="unit"&&kind!=="sleeper") pics.forEach(p=>p[1]="");
   const h=historyFor(r.name);
   const stats=kind==="unit"
     ? [["Value",fmt(r.value)],["Demand",r.demand??"—"],["Trend",esc(r.trend||"—")],["LF / Offer",esc(r.lf||"—")]]
-    : [["Value",fmt(r.value)],["Demand",r.demand??"—"],["LF / Offer",esc(r.lf||"—")],["Tier","Sleeper"]];
+    : kind==="sleeper" ? [["Value",fmt(r.value)],["Demand",r.demand??"—"],["LF / Offer",esc(r.lf||"—")],["Tier","Sleeper"]]
+    : [["Value",fmt(r.value)],["Demand",r.demand??"—"],["Type",{skins:"Skin",bundles:"Bundle / pass",evo:"Evo item"}[kind]||"Item"]];
+  const si=kind==="skins"?SKIN_INFO[k]:null;
   document.getElementById("mcard").innerHTML=`<button class="mclose" aria-label="Close">✕</button>
     <div class="mhead">${pics.length?`<div class="mpics">${pics.map(([f,l])=>`<figure><img src="units/${f}.webp?v=1" alt="">${l}</figure>`).join("")}</div>`:""}
       <div class="mtitle">${kind==="unit"?`<span class="badge ${esc(r.tier)}">${esc(r.tier)}</span>`:""}<h2>${esc(r.name)}</h2>${ingame(r.name)?`<span class="ig">In-game: ${esc(ingame(r.name))}</span>`:""}</div></div>
     <div class="mstats">${stats.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+    ${si?`<div class="skinfo"><span class="rar r-${esc(si.r.toLowerCase())}">${esc(si.r)}</span>${si.unit?`<span class="sk-on">🎭 Equips on <b>${esc(si.unit)}</b></span>`:""}<span class="sk-src">📍 Only from <b>${esc(si.src)}</b></span></div>`:""}
     ${r.asked?`<p class="mnotes"><b>What people asked:</b> ${esc(r.asked)}</p>`:""}
     ${r.info?`<p class="mnotes"><b>Copies / how to get:</b> ${esc(r.info)}</p>`:""}
     ${r.notes?`<p class="mnotes">${esc(r.notes)}</p>`:""}
     <div class="mhist"><h3>Value history</h3>${h.length?chart(h,r.value)+`<ul>${h.slice().reverse().map(c=>`<li><b>${esc(c.date)}:</b> ${fmt(c.from)} → <b class="${c.to>c.from?"up":"down"}">${fmt(c.to)}</b> · ${esc(c.why)}</li>`).join("")}</ul>`:`<p class="mnotes" style="color:var(--muted)">No changes logged yet. This value has held steady.</p>`}</div>`;
-  document.getElementById("modal").classList.add("open"); document.body.style.overflow="hidden";
+  document.getElementById("modal").classList.add("open"); document.body.style.overflow="hidden"; if(typeof SFX!=="undefined") SFX.play("open");
 }
-function closeModal(){ document.getElementById("modal").classList.remove("open"); document.body.style.overflow=""; }
+function closeModal(){ const m=document.getElementById("modal"); if(m.classList.contains("open")&&typeof SFX!=="undefined") SFX.play("close"); m.classList.remove("open"); document.body.style.overflow=""; }
 document.getElementById("modal").addEventListener("click",e=>{ if(e.target.id==="modal"||e.target.closest(".mclose")) closeModal(); });
 addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
 view.addEventListener("click",async e=>{
   const tr=e.target.closest("tr.click"); if(!tr) return;
   if(tr.dataset.unit){ const r=(await load("units")).find(x=>x[1]===tr.dataset.unit); if(r) openModal({tier:r[0],name:r[1],value:num(r[2]),demand:num(r[3]),trend:r[4],lf:r[5],notes:r[6],info:r[7]},"unit"); }
+  else if(tr.dataset.simple){ const r=(await load(tr.dataset.simple)).find(x=>x[0]===tr.dataset.name); if(r) openModal({name:r[0],value:num(r[1]),demand:num(r[2]),notes:r[3]},tr.dataset.simple); }
   else if(tr.dataset.sleeper){ const r=(await load("sleepers")).find(x=>x[0]===tr.dataset.sleeper); if(r) openModal({name:r[0],value:num(r[1]),demand:num(r[2]),lf:r[3],asked:r[4],notes:r[5]},"sleeper"); }
 });
 
@@ -1105,6 +1165,47 @@ usw.onclick=e=>{ const b=e.target.closest("button[data-u]"); if(!b||b.dataset.u=
 // works offline and can be added to a home screen from the browser menu. We never show our own install popup.
 addEventListener("beforeinstallprompt",e=>e.preventDefault());
 if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+// sound effects, made live with the Web Audio API (no sound files). Quiet, short, and can be turned off.
+const SFX=(()=>{ let ctx=null, on=true; try{ on=localStorage.getItem("acx-sfx")!=="off"; }catch(e){}
+  const ac=()=>{ if(!ctx){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; ctx=new C(); } if(ctx.state==="suspended") ctx.resume(); return ctx; };
+  function tone(f,dur,{type="sine",g=.05,to=null,at=0,attack=.005}={}){ const c=ac(); if(!c) return; const t=c.currentTime+at, o=c.createOscillator(), v=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(f,t); if(to) o.frequency.exponentialRampToValueAtTime(to,t+dur);
+    v.gain.setValueAtTime(0,t); v.gain.linearRampToValueAtTime(g,t+attack); v.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(v).connect(c.destination); o.start(t); o.stop(t+dur+.02); }
+  const S={
+    click:()=>tone(540,.07,{to:760,g:.045}),
+    hover:()=>tone(1320,.035,{type:"triangle",g:.012}),
+    tab:()=>{ tone(440,.07,{type:"triangle",to:660,g:.04}); tone(880,.06,{type:"sine",g:.02,at:.04}); },
+    open:()=>[660,880,1175,1568].forEach((f,i)=>tone(f,.16,{g:.035,at:i*.045})),
+    close:()=>tone(720,.13,{to:330,g:.035}),
+    on:()=>{ tone(523,.09,{g:.04}); tone(784,.12,{g:.04,at:.07}); },
+    off:()=>{ tone(784,.09,{g:.04}); tone(523,.12,{g:.04,at:.07}); },
+    add:()=>tone(600,.09,{to:980,g:.04,type:"triangle"}),
+    remove:()=>tone(520,.1,{to:260,g:.04,type:"triangle"}),
+    chip:()=>tone(990,.06,{to:1320,g:.03,type:"triangle"})
+  };
+  return { play(n){ if(on&&S[n]) try{ S[n](); }catch(e){} }, get on(){ return on; },
+    set(v){ on=v; try{ localStorage.setItem("acx-sfx",v?"on":"off"); }catch(e){} }, unlock(){ if(on) ac(); } };
+})();
+(()=>{ const b=document.getElementById("sfxbtn"); if(!b) return; const paint=()=>b.setAttribute("aria-pressed",SFX.on);
+  paint(); b.addEventListener("click",()=>{ SFX.set(!SFX.on); paint(); if(SFX.on) SFX.play("on"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); });
+  // which sound fits what was clicked
+  document.addEventListener("click",e=>{ const t=e.target; if(t.closest("#sfxbtn")) return;
+    if(t.closest("#music")) return SFX.play(document.getElementById("mdock").classList.contains("on")?"on":"off");
+    if(t.closest(".tabrow button")) return SFX.play("tab");
+    if(t.closest(".chip,.unitsw button")) return SFX.play("chip");
+    if(t.closest("tr.click")) return; // the window opening plays its own sound
+    if(t.closest(".rm,#inv-clear,[data-rm]")) return SFX.play("remove");
+    if(t.closest(".sugg,.adds button,#apply-adds,.pick-item,.opt,li[data-name]")) return SFX.play("add");
+    if(t.closest(".mclose")) return;
+    if(t.closest("button,a,select,summary,.theme")) SFX.play("click");
+  },true);
+  // soft tick when the cursor moves onto a unit row, chip, tab or card
+  let lastEl=null, lastT=0;
+  document.addEventListener("pointerover",e=>{ if(e.pointerType!=="mouse") return; const el=e.target.closest("tr.click,.chip,.tabrow button,.upcard,.items li");
+    if(!el||el===lastEl) return; lastEl=el; const now=performance.now(); if(now-lastT<60) return; lastT=now; SFX.play("hover"); },{passive:true});
+  ["pointerdown","keydown"].forEach(t=>document.addEventListener(t,()=>SFX.unlock(),{once:true,capture:true}));
+})();
 // background music: "Chilling" by HoobeZa (free to use with credit). On by default at low volume, but
 // browsers only allow sound after the visitor's first click/tap, so it starts then. Off + volume are remembered.
 (()=>{ const dock=document.getElementById("mdock"), btn=document.getElementById("music"), a=document.getElementById("bgm"); if(!dock||!a) return;
@@ -1119,6 +1220,7 @@ if("serviceWorker" in navigator && location.protocol==="https:") navigator.servi
     fade=setInterval(()=>{ const v=a.volume+(target>a.volume?0.01:-0.02); if(Math.abs(target-a.volume)<0.02||v<0||v>1){ a.volume=Math.max(0,Math.min(1,target)); clearInterval(fade); done&&done(); } else a.volume=v; },60); };
   const start=()=>{ a.volume=0; a.play().then(()=>{ playing=true; show(); ramp(VOL); }).catch(()=>{ playing=false; show(); }); };
   const stop=()=>{ ramp(0,()=>a.pause()); playing=false; show(); };
+  a.loop=true; a.addEventListener("ended",()=>{ a.currentTime=0; if(pref==="on") a.play().catch(()=>{}); });
   paintVol(); show();
   const first=e=>{ if(dock.contains(e.target)) return; ["pointerdown","keydown","touchstart"].forEach(t=>document.removeEventListener(t,first,true)); if(pref==="on"&&!playing) start(); };
   ["pointerdown","keydown","touchstart"].forEach(t=>document.addEventListener(t,first,true));
