@@ -315,6 +315,7 @@ html[data-theme=dark] .plan h4,html[data-theme=dark] .uphead b{color:#e3c4ff}
 .music.on .mi{animation:bob 1.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-3px) rotate(-8deg)}}
 @media (max-width:760px){.music{left:12px;bottom:12px;padding:10px 12px}.music .ml{display:none}}
+#ytwrap{position:fixed;left:-9999px;top:0;width:200px;height:120px;overflow:hidden;pointer-events:none}
 footer small.credit{display:block;margin-top:6px;font-size:11px;opacity:.7}
 html[data-theme=dark] .music:not(.on){color:#e3c4ff}
 @media (prefers-reduced-motion:reduce){.music.on .mi{animation:none}}
@@ -368,9 +369,9 @@ html[data-theme=dark] .music:not(.on){color:#e3c4ff}
     <div id="view"><div class="status">Loading values…</div></div>
   </main>
 
-  <footer>Values are a guide, not a rule. Trades always come down to what both sides agree on.<br>Think something's off? <a href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener">Send feedback</a><span class="mobile-only"><br><a href="#about" id="inst-link">📱 How to add this to your home screen</a></span><br><b>Made by wxkillz</b><br><small class="credit">Music: “Local Forecast” by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small></footer>
-<button class="music" id="music" type="button" aria-pressed="false" title="Background music: “Local Forecast” by Kevin MacLeod (incompetech.com), CC BY 4.0"><span class="mi">🎵</span><span class="ml">Music off</span></button>
-<audio id="bgm" loop preload="none" src="https://upload.wikimedia.org/wikipedia/commons/6/60/Local_Forecast_%28ISRC_USUAN1300010%29.mp3"></audio>
+  <footer>Values are a guide, not a rule. Trades always come down to what both sides agree on.<br>Think something's off? <a href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener">Send feedback</a><span class="mobile-only"><br><a href="#about" id="inst-link">📱 How to add this to your home screen</a></span><br><b>Made by wxkillz</b><br><small class="credit">Music: “Chilling” by <a href="https://www.youtube.com/watch?v=O6nMNPQ4Vf0" target="_blank" rel="noopener">HoobeZa</a></small></footer>
+<button class="music" id="music" type="button" aria-pressed="false" title="Background music: “Chilling” by HoobeZa"><span class="mi">🎵</span><span class="ml">Music off</span></button>
+<div id="ytwrap" aria-hidden="true"><div id="ytbgm"></div></div>
 <a class="fb fbfloat" href="https://docs.google.com/forms/d/e/1FAIpQLSckvLLzIlF7TYzwv3VP9VO_j6M3SD_sB-4L-7qbC4oFsLXscg/viewform" target="_blank" rel="noopener" aria-label="Give feedback">💬 Feedback</a>
 </div>
 
@@ -884,12 +885,22 @@ usw.onclick=e=>{ const b=e.target.closest("button[data-u]"); if(!b||b.dataset.u=
 // works offline and can be added to a home screen from the browser menu. We never show our own install popup.
 addEventListener("beforeinstallprompt",e=>e.preventDefault());
 if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
-// background music: always off until someone taps the button, fades in softly
-(()=>{ const btn=document.getElementById("music"), a=document.getElementById("bgm"); if(!btn||!a) return;
-  const set=on=>{ btn.classList.toggle("on",on); btn.setAttribute("aria-pressed",on); btn.querySelector(".ml").textContent=on?"Music on":"Music off"; };
-  let fade; const ramp=(to,done)=>{ clearInterval(fade); fade=setInterval(()=>{ const v=a.volume+(to>a.volume?0.03:-0.05); if((to>a.volume&&v>=to)||(to<=a.volume&&v<=to)){ a.volume=Math.max(0,Math.min(1,to)); clearInterval(fade); done&&done(); } else a.volume=Math.max(0,Math.min(1,v)); },60); };
-  btn.onclick=()=>{ if(a.paused){ a.volume=0; a.play().then(()=>{ set(true); ramp(0.3); }).catch(()=>{ btn.querySelector(".ml").textContent="Can't play"; setTimeout(()=>set(false),2000); }); }
-    else ramp(0,()=>{ a.pause(); set(false); }); };
+// background music: "Chilling" by HoobeZa, played through YouTube's player.
+// Nothing from YouTube loads until someone taps the button, and it's always off on a fresh visit.
+(()=>{ const btn=document.getElementById("music"); if(!btn) return; const VID="O6nMNPQ4Vf0";
+  let player=null, ready=false, on=false, fade;
+  const label=t=>btn.querySelector(".ml").textContent=t;
+  const set=v=>{ on=v; btn.classList.toggle("on",v); btn.setAttribute("aria-pressed",v); label(v?"Music on":"Music off"); };
+  const ramp=(to,done)=>{ clearInterval(fade); let v=player.getVolume?player.getVolume():0;
+    fade=setInterval(()=>{ v+=to>v?3:-5; if((to>=v&&to-v<3)||(to<v&&v-to<5)||v<0||v>100){ v=to; clearInterval(fade); player.setVolume(v); done&&done(); } else player.setVolume(v); },60); };
+  const start=()=>{ player.setVolume(0); player.playVideo(); set(true); ramp(30); };
+  const load=()=>{ label("Loading…");
+    window.onYouTubeIframeAPIReady=()=>{ player=new YT.Player("ytbgm",{ host:"https://www.youtube-nocookie.com", videoId:VID,
+      playerVars:{autoplay:0,controls:0,loop:1,playlist:VID,playsinline:1,disablekb:1,modestbranding:1,rel:0},
+      events:{ onReady:()=>{ ready=true; start(); }, onError:()=>{ label("Can't play"); setTimeout(()=>set(false),2000); } } }); };
+    const sc=document.createElement("script"); sc.src="https://www.youtube.com/iframe_api"; sc.onerror=()=>{ label("Can't play"); setTimeout(()=>set(false),2000); }; document.head.appendChild(sc); };
+  btn.onclick=()=>{ if(!player){ load(); return; } if(!ready) return;
+    if(on) ramp(0,()=>{ player.pauseVideo(); set(false); }); else start(); };
 })();
 // petals
 const P=document.getElementById("petals");
